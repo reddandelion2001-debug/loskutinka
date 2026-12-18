@@ -1,0 +1,17 @@
+{
+  "name": "Лоскутное тепло",
+  "short_name": "Лоскутинка",
+  "description": "Собирайте узоры и шейте одеяла вместе с Лоскутинкой.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fcf6e8",
+  "theme_color": "#fcf6e8",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
