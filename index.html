@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="game-release" content="0.5.1">
 <meta name="theme-color" content="#fcf6e8">
 <meta name="referrer" content="no-referrer">
 <title>Лоскутное тепло · Лоскутинка</title>
@@ -19,6 +20,13 @@
 <script src="game.js" defer></script>
 </head>
 <body data-view="map">
+<div id="threadStart" role="status">
+  <img src="heart.svg" width="72" height="70" alt="">
+  <strong>Лоскутное тепло</strong>
+  <span>Раскладываем лоскутки…</span>
+  <a href="./">Открыть заново</a>
+  <noscript>Для игры включите JavaScript в браузере.</noscript>
+</div>
 <header><div class="top">
   <div class="mark"><img src="heart.svg" width="48" height="46" alt="">Лоскутное тепло</div>
   <nav class="tabs" aria-label="Разделы игры">
@@ -45,6 +53,11 @@
     <button class="nextPage disk" aria-label="Следующая глава" data-icon="next"></button>
   </div>
   <button id="starlvl" class="sewn"><i class="starPin" aria-hidden="true"></i><span>Загадка</span></button>
+  <div class="mapPockets">
+    <button id="mailGate" class="parcelGate" aria-label="Письма и заказы"><img src="letter-0.webp" alt=""><span>Письма</span><small hidden></small></button>
+    <button id="todayGate" class="parcelGate" aria-label="Сегодня"><img src="letter-1.webp" alt=""><span>Сегодня</span><small>!</small></button>
+  </div>
+  <button id="wishGate" class="parcelGate" aria-label="Копилка" hidden></button>
   <div class="companion sewn">
     <button id="friend" aria-label="Лоскутинка" title="Поздороваться с Лоскутинкой">
       <span class="puppy"><img src="friend0.webp" alt=""><img src="friend1.webp" alt=""><img src="friend2.webp" alt=""><img src="friend3.webp" alt=""><img class="charm" alt="" hidden></span>
@@ -54,7 +67,8 @@
   <button id="go" class="sewn" data-icon="play"><span></span></button>
 </section>
 <section id="roomView" class="view" aria-label="Домик Лоскутинки" hidden>
-  <div class="roomStage"><div class="roomArt"></div><div id="hanging"></div></div>
+  <div class="roomStage"><div class="roomArt"></div><div id="hanging"></div><div class="homeMade" id="homeMade"></div></div>
+  <button id="dressGate" class="parcelGate" aria-label="Оформить домик"><img src="letter-8.webp" alt=""><span>Декор</span><small hidden>!</small></button>
   <div class="treasures"><img id="decor" hidden alt=""><img id="pal" hidden alt=""></div>
   <div class="roomControls sewn">
     <div class="roomLine">
@@ -64,7 +78,7 @@
     </div>
     <p id="roomNote"></p>
     <div class="choicesRoom"><button id="bind" class="outlined">Кайма</button><button id="roomAction" class="primary"></button></div>
-    <button id="card" data-icon="download" hidden>Открытка</button>
+    <button id="card" data-icon="download" hidden>Сохранить открытку</button>
   </div>
 </section>
 <section id="playView" class="view" aria-label="Прохождение уровня" hidden>
@@ -72,7 +86,12 @@
   <div class="playArea">
     <div class="task sewn">
       <button id="example" aria-label="Рассмотреть образец"></button>
-      <div class="taskText"><div class="face"></div><h2>Образец</h2><p id="direction"></p>
+      <div class="taskText"><div class="face"></div><h2>Образец</h2>
+      <div class="needleTools">
+        <button id="seamGoal" title="Ровный шов"><img src="letter-5.webp" alt=""><span></span></button>
+        <button id="spoolButton" title="Катушка"><img src="letter-2.webp" alt=""><span></span></button>
+      </div>
+      <p id="direction"></p>
       <div class="bar"><i></i></div><b id="correct" role="status"></b></div>
     </div>
     <div class="machine"><div id="levelBoard" role="group" aria-label="Соберите узор"></div>
@@ -85,14 +104,18 @@
   <div class="mode" role="group" aria-label="Режим">
     <button id="free" aria-pressed="true" data-icon="spark">Свободная игра</button>
     <button id="puzzle" aria-pressed="false" data-icon="blocks">По образцу</button>
+    <button id="fieldSize" title="Размер блока" aria-haspopup="dialog"></button>
   </div>
   <div class="bench">
     <section class="work" aria-label="Лоскутный блок">
-      <div id="board" aria-label="Четыре лоскута" role="group"></div>
+      <div class="boardScroll"><div id="board" aria-label="Лоскутный блок" role="group"></div></div>
+      <div id="enlarged" hidden><button id="zoomSample" aria-label="Посмотреть образец"></button><button id="zoomHint" data-icon="bulb" aria-label="Подсказать поворот"></button><button id="finishZoom">Готово</button></div>
       <div class="actions">
         <button id="undo" data-icon="undo" aria-label="Отменить ход" disabled></button>
-        <button id="shuffle" data-icon="shuffle">Перемешать</button>
+        <button id="shuffle" data-icon="shuffle" aria-label="Перемешать" title="Перемешать">Перемешать</button>
         <button id="redo" data-icon="redo" aria-label="Вернуть ход" disabled></button>
+        <button id="mirrorTool" data-icon="mirror" title="Симметрия" aria-label="Симметрия" aria-haspopup="dialog">Симметрия</button>
+        <button id="focusWork" aria-label="Увеличить поле" title="Масштаб" data-icon="full" aria-pressed="false"></button>
       </div>
     </section>
     <section id="settings">
@@ -103,6 +126,7 @@
       <div id="challenge" hidden>
         <button id="target" aria-label="Увеличить образец"></button>
         <div class="aim"><button id="levels">Образцы</button><h2 id="levelname"></h2><p id="score" aria-live="polite"></p></div>
+        <button id="sampleAction" hidden>Собрать самому</button>
         <button id="hint" data-icon="bulb" aria-label="Подсказать ход"></button>
       </div>
       <div class="palette-group">
@@ -128,26 +152,4 @@
   </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="startup" style="position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;z-index:1000;background:#fcf6e8;color:#483024;font:20px Georgia,serif;text-align:center;padding:24px">
-<img src="icon-192.png" width="88" height="88" alt="">
-<strong>Лоскутное тепло</strong>
-<span>Открываем мастерскую…</span>
-<a hidden style="background:#256455;color:#fff;padding:12px 24px;border-radius:20px;text-decoration:none" href="./">Попробовать ещё раз</a>
-<noscript>Для игры нужен браузер с поддержкой JavaScript.</noscript>
-</div>
-<script>
-(function(){
-  var splash=document.getElementById('startup');
-  function retry(){
-    splash.querySelector('span').textContent='Загрузка затянулась. Проверьте интернет или откройте ссылку в браузере.';
-    splash.querySelector('a').hidden=false
-  }
-  var timer=setTimeout(retry,15000);
-  document.addEventListener('DOMContentLoaded',function(){
-    clearTimeout(timer);
-    if(document.querySelector('#trail .token') || document.querySelector('#studio:not([hidden]) .tile'))splash.remove();
-    else retry()
-  })
-})();
-</script>
 </body></html>
