@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/atelier.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="game.css">
-<script src="vk-bridge.js" defer></script>
-<script src="game.js" defer></script>
+<link rel="stylesheet" href="game-51b688776b42.css">
+<script src="vk-bridge-715c31f87943.js" defer></script>
+<script src="game-6cf31f142e88.js" defer></script>
 </head>
 <body data-view="map">
 <div id="threadStart" role="status">
@@ -152,4 +152,83 @@
   </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+  const sw=navigator.serviceWorker,version='1d046029a260d84e';
+  let ui,showTime=0,timer,reloading=false,busy=false;
+  function show(){
+    if(ui)return;
+    const style=document.createElement('style');
+    style.textContent=`
+    #ltUpgrade{box-sizing:border-box;position:fixed;inset:0;visibility:visible;margin:auto;width:min(378px,90vw);height:fit-content;max-height:92dvh;overflow:auto;padding:8px;color:#52331f;background:#fff2da;border:2px solid #fff9e8;border-radius:26px;box-shadow:0 6px 0 #af7841,0 16px 42px #36200260;text-align:center;font:600 16px/1.35 Nunito,Arial,sans-serif}
+    #ltUpgrade::backdrop{background:#33200f80;backdrop-filter:blur(3px)}
+    #ltUpgrade section{padding:21px 17px 19px;border:1.5px dashed #c68956;border-radius:18px;background:repeating-linear-gradient(90deg,#fffcf270 0 1px,transparent 1px 4px)}
+    #ltUpgrade img{display:block;width:60px;height:53px;object-fit:contain;margin:0 auto 10px}
+    #ltUpgrade h2{font:700 clamp(20px,5.8vw,25px)/1.2 Lora,Georgia,serif;color:#50301b;margin:0 0 9px}
+    #ltUpgrade p{font:inherit;margin:0 auto;max-width:29ch;color:#6b4c37}
+    #ltUpgrade .ltTrack{position:relative;height:19px;border:1px solid #cda56a;border-radius:20px;overflow:hidden;background:#e8d2ac;box-shadow:inset 0 2px 3px #8a562a44;margin:19px auto 5px}
+    #ltUpgrade .ltFill{height:100%;width:0;background:linear-gradient(#52a487,#176350);transition:width .18s ease-out;border-radius:18px;position:relative}
+    #ltUpgrade .ltFill:before{content:'';position:absolute;inset:3px;border:1px dashed #f8edc2;border-radius:15px}
+    #ltUpgrade output{font-size:17px;font-weight:700;color:#225f4f;font-variant-numeric:tabular-nums}
+    #ltUpgrade button{display:inline-flex;font:700 17px Nunito,Arial,sans-serif;background:#256455;color:#fff9ec;padding:12px 20px;margin-top:12px;border:0;border-radius:24px;min-height:44px}
+    #ltUpgrade button[hidden]{display:none}
+    @media(max-height:400px){#ltUpgrade img{display:none}#ltUpgrade section{padding:12px 16px}#ltUpgrade .ltTrack{margin-top:12px}}
+    @media(prefers-reduced-motion:reduce){#ltUpgrade .ltFill{transition:none}}
+    `;
+    document.head.append(style);
+    ui=document.createElement('dialog');
+    ui.id='ltUpgrade';ui.setAttribute('aria-labelledby','ltHeading');
+    ui.innerHTML='<section><img src="heart.svg" alt=""><h2 id="ltHeading">Обновляем игру</h2><p aria-live="polite"></p><div class="ltTrack" role="progressbar" aria-label="Загрузка обновления" aria-valuemin="0" aria-valuemax="100"><div class="ltFill"></div></div><output>0%</output><br><button type="button" hidden>Повторить загрузку</button></section>';
+    document.body.append(ui);
+    ui.addEventListener('cancel',e=>e.preventDefault());
+    ui.querySelector('button').onclick=()=>{begin();hello()};
+    ui.showModal();showTime=Date.now()
+  }
+  function begin(){
+    show();busy=true;
+    ui.querySelector('h2').textContent='Обновляем игру';
+    ui.querySelector('p').textContent='Подождите немного. После загрузки игра перезапустится сама.';
+    ui.querySelector('button').hidden=true;
+    watch()
+  }
+  function watch(){clearTimeout(timer);timer=setTimeout(failed,45000)}
+  function failed(){
+    if(!busy||reloading)return;
+    clearTimeout(timer);busy=false;
+    ui.querySelector('h2').textContent='Загрузка прервалась';
+    ui.querySelector('p').textContent='Проверьте интернет и попробуйте ещё раз. Загруженные файлы останутся на месте.';
+    ui.querySelector('button').hidden=false
+  }
+  function hello(){
+    sw.controller?.postMessage({type:'lt:check',version,saveData:!!navigator.connection?.saveData})
+  }
+  sw.addEventListener('message',e=>{
+    if(e.source!==sw.controller||e.data?.type!=='lt:update'||reloading)return;
+    if(!busy)begin();
+    const {state,percent}=e.data;
+    if(state==='error'){failed();return}
+    const value=state==='ready'?100:Math.max(0,Math.min(99,percent||0));
+    ui.querySelector('output').textContent=value+'%';
+    ui.querySelector('.ltFill').style.width=value+'%';
+    ui.querySelector('.ltTrack').setAttribute('aria-valuenow',value);
+    watch();
+    if(state==='ready'){
+      reloading=true;clearTimeout(timer);
+      ui.querySelector('h2').textContent='Всё готово!';
+      ui.querySelector('p').textContent='Открываем обновлённую игру…';
+      setTimeout(()=>location.reload(),Math.max(700,1500-(Date.now()-showTime)))
+    }
+  });
+  sw.addEventListener('controllerchange',hello);
+  window.addEventListener('online',()=>{if(ui&&!busy&&!reloading){begin();hello()}});
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(window.Host?.native)return;
+    if(version==='legacy')begin();
+    hello();
+    sw.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted){hello();sw.getRegistration().then(r=>r?.update()).catch(()=>{})}})
+})();
+</script>
 </body></html>
