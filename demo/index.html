@@ -1355,7 +1355,7 @@ function show(kicker,title,...things){
 function album(focus=-1){
   const pic=makeQuilt(640,score===6?-1:focus);pic.className='result';
   if(score===6){
-    show('Ромашковый луг · 6 из 6','Одеяло готово!',pic,S.tag('p','','Вы собрали все шесть блоков. Спасибо, что шили вместе с Лоскутинкой!'),
+    show('Ромашковый луг · 6 из 6','Одеяло готово!',pic,S.tag('p','','Лоскутное тепло с Вами!'),
      S.download(card(),'Loskutinka-Romashkovy-lug','Сохранить открытку'),
      S.button('small','На луг',()=>dialog.close()));
     dialog.classList.add('finished')
