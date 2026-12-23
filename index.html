@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="game-release" content="0.6.0">
+<meta name="game-release" content="0.6.1">
 <meta name="theme-color" content="#fcf6e8">
 <meta name="referrer" content="no-referrer">
 <title>Лоскутное тепло · Лоскутинка</title>
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/atelier.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="game-2497d550953c.css">
+<link rel="stylesheet" href="game-8b9383a1d194.css">
 <script src="vk-bridge-715c31f87943.js" defer></script>
-<script src="game-a00c52466f04.js" defer></script>
+<script src="game-0d2d2dff30e0.js" defer></script>
 </head>
 <body data-view="map">
 <div id="threadStart" role="status">
@@ -70,6 +70,7 @@
 <section id="roomView" class="view" aria-label="Домик Лоскутинки" hidden>
   <div class="roomStage"><div class="roomArt"></div><div id="hanging"></div><div class="homeMade" id="homeMade"></div></div>
   <button id="dressGate" class="parcelGate" aria-label="Оформить домик"><img src="letter-8.webp" alt=""><span>Декор</span><small hidden>!</small></button>
+  <button id="chairGate" class="parcelGate" hidden aria-label="Рассмотреть кресло"><span>Кресло</span></button>
   <div class="treasures"><img id="decor" hidden alt=""><img id="pal" hidden alt=""></div>
   <div class="roomControls sewn">
     <div class="roomLine">
@@ -156,7 +157,7 @@
 <script>
 (()=>{
   if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
-  const sw=navigator.serviceWorker,version='6b7a7d48dc62eed0';
+  const sw=navigator.serviceWorker,version='dfb83194c986a0b2';
   let ui,showTime=0,timer,reloading=false,busy=false;
   function show(){
     if(ui)return;

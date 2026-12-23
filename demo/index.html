@@ -664,7 +664,7 @@ window.Cloth=(()=>{
 (function(root){
 'use strict';
 const P=typeof module==='object'?require('./core.js'):root.Patterns;
-const patterns=[
+const byId=[
  ['Вертушка','00','0132','Четыре треугольника сходятся в центре, как крылья мельницы.'],
  ['Перелёт','10','4756','У «летящих гусей» большой треугольник летит между двумя маленькими.'],
  ['Звезда в цвету','10','star','В середине звезды целый квадрат. По сторонам пришейте четыре пары лучей.'],
@@ -676,7 +676,10 @@ const patterns=[
  ['Веретено','06','4V65U74V6','Два встречных треугольника образуют песочные часы.'],
  ['Ягодный хоровод','10','ring','Составьте из четырёх дуг кольцо. Кончик каждого гуся смотрит на следующего.'],
  ['Маяк','52','L4L'+'MBJ'+'0G3','В этой мозаике сочетаются прямые полосы, ромб и половинки квадратов.'],
- ['Солнечная роза','20','star','Когда летящие гуси окружают квадрат, рождается восьмиконечная звезда.']
+ ['Солнечная роза','20','star','Когда летящие гуси окружают квадрат, рождается восьмиконечная звезда.'],
+ ['Парусник','52','sail','Найдите мачту между двумя парусами. Совместите волны под лодкой.'],
+ ['Земляника','10','berry','Соберите зелёные листочки над ягодой. Острый кончик ягоды смотрит вниз.'],
+ ['Махаон','32','butterfly','Найдите две пары крыльев. У верхней пары светлые глазки, у нижней длинные хвостики.']
 ].map(([name,pair,shape,tip],i)=>{
   let n,tiles=[];
   const add=(x,y,w,h,cycle)=>tiles.push({x,y,w,h,cycle});
@@ -686,17 +689,31 @@ const patterns=[
     add(1,1,2,2,1);add(1,0,2,1,2);add(3,1,1,2,2);add(1,3,2,1,2);add(0,1,1,2,2)
   }else if(shape==='ring'){
     n=2;for(let j=0;j<4;j++)add(j%2,j>>1,1,1,4)
+  }else if(['sail','berry','butterfly'].includes(shape)){
+    n=shape==='butterfly'?4:3;
+    for(let j=0;j<n*n;j++)add(j%n,Math.floor(j/n),1,1,4)
   }else{
     n=Math.sqrt(shape.length);
     Array.from(shape,(c,j)=>add(j%n,Math.floor(j/n),1,1,P.anchor(c)?1:P.family(c).length))
   }
   return {name,pair,shape,tip,tiles,n,id:i}
 });
+// Persisted IDs are permanent. Retired colourways keep their own progress and seats.
+const patterns=[0,1,2,3,4,5,12,7,8,13,10,14].map(i=>byId[i]);
+const retired=byId.filter(d=>!patterns.includes(d));
+// Use a sewn colourway as the representative of its motif. An in-progress
+// replay must not subtract a previously earned checkmark.
+function catalog(a){
+  return patterns.map(d=>{
+    const alias=retired.find(v=>v.shape===d.shape&&a.sewn[v.id]);
+    return {design:a.sewn[d.id]||a.drafts[d.id]?d:alias||d,done:!!(a.sewn[d.id]||alias)}
+  })
+}
 function start(d){
   const v=d.tiles.map(()=>0),free=d.tiles.map((t,i)=>i).filter(i=>d.tiles[i].cycle>1);
   let seed=59415+23*d.id;
   const rand=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-  let k=Math.min([2,3,3,4,6,4][d.id%6],free.length);
+  let k=Math.min(({sail:5,berry:6,butterfly:9})[d.shape]||[2,3,3,4,6,4][d.id%6],free.length);
   while(k--){
     const j=free.splice((rand()>>>8)%free.length,1)[0],c=d.tiles[j].cycle;
     v[j]=c-1-(d.id>0?(rand()>>>12)%Math.min(c-1,1+Math.ceil(d.id/3)):0)
@@ -738,6 +755,7 @@ function grid(container,index,element){
 }
 function canvas(w){const e=document.createElement('canvas');e.width=e.height=w;return e}
 function art(d,w=720,pair=d.pair){
+  if(['sail','berry','butterfly'].includes(d.shape))return applique(d.shape,pair,w);
   if(!['star','ring'].includes(d.shape))return Cloth.quilt(pair+d.shape,1,0,w);
   const el=canvas(w),g=el.getContext('2d'),[p,f]=pair.split('').map(Number);
   g.scale(w/800,w/800);g.imageSmoothingQuality='high';
@@ -775,6 +793,99 @@ function art(d,w=720,pair=d.pair){
   }
   return el
 }
+// Fabric appliqué. Draw once in cloth coordinates. The board cuts this exact
+// image into movable squares, so the finished cover and the goal always agree.
+function applique(shape,pair,w){
+  const el=canvas(w),g=el.getContext('2d'),[p,f]=pair.split('').map(Number);
+  g.scale(w/900,w/900);g.imageSmoothingQuality='high';g.lineJoin=g.lineCap='round';
+  const swatches={
+    paper:[4,0,'L'],sky:[5,2,'L'],blue:[5,0,'D'],sea:[0,2,'D'],ivory:[4,2,'L'],
+    red:[1,2,'D'],leaf:[4,6,'D'],fern:[4,2,'D'],gold:[2,2,'G'],sun:[0,2,'G'],
+    main:[p,f,'D'],light:[p,2,'L'],check:[p,1,'D'],linen:[p,2,'D'],dots:[p,3,'D']
+  };
+  function path(a){
+    if(typeof a==='string')return new Path2D(a);
+    const q=new Path2D();for(let j=0;j<a.length;j+=2)q.lineTo(a[j],a[j+1]);q.closePath();return q
+  }
+  function patch(fill,a,small=false){
+    const q=path(a);
+    g.save();
+    g.shadowColor='#43240c70';g.shadowBlur=w*.004;g.shadowOffsetY=w*.003;
+    g.fillStyle='#efe2be';g.fill(q);g.restore();
+    g.save();g.clip(q);
+    const sw=Cloth.material(...swatches[fill]),r=small?205:385;
+    for(let y=0;y<900;y+=r)for(let x=0;x<900;x+=r)g.drawImage(sw,x,y,r+.5,r+.5);
+    g.strokeStyle='#4b230f52';g.lineWidth=7;g.stroke(q);
+    g.setLineDash([6,7]);g.lineWidth=3.6;g.strokeStyle='#fff9dccc';g.stroke(q);
+    g.restore()
+  }
+  const knot=(x,y,r,fill)=>patch(fill,[x,y-r,x+r,y,x,y+r,x-r,y],true);
+  function stem(s,ink,width=6){
+    const q=new Path2D(s);g.save();g.strokeStyle=ink;g.lineWidth=width;g.stroke(q);
+    g.setLineDash([7,6]);g.lineWidth=1.8;g.strokeStyle='#fff3cba6';g.stroke(q);g.restore()
+  }
+  const bg=[0,0,900,0,900,900,0,900];
+  if(shape==='sail'){
+    patch('sky',bg);
+    patch('sun',[112,98,208,98,270,160,270,246,208,308,112,308,50,246,50,160]);
+    stem('M630 142 Q674 121 702 164 Q722 115 777 122 M738 242 Q772 215 793 247 Q807 212 841 216','#384f62',8);
+    patch('linen',[411,61,441,61,441,664,411,664]);
+    patch('red',[421,47,621,101,421,157]);
+    patch('main',[392,203,392,570,86,570]);
+    patch('check',[392,397,392,570,249,570]);
+    patch('ivory',[457,161,804,570,457,570]);
+    patch('main',[457,161,534,251,457,329]);
+    patch('gold',[457,570,457,426,582,570]);
+    patch('check',[457,570,619,355,804,570]);
+    patch('linen',[100,608,822,608,683,768,262,768]);
+    patch('red',[100,608,822,608,785,650,142,650]);
+    for(const x of [300,450,600])knot(x,700,25,'gold');
+    for(let i=0;i<5;i++){
+      const x=i*180;
+      patch('sea',[x,720,x+180,824,x+180,900,x,900]);
+      patch('light',[x,859,x+180,735,x+180,859]);
+      patch('main',[x,790,x+180,900,x,900])
+    }
+  }else if(shape==='berry'){
+    patch('paper',bg);
+    patch('main',[115,315,242,199,450,260,657,199,785,315,785,489,640,675,450,852,260,675,115,489]);
+    patch('linen',[115,315,450,391,260,675,115,489]);
+    patch('check',[450,391,785,315,785,489,640,675]);
+    patch('linen',[260,675,640,675,450,852]);
+    patch('fern',[420,245,453,90,513,50,537,93,489,122,479,245]);
+    for(const [x,y,a,b] of [[137,92,288,245],[761,92,611,245],[93,342,274,233],[809,342,626,233]]){
+      const high=y<200;
+      patch(high?'fern':'leaf',[450,237,a+(high?26:0),high?107:b,x,y,a,high?251:369])
+    }
+    patch('leaf',[450,175,557,280,450,444,343,280]);
+    stem('M451 219 L450 411 M424 225 L172 112 M476 225 L730 113','#d1d97e',4);
+    for(const [x,y] of [[212,435],[333,430],[565,430],[690,435],[301,554],[450,544],[601,554],[404,653],[496,653],[450,753]]){
+      patch('gold',[x,y-27,x+17,y+2,x+10,y+23,x-10,y+23,x-17,y+2],true)
+    }
+  }else{
+    patch('paper',bg);
+    for(let side=0;side<2;side++){
+      g.save();if(side){g.translate(900,0);g.scale(-1,1)}
+      patch('linen',[445,435,249,153,83,60,27,125,69,362,157,490,340,505]);
+      patch('main',[423,431,198,393,95,239,83,100,249,186]);
+      patch('gold',[419,425,126,259,92,105,234,189]);
+      patch('check',[426,435,201,383,124,259]);
+      patch('ivory',[100,172,184,122,263,211,183,294]);
+      knot(182,207,51,'linen');knot(181,207,18,'gold');
+      patch('linen',[434,453,201,442,90,581,126,707,205,747,196,852,279,772,369,710]);
+      patch('main',[422,462,237,484,121,589,171,692,254,707,360,642]);
+      patch('gold',[419,470,269,532,220,708,340,645]);
+      patch('dots',[418,469,165,580,239,483]);
+      knot(217,622,72,'ivory');knot(217,622,44,'red');
+      for(const [x,y,r] of [[69,162,12],[82,245,14],[109,326,18],[150,390,21],[172,720,13],[230,758,16]])knot(x,y,r,'gold');
+      stem('M448 326 Q432 189 349 157','#492c27',9);knot(342,151,19,'linen');
+      g.restore()
+    }
+    patch('fern',[450,274,497,385,478,609,450,724,422,609,403,385]);
+    knot(450,395,39,'gold')
+  }
+  return el
+}
 function sampler(index,source,w=840,edge='#285a4a',focus=-1){
   const el=canvas(w),g=el.getContext('2d'),layout=typeof index==='object'?index:plan(index),cache=new Map();
   g.imageSmoothingQuality='high';g.fillStyle=edge;g.fillRect(0,0,w,w);
@@ -799,7 +910,7 @@ function sampler(index,source,w=840,edge='#285a4a',focus=-1){
 function readPillows(data){
   const raw=data?.pillows, sewn={},drafts={},old=[],custom=[];
   const pair=v=>typeof v==='string'&&/^[0-5][0-8]$/.test(v);
-  for(const d of patterns){
+  for(const d of byId){
     if(pair(raw?.sewn?.[d.id]))sewn[d.id]=raw.sewn[d.id];
     const v=raw?.drafts?.[d.id];
     if(valid(d,v)&&v.some(Boolean))drafts[d.id]=v
@@ -822,7 +933,7 @@ function readPillows(data){
   const allowed=[...old.map(v=>'old:'+v),...custom.map(v=>'my:'+v),...Object.keys(sewn).map(i=>'new:'+i+':'+sewn[i])];
   return {sewn,drafts,custom,old,trims,pin:allowed.includes(pin)?pin:null}
 }
-const api={grid,readPillows,patterns,start,move,valid,plan,art,sampler,canvas};
+const api={grid,readPillows,patterns,byId,retired,catalog,start,move,valid,plan,art,sampler,canvas};
 if(typeof module==='object')module.exports=api;else root.Patchwork=api
 })(globalThis);
 
