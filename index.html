@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="game-release" content="0.5.1">
+<meta name="game-release" content="0.6.0">
 <meta name="theme-color" content="#fcf6e8">
 <meta name="referrer" content="no-referrer">
 <title>Лоскутное тепло · Лоскутинка</title>
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/atelier.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="game-51b688776b42.css">
+<link rel="stylesheet" href="game-2497d550953c.css">
 <script src="vk-bridge-715c31f87943.js" defer></script>
-<script src="game-6cf31f142e88.js" defer></script>
+<script src="game-a00c52466f04.js" defer></script>
 </head>
 <body data-view="map">
 <div id="threadStart" role="status">
@@ -32,6 +32,7 @@
   <nav class="tabs" aria-label="Разделы игры">
     <button id="toMap" data-icon="map">Карта</button>
     <button id="toRoom" data-icon="home">Домик</button>
+    <button id="toPillows" aria-label="Подушки" data-icon="pillow" aria-haspopup="dialog">Подушки</button>
     <button id="toStudio" data-icon="spool">Мастерская</button>
   </nav>
   <div class="tools">
@@ -155,7 +156,7 @@
 <script>
 (()=>{
   if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
-  const sw=navigator.serviceWorker,version='1d046029a260d84e';
+  const sw=navigator.serviceWorker,version='6b7a7d48dc62eed0';
   let ui,showTime=0,timer,reloading=false,busy=false;
   function show(){
     if(ui)return;
