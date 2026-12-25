@@ -135,6 +135,16 @@ h1,h2{font:700 clamp(20px,min(3vw,4svh),29px)/1.25 Lora,serif;margin:2px 0 5px}
  #modal.finished #inside>:not(.result){grid-column:2;justify-self:center}
 }
 
+/* Reset is available on the map without competing with the sewing controls. */
+#restart{display:flex;align-items:center;justify-content:center;gap:4px;flex:none;min-height:40px;padding:5px 9px;border:1px solid #d6bd93;border-radius:12px;background:#fff9e9;color:var(--dark);font:700 13px/1.1 Nunito,sans-serif}
+#restart span{font-size:22px;line-height:1}
+[data-view=sew] #restart{display:none}
+#inside .finish-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 20px;width:100%;margin-top:5px}
+#inside .finish-nav button{min-height:40px}
+@media(max-width:550px){
+ header{gap:7px}.brand{min-width:0;gap:6px;font-size:clamp(14px,4.2vw,18px)}.brand img{width:26px;flex:none}.badge{display:none}#restart{width:89px;padding:4px 5px}#sound{min-width:34px}
+}
+
 </style>
 <meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/portrait.webp">
 </head>
@@ -144,6 +154,7 @@ h1,h2{font:700 clamp(20px,min(3vw,4svh),29px)/1.25 Lora,serif;margin:2px 0 5px}
   <button id="leave" hidden>‹ На луг</button>
   <strong id="level" hidden></strong>
   <span class="badge">Демо</span>
+  <button id="restart" class="restart" aria-label="Начать демоверсию сначала"><span aria-hidden="true">↻</span> Начать сначала</button>
   <button id="sound" aria-label="Музыка" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
 </header>
 <main id="mapView">
@@ -1352,12 +1363,25 @@ function show(kicker,title,...things){
   $('inside').replaceChildren(S.tag('div','over',kicker),S.tag('h2','',title),...things);
   $('inside').querySelector('h2').id='modalName';if(!dialog.open)dialog.showModal();dialog.scrollTop=0
 }
+function restartAsk(fromAlbum=false){
+  show('Демоверсия','Начать сначала?',
+    S.tag('p','','Все пройденные уровни и незаконченные узоры демоверсии на этом устройстве будут сброшены. Настройка музыки и скачанная открытка сохранятся.'),
+    S.button('gold','Начать сначала',()=>{
+      score=0; drafts=blocks.map(()=>null); finaleSeen=false; save(); map()
+    }),
+    S.button('small','Отмена',()=>fromAlbum?album():dialog.close()))
+}
+function finishNav(){
+  const nav=S.tag('div','finish-nav');
+  nav.append(S.button('small','На луг',()=>dialog.close()),S.button('small','Начать сначала',()=>restartAsk(true)));
+  return nav
+}
 function album(focus=-1){
   const pic=makeQuilt(640,score===6?-1:focus);pic.className='result';
   if(score===6){
     show('Ромашковый луг · 6 из 6','Одеяло готово!',pic,S.tag('p','','Лоскутное тепло с Вами!'),
      S.download(card(),'Loskutinka-Romashkovy-lug','Сохранить открытку'),
-     S.button('small','На луг',()=>dialog.close()));
+     finishNav());
     dialog.classList.add('finished')
   }else{
     show('Моё одеяло · '+score+' из 6',focus>=0?blocks[focus].name+' на месте!':'Ромашковый луг',pic,
@@ -1398,7 +1422,7 @@ function play(i){
     drafts[i]=v;if(!v.some(Boolean)){drafts[i]=null;score=Math.max(i+1,score)}save()
   },finish(){map();album(i)}})
 }
-$('leave').onclick=map;$('pup').onclick=guide;$('album').onclick=()=>album();$('dismiss').onclick=()=>dialog.close();
+$('restart').onclick=()=>restartAsk();$('leave').onclick=map;$('pup').onclick=guide;$('album').onclick=()=>album();$('dismiss').onclick=()=>dialog.close();
 map();
 if(score===6&&!finaleSeen)album();
 })();
