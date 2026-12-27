@@ -271,7 +271,7 @@ footer{padding:10px max(4%,env(safe-area-inset-right)) calc(12px + var(--safe)) 
 <dialog id="modal" class="paper" aria-labelledby="modalName">
   <button id="dismiss" aria-label="Закрыть">×</button><div id="inside"></div>
 </dialog>
-<audio id="song" preload="none" src="../snow.mp3" loop></audio>
+<audio id="song" preload="none" src="fir-waltz.mp3" loop></audio>
 <script>
 /* Two header digits select textile and print. The remaining symbols are squares in row order. */
 (function(root){
@@ -1287,13 +1287,17 @@ function art(d,w=720){
     patch('8',[287,389,412,497,370,533,242,439]);
     for(let i=0;i<3;i++){let x=94+i*75;patch('3',[x,248,x+27,129,x+95,72,x+82,175])}break;
   case 5:
-    flakes([[110,172,46],[765,103,34],[163,405,36],[718,403,48],[80,572,26]]);
+    flakes([[110,172,46],[765,103,34],[82,320,36],[812,322,44],[50,516,26]]);
     rect('2',384,667,132,180);
-    patch('4',[450,269,843,757,57,757]);
-    patch('3c',[450,186,777,564,123,564]);
-    patch('3',[450,99,690,387,210,387]);
-    patch('8','M210 387L244 345 Q455 385 654 343 L690 387 Q450 437 210 387 Z');
-    patch('8','M123 564 L166 512 Q450 575 738 518 L777 564 Q472 643 123 564 Z');
+    patch('4',[450,269,867,757,33,757]);
+    patch('3c',[450,186,819,564,81,564]);
+    // Both side tiles of row two need a clear edge and a matching half-bauble.
+    patch('3',[450,99,790,398,110,398]);
+    patch('8','M110 398 L146 366 Q450 414 754 366 L790 398 Q450 461 110 398 Z');
+    patch('8','M81 564 L125 519 Q450 585 775 519 L819 564 Q450 649 81 564 Z');
+    for(const x of [225,675]){
+      knot('1',x,340,26);knot('8',x-8,332,6)
+    }
     thread('M232 651Q503 765 715 613','#eab64d',11);
     for(let [x,y] of [[450,281],[331,473],[555,448],[231,695],[475,665],[645,707]]){knot('1',x,y,35);knot('8',x-11,y-11,7)}
     star('5',450,124,111);knot('8',450,124,23);
