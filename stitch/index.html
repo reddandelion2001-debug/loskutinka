@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15493f">
+<title>Золотая строчка · Лоскутное тепло</title>
+<meta name="description" content="Ведите ткань за золотой ниточкой и простегайте зимний узор.">
+<meta property="og:title" content="Золотая строчка · Игра в подарок">
+<meta property="og:description" content="Ведите ткань за золотой ниточкой и простегайте зимний узор.">
+<meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/stitch/card.jpg">
+<link rel="icon" href="../heart.svg">
+<style>
+.stitchPlay{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px);width:100%;margin:auto;box-sizing:border-box;color:#493025}
+.stitchField{position:relative;flex:none;isolation:isolate;width:var(--board,min(46vw,60svh,510px));aspect-ratio:1;box-shadow:0 0 0 4px #fff5d8,0 0 0 5px #b58b5c,0 0 0 11px #fff5df,0 0 0 12px #82593877,3px 14px 28px #5b2b134a;background:#876949;transform:rotate(-1deg);border-radius:1px;transition:transform .35s}
+.stitchField.sewn{transform:rotate(0) scale(1.03)}
+.stitchField .stitchTile,.stitchFixed{position:absolute;display:block;margin:0;padding:0;min-width:0;min-height:0;border:0;border-radius:0;background:#f8eaca;box-shadow:none;overflow:hidden;touch-action:manipulation}
+.stitchField .stitchTile:active{scale:.95}
+.stitchField canvas,.stitchSample canvas{display:block;width:100%;height:100%;transition:transform .3s cubic-bezier(.21,.74,.36,1.14);pointer-events:none}
+.stitchField .stitchTile:after,.stitchFixed:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #68492066,inset 2px 3px 7px #532f1920;pointer-events:none}
+.stitchField .stitchTile.guide:after,.stitchField .stitchTile:focus-visible:after{box-shadow:inset 0 0 0 4px #f7a428,inset 0 0 0 7px #fff8cc;animation:markStitch 1.3s ease-in-out infinite alternate}
+.stitchTile.guide:before{content:'↻';position:absolute;display:grid;place-items:center;z-index:2;inset:0;margin:auto;width:36px;height:36px;background:#fff9e6;border:2px solid #e3a244;color:#8f4a17;border-radius:50%;font:bold 26px/1 Arial;box-shadow:0 2px 7px #48150566}
+@keyframes markStitch{to{background:#ffde6e3d}}
+.stitchPanel{width:min(360px,39vw);padding:22px;border-radius:22px;background:#fffaf0f5;box-shadow:0 6px 16px #63311335;outline:1px dashed #bb8b62;outline-offset:-7px}
+.stitchRef,.stitchBtns{display:flex;align-items:center;gap:14px}
+.stitchSample{width:42%;max-width:145px;aspect-ratio:1;flex:none;box-shadow:0 0 0 2px #fffbed,0 0 0 3px #8e6b4870,1px 3px 9px #5b32152e}
+.stitchStatus{display:grid;gap:5px;text-align:left;line-height:1.28}
+.stitchEyebrow{font:bold 11px/1.2 Nunito,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#995125}
+.stitchCount{font:700 clamp(16px,2.1vw,20px)/1.2 Lora,serif}
+.stitchHow,.stitchTip{font:600 15px/1.3 Nunito,sans-serif;color:#654939}
+.stitchPanel .stitchTip{margin:14px 0 0;padding-top:12px;border-top:1px dashed #bb8b6280;text-align:left}
+.stitchBtns{gap:9px;margin-top:16px}
+.stitchBtns button,.stitchDownload{border-radius:14px;padding:8px;flex:1;min-height:42px;border:1px solid #c2a77e;background:#fff7e7;font:700 15px/1.25 Nunito,sans-serif;color:#583821;box-shadow:0 2px 2px #5d38111c;display:grid;place-items:center;text-decoration:none}
+.stitchBtns button:disabled{opacity:.52}
+.stitchBtns .stitchHelp,.stitchDownload{color:#fff9e9;background:#236652;border-color:#1d5749}
+.stitchFallback{margin:12px 0 0;font:500 14px/1.4 Nunito,sans-serif;color:#5a3e2e;text-align:center}
+.stitchFallback summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stitchFallback img{width:100%;display:block;touch-action:auto;user-select:auto;-webkit-touch-callout:default}
+@media (max-aspect-ratio:1/1),(max-width:650px) and (min-height:545px){
+.stitchPlay{flex-direction:column;gap:24px}
+.stitchField{width:var(--portraitBoard,min(80vw,47svh,460px))}
+.stitchPanel{width:min(94%,420px);padding:17px}
+.stitchSample{width:min(30%,15svh)}
+.stitchRef{gap:15px}.stitchBtns{margin-top:12px}
+.stitchHow,.stitchTip{font-size:14px}
+}
+@media(max-height:705px){.stitchPanel .stitchTip{display:none}.stitchPanel{padding:16px}.stitchBtns button{font-size:14px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.stitchPanel{width:min(43vw,340px)}.stitchHow{font-size:13px}.stitchSample{width:35%}.stitchBtns{margin-top:11px}}
+@media(prefers-reduced-motion:reduce){.stitchField,.stitchField *,.stitchTile:after{animation:none!important;transition:none!important}}
+
+</style>
+<style>
+@font-face{font-family:Lora;src:url(../lora-cyrillic-700-normal.woff2);font-weight:700;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Lora;src:url(../lora-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(../nunito-cyrillic-500-normal.woff2);font-weight:500;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Nunito;src:url(../nunito-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Nunito;src:url(../nunito-cyrillic-700-normal.woff2);font-weight:700;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Nunito;src:url(../nunito-latin-700-normal.woff2);font-weight:700;font-display:swap}
+
+.sendbox,.club-invite,.prize-box,.join{box-sizing:border-box;font:500 16px/1.35 Nunito,sans-serif;color:#553321}
+.sendbox{position:fixed;inset:0;text-align:center;margin:auto;width:min(92vw,400px);background:#fff8e9;max-height:92dvh;border:2px solid #e8c48a;box-shadow:0 12px 40px #23100766;border-radius:22px;padding:24px 19px;outline:1px dashed #b58b5c;outline-offset:-8px}
+.sendbox::backdrop{background:#152a28b3}
+.sendbox small,.prize-box small{font-weight:700;color:#9e3c33}
+.sendbox h2{color:#184b42;font:700 24px/1.2 Lora,serif;margin:5px auto}
+.sendbox input{box-sizing:border-box;color:#24443e;border:1px solid #b78a5a;border-radius:10px;font:inherit;width:100%;padding:10px;margin-bottom:12px}
+.sendbox button,.prize-box button{display:block;width:100%;font:700 16px Nunito,sans-serif;cursor:pointer;padding:9px 5px;border:0;border-radius:25px;min-height:44px}
+.sendbox .confirm,.prize-box .confirm,.club-invite .club-link{background:linear-gradient(#34826a,#175446);color:white;box-shadow:0 2px 0 #103d31;outline-offset:-5px;outline:1px dashed #ffedc496}
+.sendbox .sub,.prize-box .sub{background:none;color:#175446;text-decoration:underline;text-underline-offset:3px}
+.prize-box{max-width:330px;margin:6px auto;width:100%;text-align:center}
+.prize-box .confirm{margin-top:7px}
+.club-invite{display:grid;grid-template-columns: minmax(88px,.69fr) minmax(0,1.31fr);gap:10px;align-items:center;width:100%;max-width:415px;padding:12px 9px;border:1px dashed #bb9061;border-radius:16px;background:#fff3d9;text-align:left;margin:8px auto}
+.club-qr{display:flex;justify-content:center;align-items:center;background:white;border-radius:8px;align-self:center;min-width:0}
+.club-qr img{display:block;width:100%;max-width:148px;height:auto;image-rendering:pixelated}
+.club-info{display:flex;flex-direction:column;gap:7px;min-width:0}
+.club-info h3{font:700 clamp(15px,3.8vw,18px)/1.2 Lora,serif;color:#205945;margin:0}
+.club-invite .club-info p,#inside .club-info p{font-size:14px;line-height:1.28;margin:0}
+.club-invite .club-info .club-link{display:block;width:100%;min-width:0;text-align:center;text-decoration:none;padding:11px 6px;font:700 15px/1.2 Nunito,sans-serif;margin:0;color:#fff;border-radius:22px}
+.club-link:after{pointer-events:none}
+.join summary{color:#194f44;cursor:pointer;font-weight:700}
+#modal.finished:has(.prize-box) #inside{align-content:start}
+
+
+</style>
+<style>
+:root{font:500 16px/1.35 Nunito,sans-serif;color:#543121;--pine:#155848;--berry:#9a283a;--rim:#d7b881;--safe:max(0px,env(safe-area-inset-bottom));--bar:clamp(54px,8svh,70px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;background:#113f38;display:flex;flex-direction:column;overflow:hidden}
+body:before{content:'';position:fixed;inset:0;background:url(../demo/sewing-room.webp) center/100% 100% no-repeat;z-index:-1}
+@media(max-aspect-ratio:3/4){body:before{width:100dvh;height:100vw;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(90deg)}}
+button{color:inherit;font:inherit;font-weight:700;cursor:pointer;background:none;padding:0;border:0;touch-action:manipulation;user-select:none}
+button:active{scale:.97}
+:focus-visible{outline:3px solid #d87c37;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.desc strong{font:700 clamp(20px,4.9vw,28px)/1.16 Lora,serif;color:var(--pine)}
+header{display:grid;grid-template-columns:1fr max-content 1fr;align-items:center;background:linear-gradient(#fffdf3,#ffedcc);min-height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(3vw,env(safe-area-inset-right)) 0 max(3vw,env(safe-area-inset-left));border-bottom:1px dashed #bb9061;box-shadow:0 2px 6px #331e0a73;z-index:3;gap:6px;color:var(--pine)}
+h1{font-size:clamp(16px,4.35vw,25px)}
+#back{justify-self:start;white-space:nowrap;min-height:44px;font-size:clamp(14px,3.8vw,18px)}
+#mute{justify-self:end;width:40px;height:44px;display:grid;place-items:center}
+#mute[aria-pressed=true] #off{display:none}
+#stage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,2.4svh,28px) max(3vw,env(safe-area-inset-right)) calc(16px + var(--safe)) max(3vw,env(safe-area-inset-left))}
+#stage>div{flex:none;margin-block:auto;width:min(100%,460px)}
+#stage .hub,#stage .finish{width:min(100%,860px)}
+.paper{border:2px solid #f8d59e;outline:1px dashed #caa168;outline-offset:-6px;background:repeating-linear-gradient(90deg,#9b501107 0 1px,transparent 1px 3px),linear-gradient(140deg,#fffdfa,#fff2d6);border-radius:21px;padding:clamp(15px,2.3svh,24px);text-align:center;box-shadow:inset 0 2px 5px white,0 4px 0 #9c6035,0 7px 14px #20110050}
+.label{display:block;color:var(--berry);text-transform:uppercase;letter-spacing:1.55px;font:700 12px/1.2 Nunito,sans-serif}
+.hub{display:grid;gap:clamp(12px,2svh,24px)}
+.above{display:flex;align-items:center;justify-content:center;gap:14px;color:#fffbdf;text-shadow:0 2px 4px #0f201e}
+.host{height:clamp(100px,17svh,175px);filter:drop-shadow(0 3px 4px #07141377);animation:sway 4s ease-in-out infinite alternate;transform-origin:50% 95%}
+@keyframes sway{to{transform:rotate(-4deg)}}
+.welcome .label{color:#ffdc93}
+.welcome h2{color:#fff7d9;font-size:clamp(24px,6.3vw,41px);margin:5px 0}
+.welcome p{font-size:clamp(15px,3.8vw,19px);max-width:370px}
+.choices{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.tile{padding:10px 15px 7px;min-width:0}
+.pick{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding-block:9px}
+.pick i{color:#a9592e;font:700 30px Lora,serif}
+.desc{flex:1;display:grid;gap:5px}
+.desc strong{font-size:clamp(17px,4.6vw,23px)}
+.desc span{font-size:clamp(14px,3.7vw,16px);font-weight:500;line-height:1.22}
+.sample,.ornaments{flex:none;width:clamp(62px,11svh,97px);aspect-ratio:1;position:relative;filter:drop-shadow(0 3px 2px #4c1b1447)}
+.sample canvas{display:block;transform:rotate(-6deg);width:100%;border:3px solid #1f6758;border-radius:4px}
+.ornaments img{position:absolute;width:60%}
+.ornaments img:first-child{top:-5%;left:0;transform:rotate(-13deg)}
+.ornaments img:nth-child(2){bottom:0;right:-5%;transform:rotate(18deg)}
+.ornaments img:nth-child(3){bottom:-4%;left:-4%;width:50%}
+.ornaments.single img{width:100%;top:0;transform:none}
+.under{border-top:1px dashed var(--rim);display:flex;align-items:center;justify-content:space-between}
+.under .startHere{font-weight:700;color:#764727;font-size:14px;text-align:left;min-height:36px}
+.under .earned{color:var(--pine)}
+.offer{color:var(--berry);font:700 15px Nunito,sans-serif;min-height:39px;padding-inline:5px;text-decoration:underline;text-underline-offset:3px}
+.tools,.hubnav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.line,.pine,.link,.post .sub{padding:9px 16px;min-height:43px;border:1px solid #c59c69;border-radius:22px;background:#fff7e6;color:var(--pine);box-shadow:0 2px 2px #4021002b}
+.pine,.hubnav .line{position:relative;background:linear-gradient(#34866a,#145342);color:#fff6e2;border:2px solid #ffe2a6;box-shadow:0 3px 0 #0f3e35,0 5px 6px #14090642;outline:1px dashed #f8ebbb99;outline-offset:-6px;padding:11px 22px}
+.link,.post .sub{border:0;background:none;text-decoration:underline;text-underline-offset:3px;box-shadow:none;padding-inline:8px}
+.hubnav .line{background:linear-gradient(#bb4353,#8e2332)}
+.finish{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:center}
+.win,.postwrap{display:grid;justify-items:center;gap:11px}
+.result{display:block;width:min(100%,33svh,325px);filter:drop-shadow(0 3px 4px #471e1566)}
+img.result{max-width:163px}
+.post{width:100%}.post .tools{margin:5px auto 16px}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.sparkles i{position:absolute;top:-40px;color:#ffda8b;animation:confetti 2s ease-out forwards}
+.sparkles i:nth-child(3n){color:#e15e68}
+@keyframes confetti{to{transform:translate(-46px,115vh) rotate(350deg)}}
+@media(max-width:740px){
+ header{grid-template-columns:max-content 1fr max-content;text-align:center}
+ #stage .hub,#stage .finish{max-width:448px}
+ .hub{gap:15px}.choices,.finish{grid-template-columns:1fr;gap:12px}
+ .tile{padding:7px 13px 5px}.pick{padding:6px 0;gap:12px}
+ .desc{gap:2px}.desc strong{font-size:clamp(17px,4.6vw,20px)}
+ .sample,.ornaments{width:clamp(56px,8.3svh,77px)}
+ .under .startHere{font-size:13px}.offer{min-height:35px;font-size:14px}
+ .host{height:clamp(88px,13svh,134px)}
+ .above{gap:10px}.welcome h2{margin:3px 0}
+ .welcome p{line-height:1.21}.result{width:min(78%,240px)}
+}
+@media(max-width:370px){.pick{gap:8px}.desc span{font-size:13px}.hubnav .line,.hubnav .pine{font-size:14px;padding-inline:15px}.under .startHere{font-size:12px}}
+@media(max-height:500px){.host{height:80px}.above{gap:15px}.welcome h2{font-size:25px}.welcome p{font-size:15px}.choices{gap:12px}.sample,.ornaments{width:60px}.pick{gap:10px;padding-block:3px}.tile{padding:8px 14px 5px}.under small,.desc span{font-size:13px}.desc strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#stage .playbox{display:grid;justify-items:stretch;gap:clamp(8px,1.6svh,17px);width:min(100%,555px,calc(63svh + 36px));padding:clamp(12px,2svh,20px)}
+.round{display:grid;gap:3px}.round h2{font-size:clamp(18px,2.9svh,26px)}
+.meter{display:flex;justify-content:space-between;align-items:center;background:#f3e3c4;padding:6px 12px;border-radius:12px;gap:6px;color:#664424;box-shadow:inset 0 1px 3px #50230035}
+.target,.moves{display:flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.15}
+.meter small{font-weight:700;font-size:14px}.meter b{color:var(--pine);font:700 clamp(16px,2.6svh,23px) Lora,serif}
+.target img{width:28px;height:28px;margin-right:-5px}
+.moves{border-left:1px dashed #ba8f5f;padding-left:9px}
+.matchboard,.fabricboard{box-sizing:border-box;aspect-ratio:1;align-self:center;justify-self:center;width:100%;user-select:none;touch-action:none;position:relative;overflow:hidden;border:4px solid #884c2b;outline:1px solid #efcd8e;box-shadow:0 3px 4px #39150052,inset 0 3px 6px #5520165c;border-radius:15px;background:#d9b37f}
+.matchboard{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);padding:3px;gap:2px}
+.cell{background:linear-gradient(145deg,#fff9e2,#eed4ae);box-shadow:inset 0 0 3px #fff3da,0 1px 2px #4e291e4a;border-radius:17%;display:grid;place-items:center;min-height:0;min-width:0;position:relative}
+.cell img{display:block;width:94%;height:94%;object-fit:contain;position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1px #4e180944)}
+.cell[aria-pressed=true],.cell.hint{background:#ffde82;outline:3px solid #b54828;outline-offset:-3px;z-index:2}
+.cell.hint{outline-color:#116351;animation:mark 1s ease-in-out infinite alternate}
+@keyframes mark{to{background:#fffaf0;box-shadow:inset 0 0 9px #13715b}}
+.cell.disappear img{animation:poof .23s ease-in forwards}
+@keyframes poof{45%{transform:scale(1.13) rotate(7deg)}100%{opacity:0;transform:scale(.3)}}
+.instruct{display:grid;gap:7px}.instruction{font-size:clamp(14px,2.1svh,17px);line-height:1.24;min-height:2.48em;text-wrap:pretty;align-self:center}
+.retry{display:grid;gap:12px}.retry img{width:120px;justify-self:center}
+@media(max-width:420px){.meter{padding:5px 8px}.target,.moves{gap:6px}.target:has(img) small{display:none}.moves{padding-left:6px}.meter b{font-size:17px}.target img{width:25px;height:25px}}
+@media(max-height:700px) and (orientation:portrait){#stage .playbox{gap:7px;width:min(100%,calc(100svh - 244px));min-width:min(100%,300px)}.instruction{font-size:14px}.instruct{gap:4px}.round h2{font-size:18px}.round .label{font-size:10px}}
+@media(min-aspect-ratio:13/10) and (max-height:680px){
+ #stage{padding-block:7px 12px}
+ #stage .playbox{width:min(100%,890px);grid-template-columns:min(42vw,calc(100svh - var(--bar) - 48px)) 1fr;grid-template-rows:auto auto 1fr;column-gap:17px;align-items:center;padding:11px 15px}
+ .playbox>.matchboard,.playbox>.fabricboard{grid-column:1;grid-row:1/4}
+ .round,.meter,.instruct{grid-column:2}
+ .instruction{min-height:0}.instruct{align-self:center;gap:8px}.target:has(img) small{display:none}
+}
+
+.fabricboard canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.fabricboard canvas:active{cursor:grabbing}
+.feed .line{flex:1;padding:10px 6px;font-size:17px}
+.feed .prompt{background:#1b674f;color:white;outline:1px dashed #ffedc5;outline-offset:-5px}
+.seammeter{display:flex;align-items:center;gap:12px;color:var(--pine)}
+.seamline{width:0;flex:1;height:14px;accent-color:var(--pine)}
+.shape{display:flex;justify-content:space-between;align-items:center}
+.shape canvas{width:44%;max-width:155px}
+.machine .instruct{gap:4px}.machine .link{min-height:37px;font-size:15px;padding-block:5px}
+@media(min-height:701px){#stage .machine{width:min(100%,555px,calc(100svh - 345px))}}
+@media(max-height:700px) and (orientation:portrait){#stage .machine{width:min(100%,calc(100svh - 287px));min-width:min(100%,262px)}.machine .link{font-size:14px;padding-inline:5px}}
+@media(min-aspect-ratio:13/10) and (max-height:680px){#stage .machine{row-gap:5px}.machine .instruct{gap:3px}.machine .link{font-size:14px;min-height:35px}}
+
+.course{display:grid;gap:clamp(7px,1.3svh,13px);justify-items:center;align-items:center}
+.course .instruction{min-height:0}.course .link{min-height:36px;padding:4px 7px;font-size:15px}
+.row{width:100%;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.chip{min-height:39px;font-size:15px;padding:6px 12px;border:1px solid #d6ba88;border-radius:12px;background:#fff9ed}
+.chip[aria-pressed=true]{background:var(--pine);color:#fff8df;border-color:var(--pine)}
+.chip:disabled{opacity:.55}.chip:disabled:after{content:' ✓'}
+.blanket,.join-grid,.cutting,.stack{width:min(100%,42svh);margin:4px auto;display:block;position:relative;box-shadow:0 3px 9px #2c170f54}
+.cutting{border:6px solid #245e50;border-radius:10px;background:#205544;aspect-ratio:66/51;touch-action:none}
+.cutting canvas,.join-grid canvas,.stack canvas{display:block;width:100%;pointer-events:none}
+.cut{width:100%;position:absolute;left:0;translate:0 -50%;height:23%;border:0}
+.cut:before{content:'';position:absolute;inset:50% 0 auto;height:0;border-top:3px dashed #fff8cc;filter:drop-shadow(0 1px 2px #302010)}
+.cut:not(:disabled):after{content:'✂';position:absolute;left:clamp(5px,var(--along,0%),calc(100% - 44px));top:50%;translate:0 -50%;width:43px;height:43px;border-radius:50%;background:#ffcf74;font:26px/43px serif;box-shadow:0 3px 5px #6b380e88}
+.cut.cutdone:before{border-top:7px solid #19463f;box-shadow:0 3px 4px #39260d99}
+#stage .courseblock{width:min(100%,940px);text-align:center;--portraitBoard:min(77vw,43svh);--board:min(40vw,55svh)}
+.stepTitle{color:#fff6d8;text-shadow:0 2px 3px #442214;margin:0 auto 26px}.piece{margin-bottom:20px}
+.join-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:7px;gap:4px;background:#164f42;aspect-ratio:1}
+.join-grid button{position:relative}.loose canvas{opacity:.25;filter:grayscale(.7)}.wanted canvas{opacity:.9;filter:none}
+.wanted:after,.pinpoint:not(:disabled):after{content:'+';font:bold 27px/33px Nunito,sans-serif;position:absolute;inset:0;margin:auto;background:#ffca56;color:#642b14;border:2px solid #ffeac0;border-radius:50%;box-shadow:0 2px 6px #4c280d90;width:33px;height:33px}
+.wanted{outline:2px dashed #ffd05f;outline-offset:-1px}
+.smallnote{font-weight:700;color:var(--pine);line-height:1.26}
+.stack{aspect-ratio:1.27;background:repeating-linear-gradient(0deg,#185349,#1a6055 1px,#1b574b 2px,#1b574b 15px);border-radius:16px;box-shadow:inset 0 3px 9px #0f392e}
+.layer{position:absolute;left:22%;bottom:2%;transform:scaleY(.66) rotate(45deg);width:56%;aspect-ratio:1;box-shadow:5px 5px 3px #17211a77;border:2px dashed #fff5c3}
+.layer.l1{bottom:15%;border-radius:4%;background:#fffaf0;box-shadow:0 0 9px 5px #fcf6e8aa,6px 6px 5px #28191080}
+.layer.l2{bottom:28%}
+.pin-grid{display:block;padding:0}
+.pin-grid .pinpoint{width:20%;aspect-ratio:1;display:grid;place-items:center;position:absolute;translate:-50% -50%}
+.pinpoint:before{content:'';border:2px dashed #fff7cd;width:43%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #4125117a;position:absolute}
+.pinpoint.fixed:before{width:45%;height:3px;background:#fff9c6;border:none;border-radius:0;rotate:-45deg;box-shadow:0 1px 2px #261409}
+.pinpoint.fixed:after{content:'';width:25%;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 30% 25%,#ffdec6,#ba173a 48%,#601124);box-shadow:0 1px 2px #30200f;position:absolute;left:53%;top:23%}
+@media(max-width:425px){.chip{padding:5px 8px;font-size:14px}.layer-row .chip{flex:1}.course{padding:14px}.course .blanket{width:min(100%,39svh)}}
+@media(max-height:710px) and (orientation:portrait){.course .blanket{width:min(100%,34svh)}.course .chip{font-size:13px;padding:4px 6px}.course .link{font-size:14px}.course{gap:6px}.course .row{gap:4px}}
+@media(min-aspect-ratio:13/10) and (max-height:680px){
+ #stage .course{width:min(100%,875px);grid-template-columns:min(38vw,68svh) 1fr;gap:6px 16px;padding:13px}
+ .course>*{grid-column:2}.course :is(.blanket,.join-grid,.cutting,.stack){grid-column:1;grid-row:1/10;width:100%}.course .link{min-height:28px;font-size:14px}.course .pine,.chip{min-height:34px;padding:6px 11px;font-size:14px}.course .instruction{font-size:14px}
+}
+
+
+.hub .tile{position:relative}
+.hub .offer,.hub .startHere{position:relative;z-index:1}
+.hub .offer{min-width:78px}
+@media(max-width:740px) and (min-height:681px) and (max-height:879px){
+  body[data-game="gifts"] #stage{padding-block:10px calc(11px + var(--safe))}
+  .hub{gap:12px}.hub .host{height:clamp(82px,11.8svh,102px)}
+  .hub .choices{gap:10px}.hub .tile{padding-block:6px 3px}
+  .hub .pick{padding-block:4px 7px}.hub .sample,.hub .ornaments{width:clamp(52px,7.85svh,65px)}
+  .hub .under button{min-height:34px}.hub .desc{gap:3px}
+}
+@media(max-width:740px) and (max-height:735px){
+  .hub .welcome .label{display:none}.hub .welcome p{font-size:14px}
+  .hub .desc span{font-size:13px}.hub .desc strong{font-size:17px}
+}
+
+</style>
+</head>
+<body data-game="stitch">
+<header>
+  <button id="back">‹ Все игры</button>
+  <h1>Золотая строчка</h1>
+  <button id="mute" aria-label="Музыка" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
+</header>
+<main id="stage"><noscript>Для игры включите JavaScript в браузере.</noscript></main>
+<audio id="song" preload="none" src="../demo/fir-waltz.mp3" loop></audio>
+<script>
+/* Two header digits select textile and print. The remaining symbols are squares in row order. */
+(function(root){
+  const palettes=[
+    ['Море','#2f777f','#d5e6db','#ffdd8e','#ed8b72'],
+    ['Сад','#a03153','#bbcc8e','#efc369','#fa9b88'],
+    ['Солнце','#9d4353','#d6a23c','#ffd36b','#f2a58b'],
+    ['Сирень','#705888','#e0cfe4','#f7ccb5','#e9a1ca'],
+    ['Лес','#386146','#e2e4bb','#f9c379','#d88d58'],
+    ['Небо','#3e608b','#cee1ed','#ffe197','#e3ad8b']
+  ];
+  const fabrics=['Цветы','Клетка','Лён','Горошек','Сердечки','Звёзды','Веточки','Ленты','Кружево'];
+  const samples=[
+    ['Ромб','3021'],['Вертушка','0132'],['Дорожки','0000'],['Стрела','2031'],
+    ['Волна','0202'],['Стрелки','1212'],['Конверт','0321'],['Мельница','3201'],
+    ['Уголки','0123'],['Паруса','1122'],['Шеврон','1302'],['Компас','1023']
+  ];
+  // Geometry shared by the pattern book, editor, puzzle and print renderer.
+  // Clockwise from bottom-left for diagonal halves, from north for geese.
+  // LDGY and BCRA change fabric in the editor and stay sewn in a puzzle.
+  const groups=['0123','4567','NESW','IJKM','UV','LDGY','BCRA','OX'];
+  const families=Object.fromEntries(groups.flatMap(g=>Array.from(g,c=>[c,g])));
+  const family=c=>families[c],angle=c=>family(c).indexOf(c);
+  const anchor=c=>family(c)==='LDGY'||family(c)==='BCRA';
+  const cycle=(c,d=1)=>{
+    const g=family(c);
+    return g[(angle(c)+d%g.length+g.length)%g.length]
+  };
+  const rotate=(c,d=1)=>anchor(c)?c:cycle(c,d);
+  const flipAcross=Object.fromEntries(groups.flatMap((g,i)=>Array.from(g,(c,j)=>[c,
+    ['3210','4765','NWSE','IMKJ','UV','LDGY','BCRA','OX'][i][j]
+  ])));
+  const across=c=>flipAcross[c],down=c=>rotate(across(c),2);
+  const mirror=(line,flip)=>line+Array.from(line.slice(0,-1)).reverse().map(flip).join('');
+  // Small charts include the middle column. Medallions include the middle row.
+  // Rotating charts specify the north-west quadrant and the ray up to the centre.
+  function medallion(name,pair,chart){
+    const rows=chart.split(' ').map(row=>mirror(row,across));
+    return [name,rows.concat(rows.slice(0,-1).reverse().map(row=>Array.from(row,down).join(''))).join(''),pair]
+  }
+  function upright(name,pair,chart){
+    return [name,chart.split(' ').map(row=>mirror(row,across)).join(''),pair]
+  }
+  function spinner(name,pair,chart,hub){
+    const rows=chart.split(' '),m=rows.length,n=2*m+1,blocks=[];
+    blocks[m*n+m]=hub;
+    rows.forEach((row,y)=>Array.from(row).forEach((shape,x)=>{
+      let a=x,b=y;
+      for(let j=0;j<4;j++){
+        blocks[b*n+a]=rotate(shape,j);
+        [a,b]=[n-1-b,a]
+      }
+    }));
+    return [name,blocks.join(''),pair]
+  }
+  // Individually drafted odd blocks. The last symbol of each mirrored row
+  // sits on the seam of symmetry. All four books are independent designs.
+  const oddBooks={
+    3:[
+      medallion('Звезда Огайо', '50','LU VR'),
+      spinner('Дружба', '12','L0','D'),
+      medallion('Маслобойка', '40','3I ML'),
+      upright('Бутон', '32','06 2G LO'),
+      medallion('Оберег', '02','3D LB'),
+      spinner('Компас ветров', '51','3L','A'),
+      medallion('Четыре луча', '22','L4 7R'),
+      upright('Лодочка', '00','L4 34 2D'),
+      medallion('Конфета', '31','0L 5G'),
+      spinner('Флюгер', '42','2J','C'),
+      medallion('Зимнее солнце', '52','3N WG'),
+      medallion('Крестик', '10','A6 5C')
+    ],
+    5:[
+      medallion('Двойная звезда','02','L34 3SN 7WR'),
+      upright('Тюльпан','10','L4L 3D4 2DG L2D L0O'),
+      spinner('Лопасти','50','LL0 302','G'),
+      medallion('Свадебное кольцо','30','L3I 31L MLB'),
+      upright('Пряничный домик','42','LL4 L3D 3DC LDG LDA'),
+      medallion('Колодец','12','3II M3I MMR'),
+      medallion('Василёк','52','3L4 L3N 7WA'),
+      upright('Сердечко','10','3DS DDD 2DC L2D LL6'),
+      spinner('Четыре паруса','02','LL0 L30','B'),
+      medallion('Лоскутный бант','31','DL6 2DL L5G'),
+      medallion('Полярная звезда','50','LL4 L3S 7ED'),
+      medallion('Вышитая салфетка','40','BUI VLA M5R')
+    ],
+    7:[
+      medallion('Звезда швеи','12','BL34 L3DS 3D14 7E7G'),
+      upright('Ель на опушке','42','LLL4 LL3D L3DD LL34 L3DD 3DDD ALBD'),
+      medallion('Гранатовый браслет','10','LL3I L3DL 3D1A ML5R'),
+      spinner('Водоворот','02','LL30 L30I 3013','G'),
+      upright('Бабочка','32','3LLL D0L4 2D3D L5DG 3D2D D1L6 2LLL'),
+      medallion('Звёздный венок','50','LULB VRVL LUL6 B57G'),
+      medallion('Плитка изразца','01','3II4 M3I6 MM3N 75WG'),
+      upright('Маяк','52','LLLA LL34 LLDG LL3D LLMR 304D 120D'),
+      spinner('Карусель','30','L3I0 LML7 3D10','R'),
+      medallion('Цветок клевера','40','L3L4 3C0D L21N 7DWA'),
+      medallion('Янтарная брошь','22','A3II 31L4 ML3S M7EG'),
+      medallion('Бабушкин коврик','12','B64U 5AD4 7DBN V7WG')
+    ],
+    9:[
+      medallion('Роза Севера','52','ALL34 LL3DS L3D14 3D13N 7E7WR'),
+      upright('Дом у реки','10','LALLA LLL34 LL3DD L3DDC 3DDDD LDGDL LDGDR 3DDDD 1204B'),
+      spinner('Хоровод','40','BL3I0 L3DL7 3D130 ML303','R'),
+      medallion('Морозное окно','50','3IIIL M3IL4 MM34S MLVBN L7EWR'),
+      upright('Аленький цветочек','12','LLL4L L4LD4 LD3DG L2DDD LL2DD 30L2D 2D0LO L2D0O LLL2O'),
+      medallion('Семейная реликвия','30','3III4 MBL3D ML31L M3L3I 7DLMA'),
+      medallion('Солнечное кружево','22','BL4LU L3D04 7R5U4 L215N V57WA'),
+      upright('Парусник','02','LLLL4 LLL3D LL3DD L3DDC 3DDDD LLLLG 2DDDD L2DDD 03034'),
+      spinner('Шёлковые ленты','32','L3II0 LML37 3D10I 2L302','G'),
+      medallion('Кафедральные окна','51','3I4IL M3SN4 7ECA6 MW7RS L75EG'),
+      medallion('Ситцевая поляна','40','L4BL4 7R536 L6L7D L3D1N 75DWA'),
+      medallion('Царский платок','10','B3IIU 31L3D ML3DV M3D14 VD57R')
+    ]
+  };
+  // Orientation of the dark triangle by the signs of its x/y direction.
+  const corner=(x,y)=>x<0?(y<0?1:0):(y<0?2:3);
+  const names=['Алмазная россыпь','Крылья мельницы','Плетёнка','Северная звезда','Синие волны','Оконца','Расшитый платок','Калейдоскоп','Еловые ветви','Ковровая дорожка','Витраж','Бабушкин сад'];
+  const large=['Сапфировые ромбы','Звёзды над рекой','Корзинка','Роза ветров','Морской зигзаг','Одеяло «Сказка»','Цветная кайма','Лоскутный медальон','Танец ёлочек','Веретено','Мозаика Татьяны','Сад под снегом'];
+  function evenMotif(n,k){
+    const R=n-1,a=[];
+    for(let j=0;j<n*n;j++){
+      const x=j%n,y=j/n|0,u=2*x-R,v=2*y-R,X=Math.abs(u),Y=Math.abs(v),r=Math.max(X,Y),s=Math.min(X,Y);
+      const dir=corner(u||1,v||-1),d=corner(x%2?1:-1,y%2?1:-1);
+      const spin=(u<0?1:0)+(v<0?1:0);
+      let t;
+      switch(k){
+        case 0:t=d+2+2*((x>>1)+(y>>1))%4;break;
+        case 1:t=dir+1+2*+(Y>X)+2*(r%4>1);break;
+        case 2:t=(y%2?2:0)+(x%2?1:0)+2*((x+y>>1)%2);break;
+        case 3:t=dir+2*+(X+Y>=n)+(X===Y?2:0);break;
+        case 4:t=[3,0,0,3][x%4]+2*(y%2);break;
+        case 5:{
+          // Four corner medallions and a central square, as on a nine-patch quilt.
+          const q=Math.max(1,Math.floor(n/3)),i=x<q?0:x>=n-q?2:1,h=y<q?0:y>=n-q?2:1;
+          const inward=corner([q-1,R,2*n-q-1][i]-2*x,[q-1,R,2*n-q-1][h]-2*y);
+          t=(i+h)%2?dir+(X>Y?1:3):inward+2*((x+y)%2);break
+        }
+        case 6:t=r===R?dir+(Y>X?1:3):r===R-2?dir+2:d;break;
+        case 7:t=dir+2*((X+Y>>2)%2)+2*+(X>Y);break;
+        case 8:t=(x%4<2?3:0)+2*((y+(x>>2))%2);break;
+        case 9:t=corner(((x+y)%4<2)?-1:1,((x-y+4*n)%4<2)?-1:1);break;
+        case 10:t=(d+2+((x>>1)+2*(y>>1))%4);break;
+        default:t=dir+((r-s)/2%2)*2+(spin===1?2:0);
+      }
+      a.push(t%4)
+    }
+    return a.join('')
+  }
+  const sizes=[2,3,4,5,6,7,8,9,10],side=s=>Math.sqrt(s.length-2);
+  const perSize=12;
+  const originals=new Set(samples.map(a=>a[1]));
+  for(let n=3;n<=10;n++)for(let k=0;k<perSize;k++){
+    if(n%2){samples.push(oddBooks[n][k]);continue}
+    let g=evenMotif(n,k);
+    for(let j=0;originals.has(g);j++)g=Array.from(g,(c,i)=>(Number(c)+1+Number(j>=3&&i===j%g.length))%4).join('');
+    originals.add(g);samples.push([(n>=7?large:names)[k],g])
+  }
+  // Append, never re-index. Older albums store the numeric ids of the first 108 samples.
+  const evenBooks=[
+    ['Гуси над рекой','00','4756'],
+    ['Цветное стекло','35','UVVU'],
+    ['Уголки из лент','51','IJMK'],
+    ['Кленовые семена','16','3B A1'],
+    ['Бабочка','30','0VS2'],
+    ['Золотая дорожка','40','OXXO'],
+    ['Парусники','53','4LJ4'],
+    ['Светлая мельница','20','NWES']
+  ];
+  evenBooks.forEach(([name,pair,chart])=>samples.push([name,chart.replace(/ /g,''),pair]));
+  // Each line is a hand-drafted north-west quarter. Reflect vertical and horizontal
+  // grain separately, so a square or a diamond at a seam keeps its own colour.
+  const collections=[
+    ['Звезда в цвету','10',['L0 2D','L30 3L0 20D','GL30 L330 3320 200D','GL430 L3L30 42330 33220 2000D']],
+    ['Перелётные птицы','46',['44 7G','444 L44 7GB','0444 L444 L044 7GGB','30444 04444 LL444 7G044 7GGBD']],
+    ['Бабушкин сад','10',['0V BG','L4V 7BG 0GY','4L4V L7BG V0GY GY10','0L4VG LB7BG 47BGY VG0GY GY102']],
+    ['Полосатый дворик','52',['IJ MD','IIJ M3J MKG','IIIJ M33J MLGJ MKKD','IIIIJ M333J MLLGJ M3BDJ MKKKG']],
+    ['Васильковый венок','56',['L4 7A','LL4 L3B 7B0','LL04 L3B1 0B0L 41LG','LL044 L034B 03B10 441LL 4B0LG']],
+    ['Песочные часы','31',['U0 2G','VU0 UGU 23L','UVU0 VUGU UG3U 0UUD','UVUV0 VUGUU UG3U2 VUU1G 0U2GD']],
+    ['Солнечная мозаика','20',['3B 0N','34B 4G0 B0N','344B 4GB0 4B00 B00N','3444B 4G4B0 44B00 4B00G B00GN']],
+    ['Лоскутное кружево','06',['3O XA','3O4 XBG 5GA','3O44 XBBG 5B01 5G1A','3O444 XBBBG 5B001 5B0GD 5G1DA']]
+  ];
+  [4,6,8,10].forEach((n,j)=>collections.forEach(([name,pair,charts])=>{
+    const quad=charts[j].split(' ');
+    const rows=quad.map(row=>row+[...row].reverse().map(across).join(''));
+    const goal=rows.concat(rows.slice().reverse().map(row=>[...row].map(down).join(''))).join('');
+    samples.push([name,goal,pair])
+  }));
+  function indices(n){return samples.map((_,i)=>i).filter(i=>samples[i][1].length===n*n)}
+
+  const initial='000132';
+  // The original all-diagonal format still works at every size, including old shares.
+  const valid=s=>typeof s==='string'&&s.length<=102&&sizes.includes(side(s))&&/^[0-5][0-8]/.test(s)
+    &&[...s.slice(2)].every(c=>!!family(c));
+  const steps=(from,to)=>(angle(to)-angle(from)+family(from).length)%family(from).length;
+  function turn(s,i,step=1){ const k=i+2; return s.slice(0,k)+cycle(s[k],step)+s.slice(k+1) }
+  const matches=(s,goal)=>Array.from(goal,(g,i)=>+(s[i+2]===g)).reduce((a,b)=>a+b,0);
+  // A gallery tile and its editable copy use exactly the same code.
+  function sampleCode(i){
+    const k=i%perSize;
+    return (samples[i][2]||String([0,1,2,4,3,5][k%6])+String(k%3))+samples[i][1]
+  }
+  function start(i){
+    const t=samples[i][1],k=i%perSize;
+    let code=sampleCode(i);
+    if(i<12){
+      for(let n=0;n<Math.min(4,2+Math.floor(i/3));n++) code=turn(code,(i+n)%4,-1-((i+n)%Math.min(3,1+Math.floor(i/3))));
+    }else{
+      const positions=Array.from(t,(_,j)=>j).filter(j=>!anchor(t[j]));
+      const count=Math.min(positions.length,Math.round(positions.length*(.17+.025*k))+1);
+      let seed=87324+i*718;
+      for(let j=0;j<count;j++){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        const pos=positions.splice(seed%positions.length,1)[0];
+        code=turn(code,pos,-1-(seed>>>8)%Math.min(family(t[pos]).length-1,1+(k>>2)))
+      }
+    }
+    return code
+  }
+  function shuffle(s,goal=''){
+    const before=s.slice(2);
+    const tiles=Array.from(before,c=>rotate(c,Math.floor(Math.random()*family(c).length)));
+    // A user code can have no movable pieces, or just a single two-way piece.
+    // Avoid re-rolling indefinitely if there is no third possible arrangement.
+    const distinct=v=>v!==before&&v!==goal;
+    let v=tiles.join('');
+    for(let i=0;!distinct(v)&&i<tiles.length;i++){
+      if(anchor(tiles[i]))continue;
+      for(let j=1;j<family(tiles[i]).length&&!distinct(v);j++){
+        tiles[i]=rotate(tiles[i]);v=tiles.join('')
+      }
+    }
+    return s.slice(0,2)+(distinct(v)?v:before)
+  }
+  const decode=(h)=>{
+    try{const x=new URLSearchParams(decodeURIComponent(String(h).replace(/^#/,''))).get('p'); return valid(x)?x:null}catch{return null}
+  };
+  const vkLink=(id,s)=>/^[1-9]\d{0,12}$/.test(id)&&valid(s)?'https://vk.ru/app'+id+'#p='+s:null;
+  function validSample(entry,practice=false){
+    return !!entry&&Number.isInteger(entry.id)&&!!samples[entry.id]&&valid(entry.value)
+      &&samples[entry.id][1].length+2===entry.value.length
+      &&Array.from(samples[entry.id][1]).every((c,j)=>{
+        const current=entry.value[j+2];
+        return practice&&anchor(c)?current===c:family(current)===family(c)
+      })
+  }
+  function unfinished(i,entry){
+    return validSample(entry,true)&&entry.id===i&&entry.value.slice(2)!==samples[i][1]
+  }
+  function openSample(i,practice=false,lesson=null){
+    if(!practice)return sampleCode(i);
+    return unfinished(i,lesson)?lesson.value:start(i)
+  }
+  function readWork(raw){
+    const drafts={};
+    for(const n of sizes){
+      const v=raw?.drafts?.[n];
+      if(valid(v)&&side(v)===n)drafts[n]=v
+    }
+    const clean=(e,practice)=>validSample(e,practice)?{id:e.id,value:e.value}:null;
+    const work={size:sizes.includes(raw?.size)?raw.size:2,drafts,lesson:clean(raw?.lesson,true)};
+    if(validSample(raw?.copy))work.copy=clean(raw.copy);
+    // Keep an old diagonal template as free work without replacing an existing draft.
+    else if(valid(raw?.copy?.value)){
+      const v=raw.copy.value,n=side(v);
+      if(n%2&&samples[raw.copy.id]?.[1]?.length===n*n&&/^[0-3]+$/.test(v.slice(2))){
+        if(!drafts[n]){drafts[n]=v;work.size=n}
+        else if(drafts[n]!==v)work.legacyCopy=v
+      }
+    }
+    if(!work.legacyCopy&&valid(raw?.legacyCopy))work.legacyCopy=raw.legacyCopy;
+    return work
+  }
+  const engine={indices,family,angle,anchor,rotate,across,down,steps,sampleCode,openSample,unfinished,readWork,sizes,side,perSize,palettes,fabrics,samples,initial,valid,turn,matches,start,shuffle,decode,vkLink};
+  if(typeof module!=='undefined')module.exports=engine;else root.Patterns=engine;
+})(globalThis);
+
+</script>
+<script>
+/* Textiles are painted once at a fixed resolution, then reused for the board, swatches and export. */
+window.Cloth=(()=>{
+  const {palettes}=Patterns, size=480, cache=new Map();
+  function canvas(w=size){const el=document.createElement('canvas');el.width=el.height=w;return el}
+  function seed(n){return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)}
+  function oval(c,x,y,rx,ry,r,color){
+    c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,r,0,Math.PI*2);c.fill();
+  }
+  function line(c,x,y,xx,yy,col,w){
+    c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke()
+  }
+  function daisy(c,x,y,r,n,col,heart){
+    for(let i=0;i<n;i++){
+      const a=i*Math.PI*2/n;
+      oval(c,x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58,r*.52,r*.23,a,col)
+    }
+    oval(c,x,y,r*.33,r*.33,0,heart)
+  }
+  function flower(c,x,y,k,light,cols){
+    const [,base,,gold,pink]=cols;
+    c.save(); c.translate(x,y);c.rotate(k*1.14);c.scale(.7+.1*(k%5),.7+.1*(k%5));
+    const leaf=light?'#72876a92':'#ccd998bf';
+    line(c,0,0,25,-25,leaf,1.8);
+    line(c,3,-3,-9,-24,leaf,1.8);
+    oval(c,21,-14,8,3,-.08,leaf);oval(c,11,-18,8,3,-1.51,leaf);
+    oval(c,-10,-14,8,3,.44,leaf);oval(c,0,-18,6,3,-.95,leaf);
+    daisy(c,26,-26,6,5,light?base:gold,'#fff6db');
+    daisy(c,-10,-25,4,5,light?'#bd7963':'#ffb9a2',gold);
+    daisy(c,0,0,14,9,light?base:'#fff2d6',light?'#e1a34b':'#df983e');
+    daisy(c,17,6,8,5,light?'#dc966e':pink,light?'#fff5da':gold);
+    c.restore()
+  }
+  function cloth(c,p,f,light,cols=palettes[p]){
+    const rnd=seed(6548+light*126);
+    c.fillStyle=cols[1+light];c.fillRect(0,0,size,size);
+    if(f>=3){
+      const ink=light?cols[1]:'#fff2d6';
+      c.save();c.globalAlpha=light?.53:.87;c.fillStyle=ink;
+      for(let y=-1;y<10;y++)for(let x=-1;x<10;x++){
+        const a=x*60+15+(y%2)*30,b=y*60+15;
+        if(f===3)oval(c,a,b,10,10,0,ink);
+        if(f===4){
+          c.beginPath();c.moveTo(a,b+14);c.bezierCurveTo(a-39,b-11,a-9,b-26,a,b-9);
+          c.bezierCurveTo(a+9,b-26,a+39,b-11,a,b+14);c.fill()
+        }
+        if(f===5){
+          c.beginPath();
+          for(let k=0;k<10;k++){const t=k*Math.PI/5-Math.PI/2,r=k%2?7:16;c.lineTo(a+r*Math.cos(t),b+r*Math.sin(t))}
+          c.closePath();c.fill();oval(c,a+24,b+10,2.7,2.7,0,ink)
+        }
+        if(f===6){
+          line(c,a-9,b+18,a+11,b-16,ink,2.2);
+          oval(c,a-3,b-5,4,10,-.4,ink);oval(c,a+6,b+4,10,4,-.17,ink);oval(c,a+10,b-13,5,9,.65,ink)
+        }
+        if(f===8){
+          c.strokeStyle=ink;c.lineWidth=2.8;c.beginPath();c.arc(a,b,32,0,Math.PI*2);c.stroke();
+          daisy(c,a,b,13,7,ink,cols[3])
+        }
+      }
+      if(f===7)for(let k=-500;k<520;k+=48){
+        line(c,k,0,k+480,480,ink,11);line(c,k+13,0,k+493,480,ink,2.5)
+      }
+      c.restore()
+    }
+    if(f===0){
+      if(light){
+        c.fillStyle='rgba(255,244,218,.35)';c.fillRect(0,0,size,size)
+      }
+      for(let y=-1;y<8;y++)for(let x=-1;x<8;x++){
+        const a=x*88+(y%2)*44+rnd()*14,b=y*78+rnd()*14;
+        c.globalAlpha=light?.58:.93;
+        flower(c,a,b,Math.floor(rnd()*8),light,cols);
+        c.globalAlpha=light?.6:.87;
+        daisy(c,a+38,b+9,4.7,5,light?cols[1]:'#fff3df',cols[3]);
+        oval(c,a+10,b+39,2.4,2.4,0,light?cols[1]:'#ffdf9c');
+        oval(c,a+54,b-28,2.2,2.2,0,light?cols[1]:'#ffdcbd');
+      }
+      c.globalAlpha=1
+    }
+    if(f===1){
+      c.fillStyle=light?'#fffae39c':'#fff8dd63';
+      for(let i=0;i<size;i+=48){c.fillRect(i,0,24,size);c.fillRect(0,i,size,24)}
+      for(let i=0;i<size;i+=48){
+        line(c,i+12,0,i+12,size,cols[1]+'55',2);
+        line(c,0,i+12,size,i+12,cols[1]+'55',2)
+      }
+    }
+  }
+  let texture;
+  function weaveTexture(){
+    const r=seed(112),map=new Float32Array(size*size*4);
+    const warp=Array.from({length:size},()=>r()*9);
+    for(let y=0;y<size;y++){
+      const row=r()*8, wobble=Math.sin(y/36)*.38;
+      for(let x=0;x<size;x++){
+        const u=(x+wobble)*Math.PI/2, v=(y+Math.cos(x/53)*.39)*Math.PI/2;
+        const light= .86+ .085*Math.sin(u)*Math.cos(v)+.032*(Math.cos(u)-Math.sin(v))+(warp[x]+row+r()*14)*.008;
+        const i=(y*size+x)*4;
+        map[i+3]=light;
+        for(let ch=0;ch<3;ch++)map[i+ch]=r()*9-2
+      }
+    }
+    return map
+  }
+  function weave(c){
+    const img=c.getImageData(0,0,size,size),a=img.data;
+    const map=texture||(texture=weaveTexture());
+    for(let i=0;i<a.length;i+=4){
+      const light=map[i+3];
+      for(let j=i;j<i+3;j++)a[j]=a[j]*light+map[j]
+    }
+    c.putImageData(img,0,0)
+  }
+  function seam(c,dark){
+    c.save(); c.lineJoin='round'; c.lineCap='round';
+    c.beginPath();c.moveTo(13,13);c.lineTo(13,size-13);c.lineTo(size-13,size-13);c.closePath();
+    c.setLineDash([9,8]);c.lineWidth=3.6;
+    c.strokeStyle='rgba(76,38,19,.33)';c.stroke();c.translate(0,-1.4);
+    c.lineWidth=2.4;c.strokeStyle=dark?'#fff6d8e6':'#fff8d9ed';c.stroke();c.restore()
+  }
+  function block(p,f){
+    const id=p+'-'+f;
+    if(cache.has(id))return cache.get(id);
+    const el=canvas(),c=el.getContext('2d',{willReadFrequently:true});
+    cloth(c,p,+f,1);
+    c.save();c.beginPath();c.moveTo(0,0);c.lineTo(size,size);c.lineTo(0,size);c.closePath();c.clip();cloth(c,p,+f,0);c.restore();
+    weave(c);const a=size;
+    for(let i=0;i<4;i++){
+      const g=c.createLinearGradient(0,0,22,0);g.addColorStop(0,'#2c160e65');g.addColorStop(.24,'#2c160e1e');g.addColorStop(.72,'#fff8d516');g.addColorStop(1,'#fff8d500');c.fillStyle=g;c.fillRect(0,0,22,a);c.translate(a,0);c.rotate(Math.PI/2)
+    }
+    line(c,0,0,a,a,'#00000012',8);line(c,0,0,a,a,'#28190977',2);
+    line(c,3,0,a,a-3,'#ffffe985',2);
+    seam(c,true);c.translate(a,a);c.rotate(Math.PI);seam(c,false);
+    if(cache.size>=9)cache.delete(cache.keys().next().value);
+    cache.set(id,el);return el
+  }
+  // Render each fabric once per colour, including printed accent fabrics.
+  // Cache only unrotated pieces. On the board CSS handles quarter turns,
+  // and the gallery and all exported images use the same canvases.
+  const textiles=new Map(),pieces=new Map();
+  function material(p,f,tone){
+    const id=[p,f,tone].join('-');
+    if(textiles.has(id))return textiles.get(id);
+    const el=canvas(),c=el.getContext('2d',{willReadFrequently:true});
+    const accent=tone==='G'||tone==='Y';
+    const colors=accent?[...palettes[p]]:palettes[p];
+    if(accent)colors[1]=tone==='G'?['#eaa42e','#efa933','#fff2ba','#ed9558','#e79738','#efad38'][p]:'#c55b42';
+    cloth(c,p,+f,+(tone==='L'),colors);weave(c);
+    if(textiles.size>=12)textiles.delete(textiles.keys().next().value);
+    textiles.set(id,el);return el
+  }
+  const goose=[[0,1],[.5,0],[1,1]];
+  const shapes={
+    '4567':[goose],NESW:[goose],
+    IJKM:[[[0,.5],[1,.5],[1,1],[0,1]]],
+    OX:[[[.32,0],[.68,0],[.68,1],[.32,1]]],
+    UV:[[[0,0],[1,0],[.5,.5]],[[0,1],[1,1],[.5,.5]]],
+    BCRA:[[[0,.5],[.5,0],[1,.5],[.5,1]]]
+  };
+  function piece(p,f,symbol){
+    const group=Patterns.family(symbol);
+    if(group==='0123')return block(p,f);
+    const id=[p,f,Patterns.anchor(symbol)?symbol:group].join('-');
+    if(pieces.has(id))return pieces.get(id);
+    const el=canvas(),c=el.getContext('2d');
+    const base=group==='LDGY'?symbol:group==='NESW'||'CR'.includes(symbol)?'D':'L';
+    const inset='RA'.includes(symbol)?'G':base==='D'?'L':'D';
+    c.drawImage(material(p,f,base),0,0);
+    for(const shape of shapes[group]||[]){
+      c.save();c.beginPath();
+      shape.forEach(([x,y],j)=>j?c.lineTo(x*size,y*size):c.moveTo(x*size,y*size));
+      c.closePath();c.clip();c.drawImage(material(p,f,inset),0,0);
+      c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#46200d50';c.stroke();
+      c.setLineDash([9,8]);c.lineWidth=4;c.strokeStyle='#fff9dbcd';c.stroke();c.restore()
+    }
+    for(let i=0;i<4;i++){
+      const g=c.createLinearGradient(0,0,18,0);g.addColorStop(0,'#2c160e55');g.addColorStop(.4,'#2c160e14');g.addColorStop(1,'#fff8d500');
+      c.fillStyle=g;c.fillRect(0,0,18,size);c.translate(size,0);c.rotate(Math.PI/2)
+    }
+    c.setLineDash([9,8]);c.lineWidth=4;c.strokeStyle='#4b351550';c.strokeRect(12,12,size-24,size-24);
+    c.lineWidth=2.5;c.strokeStyle='#fff6d8d9';c.strokeRect(12,11,size-24,size-24);
+    if(pieces.size>=32)pieces.delete(pieces.keys().next().value);
+    pieces.set(id,el);return el
+  }
+  function swatch(p,f,kind){
+    const el=canvas(128),c=el.getContext('2d');const factor=kind==='swatch'?1:.58;
+    c.scale(.27/factor,.27/factor);
+    cloth(c,p,f,1);c.beginPath();c.moveTo(0,0);c.lineTo(size,size);c.lineTo(0,size);c.closePath();c.clip();cloth(c,p,f,0);
+    return el
+  }
+  function tile(c,b,x,y,w,r){
+    c.save();c.translate(x+w/2,y+w/2);c.rotate(r*Math.PI/2);c.drawImage(b,-w/2,-w/2,w+.35,w+.35);c.restore()
+  }
+  function quilt(code,reps=1,layout=0,w=960,bind=false){
+    const el=canvas(w),c=el.getContext('2d'),pad=bind?Math.round(w*.022):0;
+    const span=w-2*pad;
+    c.fillStyle=palettes[code[0]][1];c.fillRect(0,0,w,w);c.imageSmoothingQuality='high';
+    if(bind){
+      c.strokeStyle='#ffedd3';c.lineWidth=w*.002;c.setLineDash([w*.007,w*.005]);c.strokeRect(pad*.5,pad*.5,w-pad,w-pad);
+    }
+    // Draw the textile once per design. A 6×6 quilt of 10×10 blocks needs
+    // 100 piece draws + 36 placements instead of 3,600 source resamples.
+    if(reps>1){
+      const patch=quilt(code,1,0,Math.ceil(span/reps));
+      const edge=k=>pad+Math.round(k*span/reps);
+      for(let y=0;y<reps;y++)for(let x=0;x<reps;x++){
+        const dx=edge(x+1)-edge(x),dy=edge(y+1)-edge(y);
+        c.save();c.translate(edge(x)+dx/2,edge(y)+dy/2);
+        if(layout===1)c.scale(x%2?-1:1,y%2?-1:1);
+        const r=layout===2?(y%2)*2+x%2:0;
+        if(r)c.rotate(r*Math.PI/2);
+        const u=r%2?dy:dx,v=r%2?dx:dy;
+        c.drawImage(patch,-u/2,-v/2,u,v);c.restore()
+      }
+    }else{
+      const dim=Patterns.side(code),s=span/dim;
+      Array.from(code.slice(2)).forEach((ch,i)=>{
+        const a=Patterns.anchor(ch)?0:Patterns.angle(ch);
+        tile(c,piece(+code[0],+code[1],ch),pad+i%dim*s,pad+Math.floor(i/dim)*s,s,a)
+      })
+    }
+    return el
+  }
+  return {block,piece,swatch,quilt,material};
+})();
+
+</script>
+<script>
+/* A patch is a physical square, a goose (2:1) or one quarter of a curved block.
+   Its state is measured relative to the sewn design, never to a different thumbnail. */
+(function(root){
+'use strict';
+const P=typeof module==='object'?require('./core.js'):root.Patterns;
+const byId=[
+ ['Вертушка','00','0132','Четыре треугольника сходятся в центре, как крылья мельницы.'],
+ ['Перелёт','10','4756','У «летящих гусей» большой треугольник летит между двумя маленькими.'],
+ ['Звезда в цвету','10','star','В середине звезды целый квадрат. По сторонам пришейте четыре пары лучей.'],
+ ['Луговой венок','46','L4L7G5L6L','Соберите листья вокруг золотой серединки. Квадрат в центре уже пришит.'],
+ ['Медовые соты','20','3440'+'5BG7'+'5GB7'+'2661','Ромбы уже на месте. Посмотрите, куда направлены клювики по краям.'],
+ ['Гуси по кругу','40','ring','На каждой четвертинке три гуся. Соедините их в один непрерывный хоровод.'],
+ ['Синяя звезда','55','star','Сначала сшивают сердцевину и боковые лучи, затем добавляют верх и низ.'],
+ ['Окошки','30','3GI0'+'MDLJ'+'MLDJ'+'2KK1','Соберите полоски в рамку, как на окне.'],
+ ['Веретено','06','4V65U74V6','Два встречных треугольника образуют песочные часы.'],
+ ['Ягодный хоровод','10','ring','Составьте из четырёх дуг кольцо. Кончик каждого гуся смотрит на следующего.'],
+ ['Маяк','52','L4L'+'MBJ'+'0G3','В этой мозаике сочетаются прямые полосы, ромб и половинки квадратов.'],
+ ['Солнечная роза','20','star','Когда летящие гуси окружают квадрат, рождается восьмиконечная звезда.'],
+ ['Парусник','52','sail','Найдите мачту между двумя парусами. Совместите волны под лодкой.'],
+ ['Земляника','10','berry','Соберите зелёные листочки над ягодой. Острый кончик ягоды смотрит вниз.'],
+ ['Махаон','32','butterfly','Найдите две пары крыльев. У верхней пары светлые глазки, у нижней длинные хвостики.']
+].map(([name,pair,shape,tip],i)=>{
+  let n,tiles=[];
+  const add=(x,y,w,h,cycle)=>tiles.push({x,y,w,h,cycle});
+  if(shape==='star'){
+    n=4;
+    for(const x of [0,3])for(const y of [0,3])add(x,y,1,1,1);
+    add(1,1,2,2,1);add(1,0,2,1,2);add(3,1,1,2,2);add(1,3,2,1,2);add(0,1,1,2,2)
+  }else if(shape==='ring'){
+    n=2;for(let j=0;j<4;j++)add(j%2,j>>1,1,1,4)
+  }else if(['sail','berry','butterfly'].includes(shape)){
+    n=shape==='butterfly'?4:3;
+    for(let j=0;j<n*n;j++)add(j%n,Math.floor(j/n),1,1,4)
+  }else{
+    n=Math.sqrt(shape.length);
+    Array.from(shape,(c,j)=>add(j%n,Math.floor(j/n),1,1,P.anchor(c)?1:P.family(c).length))
+  }
+  return {name,pair,shape,tip,tiles,n,id:i}
+});
+// Persisted IDs are permanent. Retired colourways keep their own progress and seats.
+const patterns=[0,1,2,3,4,5,12,7,8,13,10,14].map(i=>byId[i]);
+const retired=byId.filter(d=>!patterns.includes(d));
+// Use a sewn colourway as the representative of its motif. An in-progress
+// replay must not subtract a previously earned checkmark.
+function catalog(a){
+  return patterns.map(d=>{
+    const alias=retired.find(v=>v.shape===d.shape&&a.sewn[v.id]);
+    return {design:a.sewn[d.id]||a.drafts[d.id]?d:alias||d,done:!!(a.sewn[d.id]||alias)}
+  })
+}
+function start(d){
+  const v=d.tiles.map(()=>0),free=d.tiles.map((t,i)=>i).filter(i=>d.tiles[i].cycle>1);
+  let seed=59415+23*d.id;
+  const rand=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  let k=Math.min(({sail:5,berry:6,butterfly:9})[d.shape]||[2,3,3,4,6,4][d.id%6],free.length);
+  while(k--){
+    const j=free.splice((rand()>>>8)%free.length,1)[0],c=d.tiles[j].cycle;
+    v[j]=c-1-(d.id>0?(rand()>>>12)%Math.min(c-1,1+Math.ceil(d.id/3)):0)
+  }
+  return v
+}
+const valid=(d,v)=>Array.isArray(v)&&v.length===d.tiles.length&&d.tiles.every((t,i)=>Number.isInteger(v[i])&&v[i]>=0&&v[i]<t.cycle);
+const move=(d,v,i)=>v.map((s,k)=>k===i?(s+1)%d.tiles[i].cycle:s);
+// Grid coordinates are in units of the smallest patch. Borders never split a large motif.
+function plan(index){
+  const kinds=[0,3,2,4,5,1,6,2,4,0,2,5,3,4,1,6,0,2,4,3,6,5,1,2,0,4,3,5,1,2,5,0,3,4,2,6,1,3,5,0,4,6,2,0,5,3,4,1,2,6];
+  const kind=kinds[index%kinds.length],n=[3,4,6,3,4,5,6][kind],squares=[];
+  const add=(k,x,y,s=1)=>squares.push({k,x,y,s});
+  if(kind===0){
+    add(5,0,0,2);add(0,2,0);add(1,2,1);add(2,0,2);add(3,1,2);add(4,2,2)
+  }else if(kind===2){
+    add(0,0,0,3);add(1,3,0,2);add(2,0,3,2);add(3,3,3,3);
+    add(4,3,2);add(5,4,2);
+    for(let i=0;i<3;i++){add([2,5,4][i],5,i);if(i<2)add([5,4][i],i,5);add([4,1,5][i],2,i+3)}
+  }else if(kind===6){
+    add(5,2,2,2);
+    ['012210','134431','24..42','24..42','134431','012210'].forEach((row,y)=>Array.from(row,(k,x)=>{if(k!=='.')add(+k,x,y)}))
+  }else{
+    const rows={1:['0123','4554','4554','3210'],3:['012','353','240'],4:['0110','2332','4554','0110'],5:['01230','45554','35551','45554','03210']}[kind];
+    const b=kind===1?2:kind===5?3:1;
+    if(b>1)add(+rows[1][1],1,1,b);
+    rows.forEach((row,y)=>Array.from(row,(k,x)=>{
+      if(b<=1||!x||!y||x>=b+1||y>=b+1)add(+k,x,y)
+    }))
+  }
+  return {n,squares,title:['Крупный мотив','Медальон','Сэмплер','Девять блоков','Шестнадцать блоков','Широкая кайма','Двойная кайма'][kind]}
+}
+function grid(container,index,element){
+  const {n,squares}=plan(index);
+  container.style.gridTemplateColumns=container.style.gridTemplateRows='repeat('+n+',minmax(0,1fr))';
+  for(const {k,x,y,s} of squares){
+    const patch=element(k,s);patch.style.gridColumn=(x+1)+' / span '+s;patch.style.gridRow=(y+1)+' / span '+s;container.append(patch)
+  }
+}
+function canvas(w){const e=document.createElement('canvas');e.width=e.height=w;return e}
+function art(d,w=720,pair=d.pair){
+  if(['sail','berry','butterfly'].includes(d.shape))return applique(d.shape,pair,w);
+  if(!['star','ring'].includes(d.shape))return Cloth.quilt(pair+d.shape,1,0,w);
+  const el=canvas(w),g=el.getContext('2d'),[p,f]=pair.split('').map(Number);
+  g.scale(w/800,w/800);g.imageSmoothingQuality='high';
+  function fill(t,x=0,y=0,l=800){
+    g.save();g.clip();g.drawImage(Cloth.material(p,f,t),x,y,l,l);g.restore();
+    g.setLineDash([]);g.lineWidth=3;g.strokeStyle='#301c0e55';g.stroke();
+    g.setLineDash([6,6]);g.lineWidth=1.6;g.strokeStyle='#fff9e3d9';g.stroke()
+  }
+  function poly(t,coords,...rest){
+    g.beginPath();coords.forEach(([x,y])=>g.lineTo(x,y));g.closePath();fill(t,...rest)
+  }
+  function rect(t,x,y,w){g.beginPath();g.rect(x,y,w,w);fill(t,x,y,w)}
+  rect('L',0,0,800);
+  if(d.shape==='star'){
+    for(let a=0;a<4;a++){
+      g.save();g.translate(400,400);g.rotate(a*Math.PI/2);g.translate(-400,-400);
+      rect('L',0,0,200);
+      poly('D',[[200,200],[200,0],[400,200]],200,0,200);
+      poly('D',[[400,200],[600,0],[600,200]],400,0,200);
+      poly('L',[[200,0],[600,0],[400,200]],200,0,400);g.restore()
+    }
+    rect('D',200,200,400)
+  }else{
+    const pt=(a,r)=>[400+r*Math.cos(a),400+r*Math.sin(a)];
+    g.beginPath();g.arc(400,400,377,0,Math.PI*2);fill('D');
+    g.beginPath();g.arc(400,400,359,0,Math.PI*2);fill('L');
+    for(let j=0;j<12;j++){
+      const a=j*Math.PI/6,b=a+Math.PI/6;
+      poly(j%3===0?'G':'D',[pt(a,358),pt(a,158),pt(b,250)])
+    }
+    g.beginPath();g.arc(400,400,153,0,Math.PI*2);fill('D');
+    poly('G',[0,1,2,3].map(i=>pt(Math.PI*i/2,126)));
+    poly('D',[0,1,2,3].map(i=>pt(Math.PI*i/2,62)));
+    g.setLineDash([6,6]);g.lineWidth=2;g.strokeStyle='#624d3544';g.beginPath();g.moveTo(400,0);g.lineTo(400,800);g.moveTo(0,400);g.lineTo(800,400);g.stroke()
+  }
+  return el
+}
+// Fabric appliqué. Draw once in cloth coordinates. The board cuts this exact
+// image into movable squares, so the finished cover and the goal always agree.
+function applique(shape,pair,w){
+  const el=canvas(w),g=el.getContext('2d'),[p,f]=pair.split('').map(Number);
+  g.scale(w/900,w/900);g.imageSmoothingQuality='high';g.lineJoin=g.lineCap='round';
+  const swatches={
+    paper:[4,0,'L'],sky:[5,2,'L'],blue:[5,0,'D'],sea:[0,2,'D'],ivory:[4,2,'L'],
+    red:[1,2,'D'],leaf:[4,6,'D'],fern:[4,2,'D'],gold:[2,2,'G'],sun:[0,2,'G'],
+    main:[p,f,'D'],light:[p,2,'L'],check:[p,1,'D'],linen:[p,2,'D'],dots:[p,3,'D']
+  };
+  function path(a){
+    if(typeof a==='string')return new Path2D(a);
+    const q=new Path2D();for(let j=0;j<a.length;j+=2)q.lineTo(a[j],a[j+1]);q.closePath();return q
+  }
+  function patch(fill,a,small=false){
+    const q=path(a);
+    g.save();
+    g.shadowColor='#43240c70';g.shadowBlur=w*.004;g.shadowOffsetY=w*.003;
+    g.fillStyle='#efe2be';g.fill(q);g.restore();
+    g.save();g.clip(q);
+    const sw=Cloth.material(...swatches[fill]),r=small?205:385;
+    for(let y=0;y<900;y+=r)for(let x=0;x<900;x+=r)g.drawImage(sw,x,y,r+.5,r+.5);
+    g.strokeStyle='#4b230f52';g.lineWidth=7;g.stroke(q);
+    g.setLineDash([6,7]);g.lineWidth=3.6;g.strokeStyle='#fff9dccc';g.stroke(q);
+    g.restore()
+  }
+  const knot=(x,y,r,fill)=>patch(fill,[x,y-r,x+r,y,x,y+r,x-r,y],true);
+  function stem(s,ink,width=6){
+    const q=new Path2D(s);g.save();g.strokeStyle=ink;g.lineWidth=width;g.stroke(q);
+    g.setLineDash([7,6]);g.lineWidth=1.8;g.strokeStyle='#fff3cba6';g.stroke(q);g.restore()
+  }
+  const bg=[0,0,900,0,900,900,0,900];
+  if(shape==='sail'){
+    patch('sky',bg);
+    patch('sun',[112,98,208,98,270,160,270,246,208,308,112,308,50,246,50,160]);
+    stem('M630 142 Q674 121 702 164 Q722 115 777 122 M738 242 Q772 215 793 247 Q807 212 841 216','#384f62',8);
+    patch('linen',[411,61,441,61,441,664,411,664]);
+    patch('red',[421,47,621,101,421,157]);
+    patch('main',[392,203,392,570,86,570]);
+    patch('check',[392,397,392,570,249,570]);
+    patch('ivory',[457,161,804,570,457,570]);
+    patch('main',[457,161,534,251,457,329]);
+    patch('gold',[457,570,457,426,582,570]);
+    patch('check',[457,570,619,355,804,570]);
+    patch('linen',[100,608,822,608,683,768,262,768]);
+    patch('red',[100,608,822,608,785,650,142,650]);
+    for(const x of [300,450,600])knot(x,700,25,'gold');
+    for(let i=0;i<5;i++){
+      const x=i*180;
+      patch('sea',[x,720,x+180,824,x+180,900,x,900]);
+      patch('light',[x,859,x+180,735,x+180,859]);
+      patch('main',[x,790,x+180,900,x,900])
+    }
+  }else if(shape==='berry'){
+    patch('paper',bg);
+    patch('main',[115,315,242,199,450,260,657,199,785,315,785,489,640,675,450,852,260,675,115,489]);
+    patch('linen',[115,315,450,391,260,675,115,489]);
+    patch('check',[450,391,785,315,785,489,640,675]);
+    patch('linen',[260,675,640,675,450,852]);
+    patch('fern',[420,245,453,90,513,50,537,93,489,122,479,245]);
+    for(const [x,y,a,b] of [[137,92,288,245],[761,92,611,245],[93,342,274,233],[809,342,626,233]]){
+      const high=y<200;
+      patch(high?'fern':'leaf',[450,237,a+(high?26:0),high?107:b,x,y,a,high?251:369])
+    }
+    patch('leaf',[450,175,557,280,450,444,343,280]);
+    stem('M451 219 L450 411 M424 225 L172 112 M476 225 L730 113','#d1d97e',4);
+    for(const [x,y] of [[212,435],[333,430],[565,430],[690,435],[301,554],[450,544],[601,554],[404,653],[496,653],[450,753]]){
+      patch('gold',[x,y-27,x+17,y+2,x+10,y+23,x-10,y+23,x-17,y+2],true)
+    }
+  }else{
+    patch('paper',bg);
+    for(let side=0;side<2;side++){
+      g.save();if(side){g.translate(900,0);g.scale(-1,1)}
+      patch('linen',[445,435,249,153,83,60,27,125,69,362,157,490,340,505]);
+      patch('main',[423,431,198,393,95,239,83,100,249,186]);
+      patch('gold',[419,425,126,259,92,105,234,189]);
+      patch('check',[426,435,201,383,124,259]);
+      patch('ivory',[100,172,184,122,263,211,183,294]);
+      knot(182,207,51,'linen');knot(181,207,18,'gold');
+      patch('linen',[434,453,201,442,90,581,126,707,205,747,196,852,279,772,369,710]);
+      patch('main',[422,462,237,484,121,589,171,692,254,707,360,642]);
+      patch('gold',[419,470,269,532,220,708,340,645]);
+      patch('dots',[418,469,165,580,239,483]);
+      knot(217,622,72,'ivory');knot(217,622,44,'red');
+      for(const [x,y,r] of [[69,162,12],[82,245,14],[109,326,18],[150,390,21],[172,720,13],[230,758,16]])knot(x,y,r,'gold');
+      stem('M448 326 Q432 189 349 157','#492c27',9);knot(342,151,19,'linen');
+      g.restore()
+    }
+    patch('fern',[450,274,497,385,478,609,450,724,422,609,403,385]);
+    knot(450,395,39,'gold')
+  }
+  return el
+}
+function sampler(index,source,w=840,edge='#285a4a',focus=-1){
+  const el=canvas(w),g=el.getContext('2d'),layout=typeof index==='object'?index:plan(index),cache=new Map();
+  g.imageSmoothingQuality='high';g.fillStyle=edge;g.fillRect(0,0,w,w);
+  const pad=w*.038,step=(w-pad*2)/layout.n;
+  g.setLineDash([w*.007,w*.005]);g.lineWidth=w*.0025;g.strokeStyle='#fff5d5';
+  g.strokeRect(pad/2,pad/2,w-pad,w-pad);g.setLineDash([]);
+  g.fillStyle='#ffedcd';g.fillRect(pad-2,pad-2,w-pad*2+4,w-pad*2+4);
+  for(const {k,x,y,s} of layout.squares){
+    const l=pad+x*step,t=pad+y*step,b=step*s,border=w*.004;
+    if(!cache.has(k))cache.set(k,source(k,Math.ceil(step*Math.max(...layout.squares.filter(a=>a.k===k).map(a=>a.s)))));
+    const pic=cache.get(k);
+    if(pic)g.drawImage(pic,l+border,t+border,b-2*border,b-2*border);
+    else{
+      g.fillStyle='#e3cfac';g.fillRect(l+border,t+border,b-2*border,b-2*border);
+      g.fillStyle='#775739';g.textAlign='center';g.textBaseline='middle';g.font='700 '+Math.round(b*.36)+'px Lora,serif';g.fillText(String(k+1),l+b/2,t+b/2)
+    }
+    g.setLineDash([w*.008,w*.005]);g.strokeStyle='#61402180';g.lineWidth=w*.002;g.strokeRect(l+2*border,t+2*border,b-4*border,b-4*border);
+    if(k===focus){g.setLineDash([]);g.strokeStyle='#ffad28';g.lineWidth=w*.012;g.strokeRect(l,t,b,b)}
+  }
+  return el
+}
+function readPillows(data){
+  const raw=data?.pillows, sewn={},drafts={},old=[],custom=[];
+  const pair=v=>typeof v==='string'&&/^[0-5][0-8]$/.test(v);
+  for(const d of byId){
+    if(pair(raw?.sewn?.[d.id]))sewn[d.id]=raw.sewn[d.id];
+    const v=raw?.drafts?.[d.id];
+    if(valid(d,v)&&v.some(Boolean))drafts[d.id]=v
+  }
+  const b=data?.book,home=b?.home?.[0],trims={};
+  const archive=raw?raw.old:(Array.isArray(b?.given)?b.given:[]);
+  if(Array.isArray(archive))for(const id of archive){
+    if(Number.isInteger(id)&&id>=0&&id<50&&id%5===0&&!old.includes(id))old.push(id)
+  }
+  if(Array.isArray(raw?.custom))for(const v of raw.custom){if(custom.length<12&&P.valid(v)&&!custom.includes(v))custom.push(v)}
+  let pin=raw?.pin;
+  if(!raw&&home&&old.includes(home.c)){
+    if(P.valid(home.code)){custom.push(home.code);pin='my:'+home.code}
+    else pin='old:'+home.c
+  }
+  for(const id of old){
+    const sw=raw?raw.trims?.[id]:b?.swatches?.[id]||(home?.c===id?home.code:null);
+    if(typeof sw==='string'&&pair(sw.slice(0,2)))trims[id]=sw.slice(0,2)+'~'+id
+  }
+  const allowed=[...old.map(v=>'old:'+v),...custom.map(v=>'my:'+v),...Object.keys(sewn).map(i=>'new:'+i+':'+sewn[i])];
+  return {sewn,drafts,custom,old,trims,pin:allowed.includes(pin)?pin:null}
+}
+const api={grid,readPillows,patterns,byId,retired,catalog,start,move,valid,plan,art,sampler,canvas};
+if(typeof module==='object')module.exports=api;else root.Patchwork=api
+})(globalThis);
+
+</script>
+<script>
+/* Shared, isolated sewing board for the trial and the cushion collection. */
+window.Sewing=(()=>{
+'use strict';
+const M=Patchwork;
+function tag(name,cl,text){const el=document.createElement(name);el.className=cl;if(text)el.textContent=text;return el}
+function button(cl,text,fn){const b=tag('button',cl,text);b.type='button';b.onclick=fn;return b}
+function mount(root,d,{initial,pair,change=()=>{},finish,fx=()=>{}}){
+  let state=M.valid(d,initial)&&initial.some(Boolean)?initial.slice():M.start(d),undo=[],done=false;
+  const design=M.art(d,720,pair),item=tag('div','stitchPlay'),field=tag('div','stitchField'),panel=tag('section','stitchPanel'),
+    swatch=tag('div','stitchRef'),status=tag('div','stitchStatus'),meter=tag('strong','stitchCount'),hintText=tag('span','stitchHow'),
+    buttons=tag('div','stitchBtns'),parts=[];
+  const pinned=d.tiles.some(t=>t.cycle===1);
+  field.setAttribute('role','group');field.setAttribute('aria-label','Ваш блок. Нажмите на деталь, чтобы повернуть её');
+  const movable=d.tiles.filter(t=>t.cycle>1).length;
+  function paint(show=false){
+    const missing=state.filter(Boolean).length;
+    meter.textContent=missing?'На месте '+(movable-missing)+' из '+movable:'Блок готов!';
+    for(let i=0;i<parts.length;i++){
+      const e=parts[i],t=d.tiles[i];if(t.cycle===1)continue;
+      e.classList.toggle('guide',show&&i===state.findIndex(Boolean));
+      e.setAttribute('aria-label','Деталь '+(i+1)+(state[i]?', повернуть':', на месте'));
+      e.firstChild.style.transform='rotate('+(+e.dataset.turn*360/t.cycle)+'deg)'
+    }
+    hintText.textContent=missing?show?'Нажмите на выделенную деталь':d.shape==='star'?'Нажимайте на лучи вокруг квадрата':d.shape==='ring'?'Поворачивайте четвертинки кольца':'Нажмите на лоскуток, чтобы повернуть его':'Все детали на месте';
+    back.disabled=!undo.length;help.disabled=!missing;
+    if(!missing&&!done){
+      done=true;back.disabled=true;field.classList.add('sewn');fx('win');
+      setTimeout(()=>{if(item.isConnected)finish(design)},560)
+    }
+  }
+  function turn(i){
+    if(done)return;
+    const t=d.tiles[i],b=parts[i];
+    undo.push(i);if(undo.length>200)undo.shift();
+    b.dataset.turn=+b.dataset.turn+1;state=M.move(d,state,i);
+    change(state.slice());fx('turn');paint()
+  }
+  const help=button('stitchHelp','Подсказка',()=>{
+    const i=state.findIndex(Boolean);
+    if(i<0)return;
+    if(parts[i].classList.contains('guide')){
+      while(state[i])turn(i);
+    }else paint(true)
+  });
+  const back=button('stitchUndo','↶ Отменить',()=>{
+    if(!undo.length||done)return;
+    const i=undo.pop(),t=d.tiles[i];state[i]=(state[i]+t.cycle-1)%t.cycle;
+    parts[i].dataset.turn-=1;change(state.slice());paint();fx('turn')
+  });
+  d.tiles.forEach(({x,y,w,h,cycle},i)=>{
+    const b=cycle===1?tag('div','stitchFixed'):button('stitchTile','',()=>turn(i));
+    const u=100/d.n,a=720/d.n;
+    b.style.cssText='left:'+x*u+'%;top:'+y*u+'%;width:'+w*u+'%;height:'+h*u+'%';
+    const cv=M.canvas(w*a);cv.height=h*a;
+    cv.getContext('2d').drawImage(design,x*a,y*a,w*a,h*a,0,0,w*a,h*a);
+    b.dataset.turn=state[i];b.append(cv);field.append(b);parts.push(b)
+  });
+  const target=tag('div','stitchSample');target.append(design);
+  status.setAttribute('aria-live','polite');status.append(tag('span','stitchEyebrow','Образец'),meter,hintText);
+  swatch.append(target,status);buttons.append(back,help);panel.append(swatch,buttons,tag('p','stitchTip',d.tip+(pinned&&d.shape==='star'?' Серединка уже пришита.':'')));
+  item.append(field,panel);root.replaceChildren(item);paint();
+  if(d.id===0&&!initial)parts[state.findIndex(Boolean)]?.classList.add('guide');
+}
+function download(canvas,file,label='Сохранить картинку'){
+  const wrap=tag('div','stitchSave'),link=tag('a','stitchDownload',label);
+  const url=canvas.toDataURL('image/png');link.href=url;link.download=file+'.png';
+  const fallback=tag('details','stitchFallback');fallback.append(tag('summary','','Как сохранить на телефоне?'));
+  const preview=tag('img','');preview.alt='Готовая работа';preview.src=url;
+  fallback.append(tag('p','','Удерживайте картинку ниже и выберите «Сохранить изображение». Если меню не появилось, откройте игру в браузере телефона.'),preview);
+  wrap.append(link,fallback);return wrap
+}
+return {mount,tag,button,download}
+})();
+
+</script>
+<script>
+/* Holiday patchwork: every tile comes from the same stitched master as the
+   reference picture, the player's quilt, and the exported postcard. */
+window.Winter=(()=>{
+'use strict';
+const M=Patchwork;
+const themes=[
+ ['Клюква','#ba283b','#821b36','#166455','#11453f','#ebb444','#1e4763','#99c9ce','#fff2d6'],
+ ['Иней','#3776aa','#244c7e','#378b91','#185067','#e6af51','#183356','#a4d5ed','#fff7e6'],
+ ['Брусника','#993658','#652445','#59724d','#204c43','#d8873a','#413557','#e7c7bb','#fff0d4']
+];
+const specs=[
+ ['Подарок',2,'Соедините половинки банта. Золотая лента должна пройти через весь подарок.'],
+ ['Звезда',4,'У этой звезды четыре пары лучей из треугольников. В лоскутном шитье их называют «летящие гуси».'],
+ ['Варежка',3,'Соедините белую опушку и узор на варежке. Большой пальчик смотрит вправо.'],
+ ['Зимний домик',3,'Сначала соедините скаты крыши, потом загляните в окошки.'],
+ ['Снегирь',3,'Найдите грудку снегиря, сложите крыло и соедините веточки рябины.'],
+ ['Ёлочка',4,'Соберите лапы ели ярус за ярусом, от нижних веточек до золотой звезды.']
+];
+const blocks=specs.map(([name,n,tip],id)=>{
+  let tiles=[];
+  if(id===1)tiles=M.byId[2].tiles.map(x=>({...x}));
+  else for(let j=0;j<n*n;j++){
+    const fixed=[[],[],[2],[4],[],[0,3,12,15]][id].includes(j);
+    tiles.push({x:j%n,y:Math.floor(j/n),w:1,h:1,cycle:fixed?1:4})
+  }
+  return {id,n,name,tip,shape:id===1?'star':'winter',tiles,holiday:true}
+});
+const oldStart=M.start;
+M.start=d=>{
+  if(!d.holiday)return oldStart(d);
+  const a=d.tiles.map(()=>0);
+  const moves=[[0,3],[5,7,8],[0,3,5,7],[1,2,5,6,8],[0,1,3,5,6,8],[1,2,4,6,7,9,10,14]][d.id];
+  moves.forEach((v,i)=>{if(d.tiles[v].cycle!==1)a[v]=d.id<2?d.tiles[v].cycle-1:[3,1,3,2,3,1,2,3][i]});
+  return a
+};
+let theme=0;
+const fabrics=new Map(),artCache=new Map();
+function material(t){
+  if(fabrics.has(t))return fabrics.get(t);
+  const c=M.canvas(300),g=c.getContext('2d',{willReadFrequently:true}),col=themes[theme][t[0]]||t[0];
+  g.fillStyle=col;g.fillRect(0,0,300,300);
+  g.fillStyle='#fffbda';g.strokeStyle='#fffbda';
+  if(t[1]==='c'){
+    g.globalAlpha=.19;
+    for(let i=0;i<300;i+=30){g.fillRect(i,0,14,300);g.fillRect(0,i,300,14)}
+    g.globalAlpha=.35;
+    for(let i=0;i<300;i+=30){g.fillRect(i+6,0,2,300);g.fillRect(0,i+6,300,2)}
+  }else if(t[1]==='d'||t[1]==='s'){
+    const dots=t[1]==='d',k=dots?30:50;
+    g.globalAlpha=dots?.62:.49;
+    for(let i=0;i<=300;i+=k)for(let j=-1;j<300/k;j++){
+      const x=j*k+k/2*(i/k%2)+8,y=i+8;
+      if(dots){g.beginPath();g.arc(x,y,3,0,Math.PI*2);g.fill()}
+      else{
+        g.save();g.translate(x,y);g.lineWidth=1.5;
+        for(let l=0;l<6;l++){
+          g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,12);g.moveTo(-4,6);g.lineTo(0,9);g.lineTo(4,6);g.stroke()
+        }g.restore()
+      }
+    }
+  }
+  g.globalAlpha=1;
+  let p=g.getImageData(0,0,300,300),a=p.data,seed=15473;
+  for(let i=0;i<a.length;i+=4){
+    const x=(i/4)%300,y=(i/1200)|0;
+    seed=Math.imul(seed,1664525)+1013904223>>>0;
+    const dy=(seed/4294967296-.5)*25+((x%3===0?-8:3)+(y%3===0?-8:3))+(x+y)%2*4-2;
+    for(let j=0;j<3;j++)a[i+j]+=dy
+  }
+  g.putImageData(p,0,0);fabrics.set(t,c);return c
+}
+function art(d,w=720){
+  const key=d.id+':'+w;
+  if(artCache.has(key))return artCache.get(key);
+  const c=M.canvas(w),g=c.getContext('2d');
+  g.scale(w/900,w/900);g.lineJoin='round';g.lineCap='round';
+  function patch(f,a,stitch=true){
+    let p=a instanceof Path2D?a:typeof a==='string'?new Path2D(a):new Path2D();
+    if(Array.isArray(a)){for(let i=0;i<a.length;i+=2)p.lineTo(a[i],a[i+1]);p.closePath()}
+    g.save();g.fillStyle=g.createPattern(material(f),'repeat');
+    g.shadowColor='#1b172d7a';g.shadowBlur=.005*w;g.shadowOffsetY=.003*w;g.fill(p);
+    g.shadowColor='transparent';g.clip(p);g.strokeStyle='#341b123d';g.lineWidth=10;g.stroke(p);
+    if(stitch){g.setLineDash([6,7]);g.strokeStyle=f[0]==='8'?'#9c745998':'#fff4d6eb';g.lineWidth=4;g.stroke(p)}
+    g.restore()
+  }
+  const rect=(t,x,y,b,h)=>patch(t,[x,y,x+b,y,x+b,y+h,x,y+h]);
+  function knot(f,x,y,r){const p=new Path2D();p.arc(x,y,r,0,Math.PI*2);patch(f,p,r>18)}
+  function star(f,x,y,r,n=5){
+    let a=[];for(let i=0;i<n*2;i++){let b=i*Math.PI/n-Math.PI/2;a.push(x+Math.cos(b)*(i%2?.46:1)*r,y+Math.sin(b)*(i%2?.46:1)*r)}patch(f,a,r>24)
+  }
+  function thread(s,ink,width=8){
+    g.save();const p=new Path2D(s);g.strokeStyle=ink;g.lineWidth=width;g.stroke(p);
+    g.strokeStyle='#ffeed6b8';g.lineWidth=width*.33;g.setLineDash([7,7]);g.stroke(p);g.restore()
+  }
+  function flakes(points){
+    for(const [x,y,r] of points){
+      g.save();g.translate(x,y);g.scale(r/50,r/50);
+      for(let j=0;j<6;j++){g.rotate(Math.PI/3);thread('M0 0V50 M-13 22L0 35L13 22','#fff6df',5)}
+      g.restore()
+    }
+  }
+  rect(['3s','8','6s','7s','8','7s'][d.id],0,0,900,900);
+  switch(d.id){
+  case 0:
+    patch('5','M450 305 C128 340 142 30 277 76 Q378 93 450 265 Q522 93 623 76 C758 30 772 340 450 305Z');
+    patch('3','M400 256 Q250 259 263 160 Q303 102 400 256 Z');
+    patch('3','M500 256 Q650 259 637 160 Q597 102 500 256 Z');
+    rect('1d',170,324,560,468);rect('2',170,324,560,78);
+    rect('1c',122,260,656,126);rect('5',399,260,102,532);
+    rect('5',170,535,560,67);rect('5',397,514,106,108);
+    patch('5',[450,179,522,251,450,318,378,251]);
+    star('8',450,566,46);break;
+  case 1:
+    for(let j=0;j<4;j++){
+      g.save();g.translate(450,450);g.rotate(Math.PI*j/2);g.translate(-450,-450);
+      patch('1d',[225,0,225,225,450,225]);patch('2',[675,0,450,225,675,225]);
+      patch('3c',[12,12,176,12,12,176]);g.restore()
+    }
+    rect('3',225,225,450,450);
+    patch('5',[450,225,675,450,450,675,225,450]);star('8',450,450,150,8);knot('1',450,450,42);break;
+  case 2:
+    flakes([[97,202,53],[764,158,62],[120,520,26],[752,746,44]]);
+    patch('1d','M176 680V283 Q176 89 371 89 Q560 89 560 281 V434 L659 348 Q758 277 798 365 Q824 411 777 475 L568 688 Z');
+    patch('1c','M180 323 V262 Q196 93 371 89 Q549 89 559 265 V323 Z');
+    patch('2','M176 322H562 V500H176Z');
+    for(let i=0;i<3;i++){let x=244+126*i;patch('8',[x,340,x+61,411,x,482,x-61,411])}
+    rect('8',130,657,476,155);rect('3c',130,728,476,46);star('5',373,243,50);break;
+  case 3:
+    flakes([[104,168,45],[778,232,61],[182,342,31]]);
+    rect('2',565,125,94,260);rect('8',544,107,136,59);
+    patch('1c',[160,435,450,132,740,435,740,780,160,780]);
+    patch('2',[87,453,450,84,813,453,722,453,450,205,178,453]);
+    patch('8',[47,414,450,54,853,414,810,450,450,141,90,453]);
+    rect('4',370,514,168,266);rect('3',396,545,115,208);knot('5',484,658,13);
+    for(let x of [198,571]){rect('8',x,487,140,165);rect('5',x+12,499,116,140);rect('8',x+61,499,16,140);rect('8',x+12,559,116,16)}
+    knot('4',450,349,77);knot('5',450,349,53);
+    patch('8','M0 702 Q187 752 412 783 Q659 701 900 736 V900 H0Z');
+    patch('3',[23,752,111,539,210,752]);patch('3',[681,778,780,532,885,778]);break;
+  case 4:
+    thread('M-10 844 Q349 708 913 631 M592 681 Q700 728 784 854 M692 666 L869 497','#74452f',23);
+    for(const [x,y,r] of [[722,773,39],[810,796,42],[695,845,33],[781,863,28],[841,559,30],[863,494,31]]){knot('1',x,y,r);knot('8',x-r*.3,y-r*.35,6)}
+    thread('M410 602L385 741L428 730 M503 610L527 700L563 701','#503325',13);
+    patch('6',[459,506,209,740,37,736,312,439]);
+    patch('1','M221 450 Q311 202 578 209 Q822 289 719 496 Q648 677 408 640 Q256 634 221 450 Z');
+    patch('2','M273 573 Q472 683 705 506 Q631 685 388 641 Z');
+    patch('6','M438 287 Q478 97 647 131 Q767 156 762 320 Q674 306 628 407 L569 299 Z');
+    patch('4',[742,216,861,285,742,312]);knot('8',659,226,25);knot('4',664,227,14);
+    patch('6','M589 340 Q495 421 446 505 Q355 619 112 613 Q284 209 515 272 Z');
+    patch('7c','M534 326 Q333 305 221 518 L407 480 Z');
+    patch('8',[287,389,412,497,370,533,242,439]);
+    for(let i=0;i<3;i++){let x=94+i*75;patch('3',[x,248,x+27,129,x+95,72,x+82,175])}break;
+  case 5:
+    flakes([[110,172,46],[765,103,34],[82,320,36],[812,322,44],[50,516,26]]);
+    rect('2',384,667,132,180);
+    patch('4',[450,269,867,757,33,757]);
+    patch('3c',[450,186,819,564,81,564]);
+    // Both side tiles of row two need a clear edge and a matching half-bauble.
+    patch('3',[450,99,790,398,110,398]);
+    patch('8','M110 398 L146 366 Q450 414 754 366 L790 398 Q450 461 110 398 Z');
+    patch('8','M81 564 L125 519 Q450 585 775 519 L819 564 Q450 649 81 564 Z');
+    for(const x of [225,675]){
+      knot('1',x,340,26);knot('8',x-8,332,6)
+    }
+    thread('M232 651Q503 765 715 613','#eab64d',11);
+    for(let [x,y] of [[450,281],[331,473],[555,448],[231,695],[475,665],[645,707]]){knot('1',x,y,35);knot('8',x-11,y-11,7)}
+    star('5',450,124,111);knot('8',450,124,23);
+    rect('1c',95,733,172,111);rect('5',158,733,37,111);rect('1',636,699,144,145);rect('5',688,699,36,145);break;
+  }
+  g.setLineDash([9,7]);g.strokeStyle='#ffffffb3';g.lineWidth=3;g.strokeRect(10,10,880,880);
+  if(artCache.size>21)artCache.clear();
+  artCache.set(key,c);return c
+}
+const base=M.art;M.art=(d,w,p)=>d.holiday?art(d,w):base(d,w,p);
+function setTheme(v){theme=v;artCache.clear();fabrics.clear()}
+function layout(focus){
+  const ids=[0,1,2,3,4,5];[ids[focus],ids[5]]=[ids[5],ids[focus]];
+  const squares=[{k:ids[5],x:1,y:1,s:2}];
+  ['1031','2..4','4..2','1301'].forEach((row,y)=>[...row].forEach((c,x)=>{
+    if(c!=='.')squares.push({k:ids[+c],x,y,s:1})
+  }));
+  return {n:4,squares}
+}
+return {themes,blocks,setTheme,layout}
+})();
+
+</script>
+<script>
+/* Same-origin game frame and independent gift pages use different save slots.
+   Only the four public activity names are ever included in a gift URL. */
+window.Parcel=(()=>{
+  'use strict';
+  const S=Sewing;
+  const games={
+    winter:['Ёлочная поляна','Соберите шесть узоров и сделайте открытку.','Лоскутная ёлочка'],
+    match:['Три в ряд','Сложите в ряд три одинаковые игрушки.','Подарки под ёлку'],
+    stitch:['Золотая строчка','Проведите ткань под иглой по намётке.','Праздничный венок'],
+    quilt:['Звёздное одеяло','От раскроя до стёжки за семь шагов.','Звёздное одеяло']
+  };
+  let host=null;
+  try{if(parent!==window&&parent.Hearth?.owns(window))host=parent.Hearth}catch{}
+  const inside=!!host;
+  const root=new URL('../',location.href);
+  const publicRoot=new URL('https://reddandelion2001-debug.github.io/loskutinka/');
+  const url=(id,base=root)=>new URL((id||'gifts')+'/',base).href;
+  const key=id=>'loskut-present-1-'+id;
+  function read(id){
+    if(inside)return host.read(id);
+    try{return JSON.parse(localStorage.getItem(key(id)))||{}}catch{return {}}
+  }
+  function save(id,value){
+    if(inside)return host.save(id,value);
+    try{localStorage.setItem(key(id),JSON.stringify(value))}catch{}
+  }
+  function earn(id){
+    if(inside){host.earn(id);return}
+    const all=read('badges');save('badges',{...all,[id]:true})
+  }
+  function go(id='gifts'){
+    if(inside){host.open(id);return}
+    if(id==='home')location.assign(root.href);
+    else location.assign(url(id))
+  }
+  function muted(){return inside?host.silent():!!read('sound').off}
+  function sound(off){if(inside)host.silent(off);else save('sound',{off})}
+  function share(id){
+    const href=url(id,publicRoot),title=games[id]?.[0]||'Подарки Лоскутинки';
+    const panel=S.tag('dialog','sendbox');panel.setAttribute('aria-label','Подарить игру');
+    const field=S.tag('input','');field.readOnly=true;field.value=href;field.setAttribute('aria-label','Ссылка на игру');
+    field.onclick=()=>field.select();
+    const status=S.tag('p','','Скопируйте ссылку в сообщение. Каждый получатель играет со своим сохранением.');
+    status.setAttribute('role','status');
+    const copy=S.button('confirm','Скопировать ссылку',async()=>{
+      try{await navigator.clipboard.writeText(href);copy.textContent='Ссылка скопирована ✓'}
+      catch{
+        field.focus();field.select();field.setSelectionRange(0,href.length);
+        if(document.execCommand?.('copy'))copy.textContent='Ссылка скопирована ✓';
+        else status.textContent='Удерживайте выделенную ссылку и нажмите «Скопировать».'
+      }
+    });
+    panel.append(S.tag('small','','Игра в подарок'),S.tag('h2','',title),status,field,copy);
+    if(navigator.share)panel.append(S.button('sub','Поделиться…',async()=>{
+      try{await navigator.share({title,text:'Лоскутное тепло с Вами! Дарю Вам игру «'+title+'».',url:href})}
+      catch(e){if(e.name!=='AbortError')status.textContent='Можно скопировать ссылку вручную.'}
+    }));
+    panel.append(S.button('sub','Закрыть',()=>panel.close()));
+    document.body.append(panel);panel.onclose=()=>panel.remove();panel.showModal()
+  }
+  function prize(id){
+    const panel=S.tag('div','prize-box');
+    if(inside){
+      panel.append(S.tag('small','','Для Домика · '+games[id][2]),S.button('confirm','Посмотреть в Домике',()=>go('room')))
+    }
+    panel.append(S.button('sub','Подарить эту игру',()=>share(id)));
+    return panel
+  }
+  function invite(){
+    if(!inside)return clubInvite();
+    const more=S.tag('details','join');more.append(S.tag('summary','','Клуб «Лоскутное тепло»'),clubInvite());return more
+  }
+
+const clubUrl='https://vk.ru/uyt_loskut?w=donut_payment-192116965&levelId=3756';
+function clubInvite(){
+  const invite=S.tag('section','club-invite');
+  invite.setAttribute('aria-label','Приглашение в клуб «Лоскутное тепло»');
+  const qr=S.tag('a','club-qr');
+  qr.href=clubUrl;qr.target='_blank';qr.rel='noopener noreferrer';
+  qr.setAttribute('aria-label','Открыть клуб ВКонтакте');
+  const img=S.tag('img','');
+  img.alt='QR-код клуба «Лоскутное тепло»';
+  img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOCAAAAABd2qZ5AAAD6UlEQVR42u3d247bMAyEYavo+7+ye9kCCxFDOVaE4tPVwk4U4wep2dGBHvel/W2/IIADDjjggAMOOOCAAw444IADDjjggAMOODQ44IAjbb9nN0bcxf3P5++gn5+fH5O7df+zK/kziw7JAgcccOxUlnoEvoLxf3Z3BAqV3L0fP7PokCxwwAHHfmWpfUfiX8bkSq1Es95mfT55ZtEBBxxwwLFfWdbUp1aNRFNyryE64IADDjj+P2VJFCFXkxH0nzgX0QEHHHDAcaayrI3b9TrLXbqYK/husi4jOiQLHHDAcZqyrM1BdVdPZtfz7z5/ZtEBBxxwwPG2sjz3KV3dGc0+Z9okOiQLHHDAcaayJHNWI1aQa/KtxIM8WZeZfdJ5FskCBxxwvNZGcvqj3i2cKE7eQ+0+6vMyta4la/2iAw444IDjPWUZS96hdhCJjiTj/5oGOc8iWeCAA44TPEvURekjEmeR6Eu3lkuug6IDDjjggOOjrVE3rF5bqRUkr9ySrOzcgaYkOig6JAsccMCxU1mSsXqmAsmpk26VsO4TdvcJiA444IADjg+1sfYffj4Ttba2vtZ/okSURbLAAQcc3/Is+axXPcJ356+eV9SvezAbJlnggAOO73qW2bjd3V28pimJ6uWzbcmcmOiAAw444HjPs9RakK+qd9+WkihCMpPmPItkgQMOOE5TlhE4i2RWKnElue/IK8B0NUV0wAEHHHB8qDXOsyR1ILuzYV1/lKue8yySBQ444DjNs+SuZOZBanW4gutJXf2uTokOyQIHHHB8y7Mk+43X3lyf7zrO9wxcsaPhWSQLHHDAcYJnuZqOI/EX3fH/yZtiRIdkgQMOOE5Qlvr9XLm+JI5mba4saSpSShY44IDjNM+S+4t87/G9pC91P8mavuiQLHDAAceW1lhn6dau76pVflJyphpr+8FEBxxwwAHHHmXJPUsyeic1vnJ9yT0UZZEscMABx/nKkniE3C90T6asvcWy7kd0SBY44IBjj7J0K0+uzarN+k/eSnkFutZVOtEBBxxwwLHHs0QdBfqyNuY/URznWSQLHHDAsb21q+jXo/qa0xnBrydnJ/P9A6IDDjjggGO/slzBKF3ryOzvvFpLVyPyHcuiQ7LAAQcc31KWKx7zu+vpP/tZqzDWdVhW8CULHHDAcYKydP1C910t3bMtd/N5RqApogMOOOCA4zRlmTmCZMYs0YW8+qV1FskCBxxwnK8s+Vi9dtqx9i+1HiX1XkSHZIEDDjg2tvF85WKtNn7icRJt6q741H2KDjjggAOO95RFdGhwwAEHHHDAAQcccMABBxxwwAEHHHDAAQccGhxwlO0PWutEOAXlWTYAAAAASUVORK5CYII=';
+  img.width=img.height=156;qr.append(img);
+  const info=S.tag('div','club-info');
+  const link=S.tag('a','club-link gold','Вступить в клуб');
+  link.href=clubUrl;link.target='_blank';link.rel='noopener noreferrer';
+  info.append(S.tag('h3','','Приглашаем в клуб «Лоскутное тепло»'),
+    S.tag('p','','Уроки, узоры и вдохновение для рукоделия.'),link);
+  invite.append(qr,info);
+  return invite
+}
+  return {project:()=>inside?host.projectInfo():null,games,inside,go,earn,read,save,muted,sound,share,prize,invite};
+})();
+
+</script>
+<script>
+/* Each ornament is a set of cut paths, printed fabric and a running stitch.
+   The same pieces appear on the board, on the shelf and in the cottage. */
+window.Felt=(()=>{
+  'use strict';
+  const swatches=['#bb2b43','#ec9b1b','#258264','#3378ad','#905199','#ffefcc','#76283c','#125746','#d8623a','#b37d55'];
+  const blocks=new Map(),cloths=new Map();
+  function cotton(t){
+    if(cloths.has(t))return cloths.get(t);
+    const el=document.createElement('canvas');el.width=el.height=90;
+    const g=el.getContext('2d');g.fillStyle=swatches[t];g.fillRect(0,0,90,90);
+    for(let i=0;i<90;i+=3){
+      g.fillStyle='#fffbda1f';g.fillRect(0,i,90,1);g.fillStyle='#40110517';g.fillRect(i,0,1,90)
+    }
+    for(let y=0;y<90;y+=15)for(let x=0;x<90;x+=15){
+      const a=x+(y%30?9:2),b=y+6;
+      g.fillStyle='#fffcec5c';g.beginPath();g.arc(a,b,1.3,0,7);g.fill()
+    }
+    cloths.set(t,el);return el
+  }
+  function ornament(kind,sz=240){
+    const key=kind+','+sz;
+    if(blocks.has(key))return blocks.get(key);
+    const el=document.createElement('canvas');el.width=el.height=sz;
+    const g=el.getContext('2d');g.scale(sz/120,sz/120);
+    g.lineJoin=g.lineCap='round';
+    function cloth(color,path,hem=true){
+      const p=typeof path==='string'?new Path2D(path):path;
+      g.save();g.fillStyle=g.createPattern(cotton(color),'repeat');
+      g.shadowColor='#49200089';g.shadowBlur=sz*.022;g.shadowOffsetY=sz*.022;g.fill(p);
+      g.shadowColor='transparent';g.clip(p);g.strokeStyle='#4b190744';g.lineWidth=7;g.stroke(p);
+      const h=g.createLinearGradient(0,7,30,116);h.addColorStop(0,'#fff6b342');h.addColorStop(.58,'#ffecbb00');h.addColorStop(1,'#43130836');
+      g.fillStyle=h;g.fill(p);
+      if(hem){g.setLineDash([2.4,4]);g.strokeStyle=color===5?'#976032ad':'#fff3cdd9';g.lineWidth=3.5;g.stroke(p)}
+      g.restore()
+    }
+    function disk(x,y,r,c){const p=new Path2D();p.arc(x,y,r,0,7);cloth(c,p,false)}
+    function star(x,y,r){const p=new Path2D();for(let i=0;i<10;i++){
+      const a=i*Math.PI/5,k=i%2?r*.54:r;p.lineTo(x+k*Math.sin(a),y-k*Math.cos(a))
+    }p.closePath();cloth(1,p)}
+    function thread(path,c='#fff6d6',width=3){
+      g.strokeStyle=c;g.lineWidth=width;g.stroke(new Path2D(path))
+    }
+    function ribbon(x,y,s){
+      g.save();g.translate(x,y);g.scale(s,s);
+      cloth(0,'M1 0L-25 23L-12 21L-9 30L3 5L13 28L15 17L25 20L5 0Z');
+      cloth(0,'M0 0Q-35 -31 -29 -3Q-34 19 0 0Q34 19 29 -3Q35 -31 0 0Z');
+      disk(0,0,7,6);g.restore()
+    }
+    function present(x,y,s,c){
+      g.save();g.translate(x,y);g.scale(s,s);
+      cloth(c,'M-27 3H27V50H-27Z');cloth(c,'M-31 2H31V15H-31Z');
+      cloth(1,'M-6 2H6V50H-6Z',false);
+      thread('M0 2C-35 -32 -28 6 0 2C33 -34 26 6 0 2','#ffcf69',5);
+      disk(0,2,6,1);g.restore()
+    }
+    switch(kind){
+      case 0:
+        cloth(0,'M60 106C52 100 8 70 8 39C8 8 44 4 60 29C74 3 112 9 112 39C112 70 69 100 60 106Z');
+        thread('M22 40Q22 23 38 24','#ffd3bf',5);break;
+      case 1:star(60,61,55);thread('M51 47L60 30L66 43','#fff19d',4);break;
+      case 2:
+        cloth(9,'M51 76H69V109H51Z');cloth(7,'M60 34L8 94H112Z');cloth(2,'M60 19L16 70H104Z');cloth(2,'M60 6L23 47H97Z');
+        disk(50,39,4,1);disk(73,57,4,0);disk(40,78,5,0);disk(82,83,4,1);break;
+      case 3:
+        cloth(3,'M33 87Q9 63 13 47Q19 35 32 48L42 57L37 33C30 5 80 -5 89 26L101 72L94 78L44 95Z');
+        cloth(5,'M35 88L98 70L105 94L42 111Z');
+        for(let i=0;i<3;i++){g.save();g.translate(65,46);g.rotate(i*Math.PI/3);thread('M0 -16V16M-5 -12L0 -7L5 -12M-5 12L0 7L5 12');g.restore()}break;
+      case 4:
+        disk(60,59,48,4);g.beginPath();g.arc(60,59,37,0,7);g.strokeStyle='#54114c70';g.lineWidth=5;g.stroke();
+        for(const x of [49,71])for(const y of [48,70])disk(x,y,6,6);
+        thread('M49 48L71 70M71 48L49 70','#ffefd7',5);break;
+      case 'tree':
+        cloth(9,'M52 78H68V111H52Z');
+        for(let i=0;i<3;i++){
+          const l=8+i*8,y=98-i*24;
+          cloth(i%2?7:2,'M60 '+(y-53)+'L'+l+' '+y+'H'+(120-l)+'Z');
+          cloth(i%2?2:7,'M60 '+(y-53)+'V'+y+'H'+(120-l)+'Z');
+          thread('M'+(l+10)+' '+(y-8)+'Q59 '+(y+5)+' '+(116-l)+' '+(y-14),'#ffdf84',2);
+          for(const j of [0,1,2])disk(60+(j-1)*(31-i*6),y-6-(j===1?-2:j*2),3.7,(i+j)%2?0:1)
+        }
+        star(60,15,14);break;
+      case 'wreath':
+        for(let i=0;i<16;i++){
+          g.save();g.translate(60,57);g.rotate(i*Math.PI/8);
+          cloth(i%2?7:2,'M-13 -50L7 -52L16 -37L0 -22L-7 -26L-2 -37Z');
+          if(i%2===0){disk(-6,-41,4,0);disk(-1,-45,3,1)}
+          g.restore()
+        }
+        ribbon(60,90,.98);break;
+      case 'boxes':present(74,38,1.24,2);present(35,68,.89,0);present(92,75,.73,3);break;
+      case 'box':present(60,32,1.6,0);break;
+      case 'quilt':
+        cloth(7,'M6 6H114V114H6Z');
+        for(let i=0;i<9;i++){
+          const x=12+i%3*32,y=12+Math.floor(i/3)*32;
+          g.save();g.translate(x,y);cloth(5,'M0 0H32V32H0Z',false);
+          cloth([0,2,3,4,1,4,3,2,0][i],'M5 5L16 10L27 5L22 16L27 27L16 22L5 27L10 16Z',false);g.restore()
+        }break;
+    }
+    blocks.set(key,el);return el
+  }
+  const urls=new Map();
+  function img(k,sz=240){
+    const el=document.createElement('img');const key=k+','+sz;if(!urls.has(key))urls.set(key,ornament(k,sz).toDataURL());el.src=urls.get(key);el.alt='';el.draggable=false;return el
+  }
+  return {ornament,img,cotton}
+})();
+
+</script>
+<script>
+window.Sleigh=(()=>{
+  'use strict';
+  const {tag,button}=Sewing;
+  const id=document.body.dataset.game,stage=document.getElementById('stage');
+  const music=document.getElementById('song'),sound=document.getElementById('mute'),back=document.getElementById('back');
+  let off=Parcel.muted(),active=false;
+  function play(){
+    sound.setAttribute('aria-pressed',String(!off));
+    if(off||document.hidden||!active)music.pause();
+    else if(music.paused){music.volume=.31;music.play().catch(()=>{})}
+  }
+  function wake(){active=true;play()}
+  sound.onclick=()=>{off=!off;Parcel.sound(off);wake()};
+  play();
+  document.addEventListener('pointerdown',wake,{once:true});
+  document.addEventListener('keydown',wake,{once:true});
+  document.addEventListener('visibilitychange',play);
+  window.addEventListener('pagehide',()=>music.pause());
+  window.addEventListener('pageshow',play);
+  back.onclick=()=>Parcel.go(id==='gifts'?'home':'gifts');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+  function box(cls,...children){const el=tag('div',cls);el.append(...children);return el}
+  const link=()=>button('link','Подарить игру',()=>Parcel.share(id));
+  const gameArt={match:'boxes',stitch:'wreath',quilt:'quilt',winter:'tree'};
+  function mini(k){
+    if(k==='match')return box('ornaments',...[1,3,0].map(t=>Felt.img(t)));
+    if(k==='stitch')return box('ornaments single',Felt.img('wreath'));
+    const img=k==='winter'?Patchwork.art(Winter.blocks[5],240):Patchwork.art(Patchwork.byId[5],240,'41');
+    return box('sample',img)
+  }
+  function hub(){
+    back.textContent=Parcel.inside?'‹ Назад':'‹ К игре';
+    const group=box('choices');
+    const words=box('welcome',tag('span','label','Лоскутное тепло'),tag('h2','','Игры в подарок'),
+      tag('p','',Parcel.inside?'Соберите четыре украшения для Домика.':'Выберите игру или подарите её близким.'));
+    const friend=tag('img','host');friend.src='../demo/snow-maiden.webp';friend.alt='Лоскутинка в костюме Снегурочки';
+    const badges=Parcel.read('badges');
+    for(const [k,[name,description,item]] of Object.entries(Parcel.games)){
+      const b=button('pick','',()=>Parcel.go(k));
+      b.setAttribute('aria-label','Играть · '+name);
+      const note=box('desc',tag('strong','',name),tag('span','',description));
+      const info=Parcel.read(k);
+      const status=k==='winter'&&info.score?' · '+info.score+' / 6':k==='quilt'&&info.step?' · Шаг '+(info.step+1):k==='match'&&info.index?' · '+(info.index+1)+' / 3':'';
+      b.append(mini(k),note,tag('i','','›'));
+      const send=button('offer','Подарить',()=>Parcel.share(k));
+      send.setAttribute('aria-label','Подарить · '+name);
+      const open=button('startHere'+(badges[k]?' earned':''),(badges[k]?'✓ ':'')+(Parcel.inside?item:status?'Продолжить':'Играть')+status,()=>Parcel.go(k));
+      group.append(box('tile paper',b,box('under',open,send)))
+    }
+    const nav=box('hubnav',button('line','Подарить все игры',()=>Parcel.share()));
+    if(Parcel.inside)nav.append(button('pine','В домик',()=>Parcel.go('room')));
+    stage.replaceChildren(box('hub',box('above',friend,words),group,nav))
+  }
+  function celebrate(){
+    if(reduced)return;
+    const shower=box('sparkles');shower.setAttribute('aria-hidden','true');
+    for(let i=0;i<32;i++){
+      const s=tag('i','','✦');
+      s.style.cssText='left:'+((i*37)%100)+'%;animation-delay:'+((i*13)%19)/20+'s;font-size:'+(12+i%5*4)+'px';
+      shower.append(s)
+    }
+    document.body.append(shower);setTimeout(()=>shower.remove(),3200)
+  }
+  function win({title,description,canvas,again,more,download}){
+    Parcel.earn(id);celebrate();
+    const card=box('win paper',tag('small','label','Лоскутное тепло с Вами!'),tag('h2','',title));
+    const image=canvas||Felt.img(gameArt[id],440);image.classList.add('result');
+    card.append(image,tag('p','',description));
+    if(download)card.append(Sewing.download(download,'Loskutinka-'+id,'Сохранить одеяло'));
+    if(more)card.append(more);
+    const tools=box('post',Parcel.prize(id),box('tools',button('line','Ещё раз',again),button('pine','Все игры',()=>Parcel.go())),Parcel.invite());
+    stage.replaceChildren(box('finish',card,box('paper postwrap',tools)));
+    stage.scrollTop=0;card.setAttribute('tabindex','-1');card.focus({preventScroll:true})
+  }
+  function mount(el){stage.replaceChildren(el);stage.scrollTop=0}
+  if(id==='gifts')hub();
+  return {tag,button,box,id,mount,wait,win,celebrate,link,reduced}
+})();
+
+</script>
+<script>
+window.Seam=(()=>{
+  'use strict';
+  const forms=[
+    {name:'Волна',x:[0,-92,-144,-95,0,95,144,95,0,-95,-144,-95,0]},
+    {name:'Зигзаг',x:[0,80,160,80,0,-80,-160,-80,0,80,160,80,0,-80,-160,-80,0]},
+    {name:'Еловые веточки',x:[0,-74,0,74,0,-112,-56,0,56,112,0,-143,-76,0,76,143,0]}
+  ];
+  function path(style){
+    const xs=forms[style].x;
+    return xs.map((x,i)=>[450+x,70+i*760/(xs.length-1)])
+  }
+  function seam(g,points,limit){
+    g.save();g.lineJoin=g.lineCap='round';
+    g.beginPath();points.forEach(([x,y],j)=>{if(j<=limit)g.lineTo(x,y)});
+    for(const [w,color] of [[11,'#4e1b0ccd'],[7,'#ffc347'],[2.2,'#fff6b8']]){
+      g.strokeStyle=color;g.lineWidth=w;g.setLineDash(w>8?[]:[14,6]);g.stroke()
+    }
+    g.restore()
+  }
+  function finished(top,style){
+    const out=Patchwork.canvas(1350),g=out.getContext('2d');g.scale(1.5,1.5);g.drawImage(top,0,0,900,900);
+    repeat(g,style);return out
+  }
+  function repeat(g,style){
+    const points=path(style);
+    for(const offset of [-280,0,280]){
+      g.save();g.translate(offset,0);seam(g,points,points.length);g.restore()
+    }
+  }
+  function overlay(style){
+    const c=Patchwork.canvas(900);repeat(c.getContext('2d'),style);
+    c.className='stitchedLines';c.setAttribute('aria-hidden','true');return c
+  }
+  return {forms,path,seam,finished,overlay,repeat}
+})();
+
+</script>
+<script>
+/* The needle stays still. Fabric moves across the bed, feeds one seam
+   section at a time and waits at every bend. No timer or lost stitches. */
+window.NeedleRun=(()=>{
+  'use strict';
+  const {tag,button,box,mount,wait,win,link,id}=Sleigh;
+  const {forms,path,seam,finished}=Seam;
+  function run({style=0,at=0,top,onSave,onFinish,caption,undo}){
+    const points=path(style),last=points.length-1;
+    let i=Number.isInteger(at)&&at>=0&&at<last?at:0,dx=0,drag=null,done=false;
+    const frame=box('fabricboard');const c=Patchwork.canvas(810),g=c.getContext('2d');
+    c.setAttribute('aria-label','Перемещайте одеяло влево и вправо, чтобы совместить жёлтую метку с иглой.');
+    c.tabIndex=0;
+    const status=tag('p','instruction');status.setAttribute('role','status');
+    const meter=tag('progress','seamline');meter.max=last;
+    const progress=tag('strong','');
+    const moveLeft=button('line','← Влево',()=>nudge(-1)),moveRight=button('line','Вправо →',()=>nudge(1));
+    const controls=box('tools feed',moveLeft,moveRight);
+    const foot=box('tools',undo||button('link','Сменить узор',()=>choices()),link());
+    const title=box('round',tag('small','label',caption||'Стёжка · '+forms[style].name),tag('h2','','Ведите ткань под иглой'));
+    frame.append(c);
+    mount(box('playbox paper machine',title,box('seammeter',meter,progress),frame,box('instruct',status,controls,foot)));
+    function line(x1,y1,x2,y2,w,color){
+      g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
+    }
+    function disk(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    function draw(){
+      const [x,y]=points[i], [tx,ty]=points[Math.min(last,i+1)],gap=tx-x+dx;
+      const p=270,q=211;
+      g.save();g.scale(1.5,1.5);
+      g.fillStyle=g.createPattern(Felt.cotton(7),'repeat');g.fillRect(0,0,540,540);
+      g.save();g.translate(p-x+dx,q-y);
+      g.drawImage(top,0,0,900,900);
+      g.fillStyle='#42211e30';g.fillRect(0,0,900,900);
+      g.lineJoin='round';g.beginPath();points.slice(i).forEach(([a,b])=>g.lineTo(a,b));
+      g.lineWidth=7;g.strokeStyle='#452c23ae';g.stroke();g.lineWidth=4;g.strokeStyle='#fff9dc';g.setLineDash([9,7]);g.stroke();g.setLineDash([]);
+      seam(g,points,i);
+      if(!done){
+        for(let k=i+2;k<points.length;k++){
+          const [a,b]=points[k];disk(a,b,9,'#694127');disk(a,b,6,'#fff9de')
+        }
+        disk(tx,ty,21,'#612716');disk(tx,ty,17,'#ffb622');disk(tx-2,ty-3,8,'#fff8c7')
+      }
+      g.restore();
+      if(!done){
+        g.setLineDash([4,7]);line(p,q,p,q+ty-y,4,'#fff9ed');g.setLineDash([]);
+        const lx=p+gap,ly=q+ty-y,dir=Math.sign(gap);
+        if(Math.abs(gap)>39){
+          line(lx-22*dir,ly,p,ly,12,'#71391e');line(lx-22*dir,ly,p,ly,7,'#ffed8e');
+          for(const d of [1,-1]){line(p,ly,p+14*dir,ly+d*11,12,'#71391e')}
+          for(const d of [1,-1]){line(p,ly,p+14*dir,ly+d*11,7,'#ffed8e')}
+        }
+      }
+      // Presser foot and needle, in front of the quilt.
+      const steel=g.createLinearGradient(237,0,303,0);
+      ['#57391f','#cac1ae','#fffaf0','#99958d','#524532'].forEach((v,j)=>steel.addColorStop(j*.25,v));
+      g.save();g.shadowColor='#21090088';g.shadowBlur=10;g.shadowOffsetY=6;
+      g.fillStyle=steel;g.fill(new Path2D('M247 0H292V144H305Q317 145 314 169L307 225Q302 235 286 232L284 196H256L254 232Q238 236 233 225L226 169Q223 145 235 144H247Z'));
+      g.restore();
+      line(p,0,p,154,22,'#615348');line(p,0,p,153,15,'#eee8d7');line(p-5,0,p-5,194,3,'#e3a331');
+      line(p,145,p,q,6,'#46362b');line(p-1,145,p-1,q,3,'white');
+      disk(p,170,11,'#4a433a');disk(p,170,7,'#b8b2a1');line(p-6,173,p+6,167,2,'#392c1f');
+      disk(p,q,7,'#783417');disk(p,q,4,'#fff0c9');
+      g.restore()
+    }
+    function refresh(){
+      meter.value=i;progress.textContent=i+' / '+last;
+      const left=!done&&points[i+1][0]>points[i][0];
+      moveLeft.classList.toggle('prompt',left);moveRight.classList.toggle('prompt',!left&&!done);
+      status.textContent=done?'Строчка готова!':('Сдвиньте ткань '+(left?'влево':'вправо')+', чтобы метка оказалась под иглой.');
+      draw()
+    }
+    async function advance(){
+      dx=0;i++;done=i===last;refresh();
+      if(!Sleigh.reduced)c.animate([{transform:'translateY(3px)'},{transform:'none'}],{duration:120});
+      if(done){
+        window.onkeydown=null;
+        moveLeft.disabled=moveRight.disabled=true;
+        await wait(240);
+        if(c.isConnected)onFinish(finished(top,style))
+      }else onSave(i)
+    }
+    function nudge(sign){
+      if(done)return;
+      if(Math.sign(points[i][0]-points[i+1][0])===sign)advance();
+      else{
+        status.textContent='Метка дальше от иглы. Попробуйте в другую сторону.';
+        if(!Sleigh.reduced)c.animate([{transform:'translateX('+sign*9+'px)'},{transform:'none'}],{duration:170})
+      }
+    }
+    window.onkeydown=e=>{
+      if(!c.isConnected||e.repeat||document.querySelector('dialog[open]'))return;
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){nudge(e.key==='ArrowLeft'?-1:1);e.preventDefault()}
+    };
+    c.onpointerdown=e=>{
+      if(e.isPrimary&&!done){drag={id:e.pointerId,x:e.clientX};c.setPointerCapture(e.pointerId)}
+    };
+    c.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId||done)return;
+      dx=Math.max(-158,Math.min(158,(e.clientX-drag.x)*540/c.clientWidth));
+      const goal=points[i][0]-points[i+1][0];
+      if(dx*Math.sign(goal)>=Math.abs(goal)*.76){drag.x=e.clientX;advance()}
+      else draw()
+    };
+    c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;dx=0;if(!done)draw()};
+    refresh()
+  }
+  function fabric(style){
+    const c=Patchwork.canvas(1080),g=c.getContext('2d');
+    const center=[5,4,3][style];
+    const quilt=Patchwork.sampler(Winter.layout(center),i=>Patchwork.art(Winter.blocks[i],i===center?540:270),1080,'#1f5346');
+    g.drawImage(quilt,0,0);return c
+  }
+  const project=id==='stitch'?Parcel.project():null;
+  if(project){
+    const b=document.getElementById('back');
+    b.textContent='‹ В домик';b.onclick=()=>Parcel.go('home')
+  }
+  function start(style,at=0){
+    if(project){
+      project.saveSeam(style,at,false);
+      run({top:project.top,style,at,caption:project.title+' · '+forms[style].name,
+       onSave:i=>project.saveSeam(style,i,false),onFinish:canvas=>{
+        project.saveSeam(style,0,true);
+        win({canvas,title:'Одеяло простёгано!',description:'«'+project.title+'» теперь украшает строчка «'+forms[style].name+'». Вы увидите её в Домике и на открытке.',download:canvas,again:choices,more:button('pine','К моему одеялу',()=>Parcel.go('home'))})
+      }});return
+    }
+    Parcel.save('stitch',{style,at});
+    run({top:fabric(style),style,at,onSave:n=>Parcel.save('stitch',{style,at:n}),onFinish:canvas=>{
+      Parcel.save('stitch',{});
+      win({canvas,title:'Строчка готова!',description:'Вы простегали узор «'+forms[style].name+'». Остальные ряды Лоскутинка повторила по вашему образцу.',download:canvas,again:choices})
+    }})
+  }
+  function choices(){
+    window.onkeydown=null;
+    const options=box('paper retry',tag('h2','','Выберите строчку'),tag('p','','Ведите ткань за золотой меткой. Можно двигать её пальцем или нажимать на стрелки.'));
+    forms.forEach(({name},j)=>{
+      const b=button('line shape',name,()=>start(j)),c=Patchwork.canvas(300);c.height=90;
+      const g=c.getContext('2d');g.translate(0,45);g.scale(.36,.23);g.strokeStyle='#a3303a';g.lineWidth=11;g.lineJoin='round';g.beginPath();
+      path(j).forEach(([x,y])=>g.lineTo(y-35,x-450));g.stroke();b.prepend(c);options.append(b)
+    });
+    options.append(link());mount(options)
+  }
+  if(id==='stitch'){
+    const {style,at}=project||Parcel.read(id);
+    start(Number.isInteger(style)&&forms[style]?style:0,at)
+  }
+  return {run,finished,path}
+})();
+
+</script>
+</body>
+</html>
