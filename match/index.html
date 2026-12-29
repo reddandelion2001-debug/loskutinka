@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#15493f">
 <title>Три в ряд · Лоскутное тепло</title>
-<meta name="description" content="Соберите одинаковые ёлочные игрушки в ряд. Вас ждут три коробочки с сюрпризами!">
+<meta name="description" content="Соберите одинаковые ёлочные игрушки в ряд. Девять уровней с бонусами и «Тихий вечер» без ограничений.">
 <meta property="og:title" content="Три в ряд · Игра в подарок">
-<meta property="og:description" content="Соберите одинаковые ёлочные игрушки в ряд. Вас ждут три коробочки с сюрпризами!">
+<meta property="og:description" content="Соберите одинаковые ёлочные игрушки в ряд. Девять уровней с бонусами и «Тихий вечер» без ограничений.">
 <meta property="og:image" content="https://reddandelion2001-debug.github.io/loskutinka/match/card.jpg">
 <link rel="icon" href="../heart.svg">
 <style>
@@ -249,13 +249,67 @@ img.result{max-width:163px}
   .hub .desc span{font-size:13px}.hub .desc strong{font-size:17px}
 }
 
+/* Toy box, stitched ribbons, snow and lanterns */
+.puzzle .round{gap:4px}.matchnav,.fairylights{display:flex;justify-content:space-between;align-items:center}
+.matchnav>*{font-size:15px;min-height:36px;display:grid;align-items:center;color:var(--pine)}
+.matchnav .modeSwitch{border:1px solid #e6bf8c;background:#ffefce;border-radius:20px;padding:4px 11px;color:#8e2a36}
+.puzzle .meter{gap:4px}.puzzle .target{gap:6px}.puzzle .target small{display:inline}
+.puzzle .meter b{font-size:clamp(16px,4.7vw,21px)}
+.puzzle .instruction{display:grid;place-items:center;min-height:2.55em}
+#stage .puzzle{row-gap:7px}.puzzle .tools{gap:6px}.puzzle .instruct{gap:4px}
+.matchTools .line{flex:1;padding:6px 3px;font-size:15px}
+.tinyTools .link,.machine .link{min-height:34px;background:transparent;box-shadow:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:3px 6px}
+.spool{background:linear-gradient(to right,#ffe19a var(--fill),#fffbef var(--fill))}
+.spool.ready{background:#a53444;color:white;outline:1px dashed #fff3ca;outline-offset:-5px}
+.cell.frost{background:linear-gradient(130deg,#d9ffff,#80bcd9 50%,#cef5ff);box-shadow:inset 0 0 0 3px #68abc6,inset 0 0 0 5px #efffff}
+.cell.frost:after{content:'❄';position:absolute;top:-2px;left:1px;font-size:clamp(14px,4vw,20px);color:white;text-shadow:0 1px 3px #024c82;pointer-events:none}
+.cell .badge{position:absolute;bottom:0;right:0;font:700 clamp(16px,5vw,25px)/1 serif;border:1px solid #ffebaf;background:#185841;color:white;box-shadow:0 1px 3px #430f0d7d;border-radius:50%;width:44%;aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.cell[data-power="0"] .badge{display:none}.cell[data-power="3"] .badge{background:#8c2646}
+.cell[data-power="4"]{background:conic-gradient(#fff4d6,#89c7ae,#f5ab90,#ffe388,#c5b9fa,#fff4d6)}
+.cell[data-power="4"] .badge{width:72%;inset:14%;font-size:clamp(23px,7vw,36px);background:repeating-linear-gradient(45deg,#a13a52 0 3px,#d45d5e 3px 6px);color:#fff3b7;border:2px solid #ffeaab}
+.cell.pop .badge{animation:markBonus .3s ease-out}
+.cell.disappear .badge{animation:poof .21s ease-in forwards}
+.aim .cell{outline:2px dashed #a53444;outline-offset:-4px;cursor:crosshair}
+@keyframes markBonus{from{scale:1.75}to{scale:1}}
+dialog.puzzle-dialog{max-width:min(420px,95vw);max-height:92dvh;color:#533624}
+.puzzle-dialog::backdrop{background:#0d2923a8}
+.puzzle-dialog h2,.puzzle-dialog>p{margin-bottom:12px}
+.howBonus{display:flex;align-items:center;gap:14px;text-align:left;font-size:15px;line-height:1.22;margin:13px 0}
+.howBonus i{flex:none;width:36px;aspect-ratio:1;display:grid;place-items:center;color:#fff4ce;font:700 22px Lora,serif;background:#175947;border-radius:50%}
+.levelList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px auto}
+.levelList button{display:grid;gap:3px}.levelList button:disabled:after{content:none}
+.levelList b{font:700 22px Lora,serif}.levelList span{font-size:14px}
+.fairylights{border-top:1px solid #876132;padding-inline:5px;margin-top:3px}
+.fairylights i{display:block;width:12px;height:15px;border-radius:8px;background:#d7c6a9;border-top:3px solid #876132}
+.fairylights .lit{background:#ffbf35;box-shadow:0 2px 6px #ec9410}.fairylights .lit:nth-child(3n){background:#ba3649}.fairylights .lit:nth-child(3n+1){background:#399b77}
+@media(max-width:385px){.puzzle .meter{padding:7px 4px}.puzzle .meter small{font-size:13px}.puzzle .target,.puzzle .moves{gap:4px}.matchnav>*{font-size:14px}.matchTools .line{font-size:14px}.puzzle .target img{margin:0;width:19px;height:19px}.puzzle .meter b{font-size:15px}}
+@media(max-height:700px) and (orientation:portrait){#stage .puzzle{min-width:min(100%,260px);width:min(100%,calc(100svh - 303px));padding:10px;row-gap:5px}.puzzle .round{gap:0}.matchnav>*{min-height:32px}.puzzle .instruction{font-size:14px}.puzzle .meter{padding-block:3px}.matchTools .line{min-height:39px}}
+
+.machine .feed button{touch-action:none;user-select:none;min-height:44px}
+.machine .instruction{min-height:3.72em;display:grid;align-content:center}
+.seamline{accent-color:#ba3b52;height:15px}
+.seamline::-webkit-progress-bar{background:#e8cfa3;border-radius:20px;box-shadow:inset 0 1px 3px #4c2b2160}
+.seamline::-webkit-progress-value{background:linear-gradient(#c95963,#982d42);border-radius:20px}
+.seammeter strong{min-width:49px}
+.join-grid.needlework{display:block;padding:0;touch-action:none;user-select:none;isolation:isolate;border-radius:4px;width:min(100%,48svh)}
+.join-grid.needlework canvas{touch-action:none;pointer-events:auto;cursor:crosshair}
+.cut:not(:disabled){touch-action:none;cursor:ew-resize}
+.cut:not(:disabled):before{height:6px;border:none;background:linear-gradient(to right,#19463f 0 var(--along,0%),transparent var(--along,0%)),repeating-linear-gradient(90deg,#fffdcf 0 8px,transparent 8px 14px);background-size:100% 100%,100% 45%;background-repeat:no-repeat;background-position:center}
+@media(min-aspect-ratio:13/10) and (max-height:680px){.course .needlework.join-grid{width:100%}}
+.threadFlash{position:absolute;pointer-events:none;z-index:5;translate:-50% -50%;width:210%;height:8px;box-shadow:0 0 15px 3px #ffd55c;border-radius:20px;background:#fff9cb;animation:swish .34s ease-out both}
+.burst2{rotate:90deg}.burst3,.burst4{width:53%;height:auto;aspect-ratio:1;border:6px solid #fff9be;border-radius:50%;background:#ffde8055;animation-name:ripple}
+.burst4{width:180%;border-color:#fff1b7}
+@keyframes swish{0%{scale:0 1;opacity:1}55%{scale:1;opacity:.97}100%{opacity:0;scale:1 .1}}
+@keyframes ripple{from{scale:.1;opacity:1}to{scale:1;opacity:0}}
+@media(max-width:425px){.puzzle .instruction{min-height:3.72em}}
+
 </style>
 </head>
 <body data-game="match">
 <header>
   <button id="back">‹ Все игры</button>
   <h1>Три в ряд</h1>
-  <button id="mute" aria-label="Музыка" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
+  <button id="mute" aria-label="Музыка и звуки" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
 </header>
 <main id="stage"><noscript>Для игры включите JavaScript в браузере.</noscript></main>
 <audio id="song" preload="none" src="../demo/fir-waltz.mp3" loop></audio>
@@ -1316,7 +1370,7 @@ window.Parcel=(()=>{
   const S=Sewing;
   const games={
     winter:['Ёлочная поляна','Соберите шесть узоров и сделайте открытку.','Лоскутная ёлочка'],
-    match:['Три в ряд','Сложите в ряд три одинаковые игрушки.','Подарки под ёлку'],
+    match:['Три в ряд','Девять уровней и «Тихий вечер» без лимита ходов.','Подарки под ёлку'],
     stitch:['Золотая строчка','Проведите ткань под иглой по намётке.','Праздничный венок'],
     quilt:['Звёздное одеяло','От раскроя до стёжки за семь шагов.','Звёздное одеяло']
   };
@@ -1401,7 +1455,101 @@ function clubInvite(){
   invite.append(qr,info);
   return invite
 }
-  return {project:()=>inside?host.projectInfo():null,games,inside,go,earn,read,save,muted,sound,share,prize,invite};
+  return {levels:()=>inside?host.levels():{touch:1,music:1},project:()=>inside?host.projectInfo():null,games,inside,go,earn,read,save,muted,sound,share,prize,invite};
+})();
+
+</script>
+<script>
+/* One small, local bank of textile sounds. All gestures use the same volume bus. */
+window.Foley=(()=>{
+ 'use strict';
+ const gift=!!window.Parcel;
+ const path=gift?'../studio-08.mp3':'audio/studio-08.mp3';
+ const slices=[[0,.22],[.295,.244],[.615,.26],[.95,.18],[1.205,.28],[1.561,.315]];
+ let ctx,bus,buffer,noise,off=gift&&Parcel.muted(),cut=0;
+ const levels=()=>gift?Parcel.levels():{music:1,touch:1};
+ const last=new Map();
+ function unlock(){
+   if(document.hidden||off||!gift)return;
+   try{
+     if(!ctx){
+       ctx=new (window.AudioContext||window.webkitAudioContext)();
+       bus=ctx.createGain();bus.gain.value=levels().touch*.82;bus.connect(ctx.destination);
+       load(ctx)
+     }
+     if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+   }catch{}
+ }
+ function load(c){
+   if(!gift)ctx=c;
+   noise=c.createBuffer(1,Math.floor(c.sampleRate*.35),c.sampleRate);
+   const v=noise.getChannelData(0);for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;
+   fetch(path).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>buffer=b).catch(()=>{})
+ }
+ function tone(hz,vol,len,drift,delay=0){
+   const t=ctx.currentTime+delay,v=ctx.createGain(),o=ctx.createOscillator();
+   o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*drift,t+len);
+   v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.005);
+   v.gain.exponentialRampToValueAtTime(.0001,t+len);
+   o.connect(v).connect(bus);o.start(t);o.stop(t+len)
+ }
+ function rustle(freq,vol,len){
+   if(!noise)return;
+   const t=ctx.currentTime,v=ctx.createGain(),src=ctx.createBufferSource(),f=ctx.createBiquadFilter();
+   src.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.85;
+   v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(vol,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+   src.connect(f).connect(v).connect(bus);src.start(t);src.stop(t+len)
+ }
+ function play(i,amp,pitch=1,output=bus){
+   if(!buffer){if(gift)rustle(i===5?1200:3200,.29,.12);return}
+   const [start,len]=slices[i],src=ctx.createBufferSource(),v=ctx.createGain();
+   src.buffer=buffer;src.playbackRate.value=pitch;v.gain.value=amp;
+   src.connect(v).connect(output);src.start(0,start,len)
+ }
+ function mute(value){
+   off=value;if(!off)unlock();
+   if(bus){bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.setTargetAtTime(off?0:levels().touch*.82,ctx.currentTime,.009)}
+   if(!off)fx('tap')
+ }
+ function fx(type,amount=1){
+   if(!gift||off||document.hidden)return;
+   unlock();if(!ctx||!bus)return;
+   const now=performance.now(),gap={cut:85,machine:85,pin:45,sew:62,tap:35,turn:40}[type]||0;
+   if(now-(last.get(type)??-1000)<gap)return;last.set(type,now);
+   const r=.93+Math.random()*.14;
+   switch(type){
+     case 'cut':play(cut++%2,.87,r*1.12);tone(3110,.029,.045,.66,.08);break;
+     case 'pin':play(2,.76,r);tone(1680*r,.049,.097,1.05);break;
+     case 'catch':play(3,.67,r);tone(2410*r,.054,.14,.95,.034);break;
+     case 'machine':case 'sew':
+       play(4,type==='sew'?.34:.27,r*1.72);
+       tone(210*r,.113,.065,.37);tone(930*r,.054,.058,.7,.033);rustle(2100,.15,.08);break;
+     case 'lay':case 'turn':case 'swap':
+       play(5,type==='lay'?.72:.51,r*(type==='lay'?1:1.55));
+       tone(370*r,.086,.102,.41,.068);break;
+     case 'miss':tone(198,.11,.14,.52);rustle(705,.19,.09);break;
+     case 'pop':tone(342+amount*70,.18,.18,2.1);tone(890+amount*55,.052,.11,.65,.028);break;
+     case 'drop':rustle(960,.13,.11);tone(304*r,.087,.07,.45);tone(412*r,.056,.07,.51,.035);break;
+     case 'bonus':case 'burst':case 'win':
+       if(type==='burst')rustle(520,.43,.27);
+       (type==='win'?[392,494,587,784]:type==='bonus'?[659,988]:[512,324]).forEach((h,j)=>{
+         tone(h,.109,.56,1,j*.082);tone(h*2,.031,.24,.99,j*.082)
+       });break;
+     case 'thread':tone(890,.049,.19,.52);rustle(2140,.2,.13);break;
+     default:tone(586*r,.092,.084,.45);tone(1120*r,.046,.054,.58);rustle(1800,.13,.069)
+   }
+ }
+ if(gift){
+   document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
+   document.addEventListener('click',e=>{
+     const node=e.target.closest('button,a,summary,select');
+     if(!node||node.matches('#mute,#sound,.stitchTile,.cut,.swatch'))return;
+     fx(node.matches('.pick,.startHere,#back')?'lay':'tap')
+   },true);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend().catch(()=>{});else if(ctx)unlock()});
+   window.addEventListener('pagehide',()=>ctx?.suspend().catch(()=>{}))
+ }
+ return {fx,mute,levels,load,play}
 })();
 
 </script>
@@ -1525,10 +1673,10 @@ window.Sleigh=(()=>{
   function play(){
     sound.setAttribute('aria-pressed',String(!off));
     if(off||document.hidden||!active)music.pause();
-    else if(music.paused){music.volume=.31;music.play().catch(()=>{})}
+    else if(music.paused){music.volume=.28*Foley.levels().music;music.play().catch(()=>{})}
   }
   function wake(){active=true;play()}
-  sound.onclick=()=>{off=!off;Parcel.sound(off);wake()};
+  sound.onclick=()=>{off=!off;Parcel.sound(off);Foley.mute(off);wake()};
   play();
   document.addEventListener('pointerdown',wake,{once:true});
   document.addEventListener('keydown',wake,{once:true});
@@ -1559,7 +1707,7 @@ window.Sleigh=(()=>{
       b.setAttribute('aria-label','Играть · '+name);
       const note=box('desc',tag('strong','',name),tag('span','',description));
       const info=Parcel.read(k);
-      const status=k==='winter'&&info.score?' · '+info.score+' / 6':k==='quilt'&&info.step?' · Шаг '+(info.step+1):k==='match'&&info.index?' · '+(info.index+1)+' / 3':'';
+      const status=k==='winter'&&info.score?' · '+info.score+' / 6':k==='quilt'&&info.step?' · Шаг '+(info.step+1):k==='match'&&info.quiet?' · ∞':k==='match'&&info.index?' · '+(info.index+1)+' / 9':'';
       b.append(mini(k),note,tag('i','','›'));
       const send=button('offer','Подарить',()=>Parcel.share(k));
       send.setAttribute('aria-label','Подарить · '+name);
@@ -1581,7 +1729,7 @@ window.Sleigh=(()=>{
     document.body.append(shower);setTimeout(()=>shower.remove(),3200)
   }
   function win({title,description,canvas,again,more,download}){
-    Parcel.earn(id);celebrate();
+    Foley.fx('win');Parcel.earn(id);celebrate();
     const card=box('win paper',tag('small','label','Лоскутное тепло с Вами!'),tag('h2','',title));
     const image=canvas||Felt.img(gameArt[id],440);image.classList.add('result');
     card.append(image,tag('p','',description));
@@ -1598,201 +1746,401 @@ window.Sleigh=(()=>{
 
 </script>
 <script>
-/* 6 × 6, five fabrics. Resolve the whole wave at once, including crosses. */
+/* One deterministic resolution path for animation, saves, hints and playtests. */
 (function(root){
 'use strict';
-const n=6,size=n*n,types=5;
+const n=6,size=n*n,types=5,blank=()=>Array(size).fill(0);
 const adjacent=(a,b)=>a>=0&&b>=0&&a<size&&b<size&&
  (Math.abs(a-b)===n||Math.abs(a-b)===1&&Math.floor(a/n)===Math.floor(b/n));
 const swap=(cells,a,b)=>{const copy=cells.slice();[copy[a],copy[b]]=[cells[b],cells[a]];return copy};
+const rounds=[
+ ['Огоньки',9,{1:8,all:51}],
+ ['На варежках',10,{3:10,all:52}],
+ ['Иней',10,{ice:8,all:53},[7,8,9,10,25,26,27,28]],
+ ['Сердечки',11,{0:11,1:11}],
+ ['Витраж',11,{ice:10,2:11},[1,2,3,4,12,17,18,23,31,32,33,34]],
+ ['Мастерская',10,{bonus:3,all:56}],
+ ['Сундучок',11,{ice:11,4:10},[0,2,3,5,7,10,25,28,30,32,33,35]],
+ ['Расшитый пояс',10,{1:12,all:60}],
+ ['Северное сияние',11,{ice:14,bonus:3},[0,1,4,5,6,11,14,15,20,21,24,29,30,31,34,35]]
+].map(([name,moves,target,ice=[]])=>({name,moves,target,ice}));
 function runs(cells){
-  const indices=new Set();let longest=0;
-  for(const step of [1,n])for(let i=0;i<n;i++){
-    const offset=step===1?i*n:i;
-    for(let j=0,k;j<n;j=k){
-      for(k=j+1;k<n&&cells[offset+step*k]===cells[offset+step*j];k++){}
-      if(k-j<3)continue;
-      longest=Math.max(longest,k-j);
-      for(let t=j;t<k;t++)indices.add(offset+t*step)
-    }
-  }
-  return {hit:[...indices],longest}
+ const indices=new Set(),chains=[];let longest=0;
+ for(const step of [1,n])for(let i=0;i<n;i++){
+   const offset=step===1?i*n:i;
+   for(let j=0,k;j<n;j=k){
+     for(k=j+1;k<n&&cells[offset+step*k]===cells[offset+step*j];k++){}
+     if(k-j<3)continue;
+     longest=Math.max(longest,k-j);
+     const line=[];
+     for(let t=j;t<k;t++){indices.add(offset+t*step);line.push(offset+t*step)}
+     chains.push({line,step})
+   }
+ }
+ return {hit:[...indices],longest,chains}
 }
 function move(cells){
-  for(let a=0;a<size;a++)for(const b of [a+1,a+n]){
-    if(adjacent(a,b)&&cells[a]!==cells[b]&&runs(swap(cells,a,b)).hit.length)return [a,b]
-  }
-  return null
+ for(let a=0;a<size;a++)for(const b of [a+1,a+n]){
+   if(adjacent(a,b)&&cells[a]!==cells[b]&&runs(swap(cells,a,b)).hit.length)return [a,b]
+ }
+ return null
 }
 function deal(rng=Math.random){
-  for(let attempt=0;attempt<24;attempt++){
-    const cells=[];
-    for(let i=0;i<size;i++){
-      let color=Math.floor(rng()*types);
-      while((i%n>=2&&cells[i-1]===color&&cells[i-2]===color)||
-            (i>=2*n&&cells[i-n]===color&&cells[i-2*n]===color))color=(color+1)%types;
-      cells.push(color)
-    }
-    if(move(cells))return cells
-  }
-  return '010243202130341042120321432103204210'.split('').map(Number)
+ for(let attempt=0;attempt<24;attempt++){
+   const cells=[];
+   for(let i=0;i<size;i++){
+     let color=Math.floor(rng()*types);
+     while((i%n>=2&&cells[i-1]===color&&cells[i-2]===color)||
+           (i>=2*n&&cells[i-n]===color&&cells[i-2*n]===color))color=(color+1)%types;
+     cells.push(color)
+   }
+   if(move(cells))return cells
+ }
+ return '010243202130341042120321432103204210'.split('').map(Number)
 }
-function drop(cells,hit,rng=Math.random){
-  const gone=new Set(hit),next=[],travel=[];
-  for(let x=0;x<n;x++){
-    let dst=size-n+x;
-    for(let i=dst;i>=0;i-=n)if(!gone.has(i)){
-      next[dst]=cells[i];travel[dst]=(dst-i)/n;dst-=n
-    }
-    const distance=1+Math.floor(dst/n);
-    for(;dst>=0;dst-=n){next[dst]=Math.floor(rng()*types);travel[dst]=distance}
-  }
-  return {next,travel}
+function drop(cells,hit,rng=Math.random,powers=blank()){
+ const gone=new Set(hit),next=[],travel=[],boost=blank();
+ for(let x=0;x<n;x++){
+   let dst=size-n+x;
+   for(let i=dst;i>=0;i-=n)if(!gone.has(i)){
+     next[dst]=cells[i];boost[dst]=powers[i];travel[dst]=(dst-i)/n;dst-=n
+   }
+   const distance=1+Math.floor(dst/n);
+   for(;dst>=0;dst-=n){
+     const roll=()=>Math.floor(rng()*types);
+     let color=roll();
+     // Re-roll a proportion of immediate refill matches. Never look at goals.
+     if((x>=2&&next[dst-1]===color&&next[dst-2]===color||
+         next[dst+n]===color&&next[dst+2*n]===color)&&rng()<.58)color=roll();
+     next[dst]=color;travel[dst]=distance
+   }
+ }
+ return {next,travel,boost}
 }
-const api={n,size,types,adjacent,swap,runs,deal,move,drop};
+const fresh=(index,rng=Math.random)=>({cells:deal(rng),powers:blank(),ice:rounds[index]?.ice.slice()||[],got:{},charge:0,left:rounds[index]?.moves||0,turns:0});
+function combos(board,a,b){
+ if(!adjacent(a,b))return false;
+ const {powers:p,cells:c}=board;
+ return p[a]===4||p[b]===4||p[a]&&p[b]||c[a]!==c[b]&&runs(swap(c,a,b)).hit.length>0
+}
+function choices(s){
+ const pairs=[];
+ for(let a=0;a<size;a++)for(const b of [a+1,a+n])if(combos(s,a,b))pairs.push([a,b]);
+ return pairs
+}
+function wave(cells,powers,pair,needle){
+ const {hit,chains}=runs(cells),gone=new Set(hit),pending=new Map(),made={},triggers=[];
+ const [a,b]=pair||[],both=powers[a]&&powers[b];
+ let triples=0;
+ for(const {line,step} of chains){
+   const mid=line.find(i=>chains.some(k=>k.step!==step&&k.line.includes(i)));
+   if(line.length===3&&mid===undefined){triples++;continue}
+   const anchor=[b,a,...line.slice(1),line[0]].find(i=>line.includes(i)&&!powers[i]);
+   if(mid!==undefined&&!powers[mid]){
+     made[mid]=line.length>=5||made[mid]===4?4:3
+   }else if(anchor!==undefined)made[anchor]=line.length>=5?4:mid!==undefined?3:step===1?1:2
+ }
+ if(needle!==undefined)gone.add(needle);
+ if(both||powers[a]===4||powers[b]===4){
+   gone.add(a);gone.add(b);
+   if(powers[a]===4&&powers[b]===4)for(let k=0;k<size;k++)gone.add(k);
+   else if(powers[a]===4||powers[b]===4){
+     const r=powers[a]===4?a:b,other=r===a?b:a;
+     pending.set(r,cells[other]);
+     if(both)for(let i=0;i<size;i++)if(cells[i]===cells[other]&&!powers[i])powers[i]=powers[other]
+   }else for(let i=0;i<size;i++)if(i%n===b%n||Math.floor(i/n)===Math.floor(b/n))gone.add(i)
+ }
+ // Set iteration includes newly triggered ornaments. Each cell fires at most once.
+ for(const i of gone){
+   const kind=powers[i];if(!kind)continue;
+   triggers.push([i,kind]);
+   for(let j=0;j<size;j++){
+     const x=Math.abs(i%n-j%n),y=Math.abs(Math.floor(i/n)-Math.floor(j/n));
+     if(kind===1&&!y||kind===2&&!x||kind===3&&x<=1&&y<=1||kind===4&&cells[j]===(pending.get(i)??cells[i]))gone.add(j)
+   }
+ }
+ for(const i of Object.keys(made)){if(powers[i])delete made[i];else gone.delete(+i)}
+ return {hit:[...gone],made,triggers,triples}
+}
+const won=(s,index)=>Object.entries(rounds[index].target).every(([k,v])=>s.got[k]>=v);
+function resolve(prev,a,b,rng=Math.random){
+ const needle=b===-1&&prev.charge>=6&&Number.isInteger(a)&&a>=0&&a<size;
+ if(!needle&&!combos(prev,a,b))return null;
+ const s={...prev,got:{...prev.got},cells:needle?prev.cells.slice():swap(prev.cells,a,b),powers:needle?prev.powers.slice():swap(prev.powers,a,b)};
+ if(needle)s.charge=0;else{s.turns++;s.left=Math.max(0,s.left-1)}
+ const frames=[],add=(k,v=1)=>s.got[k]=(s.got[k]||0)+v;
+ let shuffle=false;
+ for(let j=0;j<20;j++){
+   const w=wave(s.cells,s.powers,j===0&&!needle?[a,b]:null,!j&&needle?a:undefined);
+   if(!w.hit.length)break;
+   const old=s.ice;
+   s.ice=s.ice.filter(i=>!w.hit.includes(i)&&!w.made[i]);
+   add('ice',old.length-s.ice.length);
+   for(const i of w.hit){add(s.cells[i]);add('all')}
+   for(const [i,t] of Object.entries(w.made)){s.powers[i]=t;add('bonus')}
+   s.charge=Math.min(6,s.charge+w.triples);
+   const {next,travel,boost}=drop(s.cells,w.hit,rng,s.powers);
+   frames.push({...w,cells:s.cells,powers:s.powers,ice:old,travel,got:{...s.got},charge:s.charge,next,boost,remaining:s.ice});
+   s.cells=next;s.powers=boost
+ }
+ if(runs(s.cells).hit.length||!choices(s).length){s.cells=deal(rng);shuffle=true}
+ return {s,frames,shuffle}
+}
+function hint(s,index){
+ const target=rounds[index]?.target||{};
+ let best=-1,pair;
+ for(const [a,b] of choices(s)){
+   const cells=swap(s.cells,a,b),w=wave(cells,swap(s.powers,a,b),[a,b]);
+   let score=w.hit.length+Object.keys(w.made).length*(target.bonus>(s.got.bonus||0)?8:3);
+   for(const i of w.hit){
+     if(s.ice.includes(i))score+=5;
+     if(target[cells[i]]>(s.got[cells[i]]||0))score+=2.2
+   }
+   if(score>best){best=score;pair=[a,b]}
+ }
+ return pair
+}
+const api={n,size,types,adjacent,swap,runs,deal,move,drop,rounds,fresh,choices,resolve,wave,hint,won};
 if(typeof module==='object')module.exports=api;else root.FeltRows=api
 })(globalThis);
 
 </script>
 <script>
 (()=>{
-  'use strict';
-  const R=FeltRows,{tag,button,box,mount,wait,win,link,reduced}=Sleigh;
-  const labels=['Сердце','Звезда','Ёлочка','Варежка','Пуговица'];
-  const pictures=labels.map((_,i)=>Felt.ornament(i,180).toDataURL());
-  const rounds=[
-    {moves:10,target:{all:18},name:'Первые игрушки'},
-    {moves:16,target:{0:5,1:5},name:'Сердца и звёзды'},
-    {moves:13,target:{all:34},name:'Большая гирлянда'}
-  ];
-  const instruction='Поменяйте соседние игрушки местами. Соберите три одинаковые в ряд.';
-  function start(index=0,resume=null){
-    const round=rounds[index],values={...round.target};
-    let {cells=R.deal(),left=round.moves,got={}}=resume||{};
-    let busy=false,chosen=-1,drag=null,combo=0,swiped=false;
-    const hint=button('line','Подсказка',()=>{
-      if(busy)return;
-      select(-1);
-      const pair=R.move(cells);
-      if(!pair)return;
-      pair.forEach(i=>items[i].classList.add('hint'));
-      say('Поменяйте местами две подсвеченные игрушки.')
-    });
-    const target=box('target'),moves=box('moves');
-    const line=tag('p','instruction',instruction);line.setAttribute('role','status');
-    const board=box('matchboard');
-    board.setAttribute('role','group');board.setAttribute('aria-label','Поле шесть на шесть');
-    const items=Array.from({length:R.size},(_,i)=>{
-      const b=button('cell','',e=>{if(!swiped||!e.detail)choose(i)}),img=tag('img','');
-      img.alt='';img.draggable=false;b.append(img);board.append(b);
-      b.addEventListener('keydown',e=>{
-        const offset={ArrowLeft:-1,ArrowRight:1,ArrowDown:R.n,ArrowUp:-R.n}[e.key];
-        if(!offset)return;
-        e.preventDefault();const j=i+offset;
-        if(R.adjacent(i,j)){items[j].focus();if(e.shiftKey)attempt(i,j)}
-      });
-      return b
-    });
-    const action=box('tools',hint,link());
-    const paper=box('playbox paper',box('round',tag('small','label','Коробочка '+(index+1)+' из 3'),tag('h2','',round.name)),box('meter',target,moves),board,box('instruct',line,action));
-    mount(paper);
-    function save(){Parcel.save('match',{cells,left,got,index})}
-    function say(text){line.textContent=text}
-    function select(i){
-      chosen=i;items.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.classList.remove('hint')})
-    }
-    function choose(i){
-      if(busy)return;
-      if(i===chosen){select(-1);say(instruction);return}
-      if(R.adjacent(chosen,i))attempt(chosen,i);
-      else{select(i);say('Теперь нажмите на соседнюю игрушку сверху, снизу или сбоку.')}
-    }
-    board.onpointerdown=e=>{
-      if(!e.isPrimary||busy||e.button!==0)return;
-      swiped=false;
-      const i=items.indexOf(e.target.closest('.cell'));
-      if(i!==-1)drag={i,x:e.clientX,y:e.clientY,p:e.pointerId}
-    };
-    board.onpointercancel=()=>drag=null;
-    board.onpointermove=e=>{
-      if(!drag||drag.p!==e.pointerId||busy)return;
-      const {x,y,i}=drag,dx=e.clientX-x,dy=e.clientY-y;
-      if(Math.max(Math.abs(dx),Math.abs(dy))<board.clientWidth/19)return;
-      drag=null;
-      const j=i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):Math.sign(dy)*R.n);
-      if(R.adjacent(i,j)){swiped=true;attempt(i,j)}
-    };
-    window.onpointerup=()=>drag=null;
-    function stats(){
-      target.replaceChildren(tag('small','','Соберите'));
-      for(const [k,count] of Object.entries(values)){
-        const txt=tag('b','',Math.min(count,got[k]||0)+' / '+count);
-        if(k!=='all'){const pic=Felt.img(+k);pic.alt=labels[k];target.append(pic)}
-        target.append(txt)
-      }
-      moves.replaceChildren(tag('small','','Ходы'),tag('b','',String(left)))
-    }
-    function draw(distance){
-      items.forEach((b,i)=>{
-        const img=b.firstChild;
-        b.setAttribute('aria-label',labels[cells[i]]+', ряд '+(Math.floor(i/R.n)+1)+', место '+(i%R.n+1));
-        if(img.getAttribute('src')!==pictures[cells[i]])img.src=pictures[cells[i]];
-        b.classList.remove('disappear');
-        if(distance?.[i]&&!reduced)img.animate([{transform:'translateY(-'+distance[i]*112+'%)'},{transform:'translateY(0)'}],{duration:225,easing:'ease-out'})
-      });
-      stats()
-    }
-    async function slide(a,b,back){
-      if(!reduced)for(const [i,j] of [[a,b],[b,a]]){
-        const x=items[j].offsetLeft-items[i].offsetLeft,y=items[j].offsetTop-items[i].offsetTop;
-        items[i].firstChild.animate([{transform:'none'},{transform:'translate('+x+'px,'+y+'px)'}],{duration:148,direction:back?'alternate':'normal',iterations:back?2:1,easing:'ease-in-out'})
-      }
-      await wait(back?296:148)
-    }
-    async function attempt(a,b){
-      if(busy||!R.adjacent(a,b))return;
-      busy=true;select(-1);combo=0;
-      const changed=R.swap(cells,a,b);
-      let wave=R.runs(changed);
-      await slide(a,b,!wave.hit.length);
-      if(!wave.hit.length){say('Здесь ряд не сложился. Попробуйте другую пару. Ход остался у вас.');busy=false;return}
-      cells=changed;left--;draw();
-      while(wave.hit.length){
-        combo++;let extra=wave.longest>=4?1:0;left+=extra;
-        for(const i of wave.hit){
-          items[i].classList.add('disappear');
-          got[cells[i]]=(got[cells[i]]||0)+1;
-          got.all=(got.all||0)+1
-        }
-        stats();say((combo>1?'Каскад × '+combo+'! ':'')+'Собрано '+wave.hit.length+(extra?' · дополнительный ход!':''));
-        await wait(230);
-        const {next,travel}=R.drop(cells,wave.hit);cells=next;draw(travel);
-        await wait(255);
-        if(combo>=32){cells=R.deal();draw();break}
-        wave=R.runs(cells)
-      }
-      if(Object.entries(values).every(([k,v])=>got[k]>=v)){
-        Parcel.save('match',{index:(index+1)%rounds.length});
-        win({title:['Подарки собраны!','Звёзды зажглись!','Гирлянда готова!'][index],
-          description:'Игрушек собрано за партию — '+got.all+'. '+(index===2?'Все три коробочки полны. С Новым годом!':'Можно открыть следующую коробочку.'),
-          more:index===2?button('pine','К первой коробочке',()=>start()):button('pine','Дальше · '+rounds[index+1].name,()=>start(index+1)),
-          again:()=>start(index)});
-        return
-      }
-      if(!left){
-        Parcel.save('match',{index});
-        mount(box('paper retry',Felt.img('box'),tag('h2','','Ходы закончились'),tag('p','','Ещё немного! Ряд из четырёх игрушек даёт дополнительный ход. Вы уже собрали '+got.all+'.'),button('pine','Попробовать ещё',()=>start(index)),button('link','К мини-играм',()=>Parcel.go())));
-        return
-      }
-      if(!R.move(cells)){cells=R.deal();draw();say('Подходящих пар нет. Лоскутинка перемешала игрушки, сохранив ходы.')}
-      else if(combo===1&&!line.textContent.includes('ход'))say('Четыре или пять в ряд дают ещё один ход.');
-      busy=false;save()
-    }
-    draw();save()
-  }
-  const last=Parcel.read('match'),idx=Number.isInteger(last.index)&&rounds[last.index]?last.index:0;
-  const ok=Array.isArray(last.cells)&&last.cells.length===R.size&&last.cells.every(i=>Number.isInteger(i)&&i>=0&&i<R.types)&&!R.runs(last.cells).hit.length&&R.move(last.cells)&&last.left>0&&Number.isInteger(last.left)&&last.got&&typeof last.got==='object';
-  start(idx,ok?last:null)
+ 'use strict';
+ const R=FeltRows,{tag,button,box,mount,wait,win,link,reduced}=Sleigh;
+ const labels=['Сердце','Звезда','Ёлочка','Варежка','Пуговица'];
+ const pictures=labels.map((_,i)=>Felt.ornament(i,180).toDataURL());
+ const power=['','Лента по горизонтали','Лента по вертикали','Бант','Клубок'];
+ const tips=[
+   'Подумайте, кому сегодня хочется сказать спасибо.',
+   'Можно сделать паузу и размять пальцы.',
+   'Вспомните, кто научил вас шить первым.',
+   'Выберите любимый цвет. Попробуйте собрать его в ряд.',
+   'Напишите пару тёплых слов тому, по кому скучаете.',
+   'Отложите на минутку телефон и посмотрите в окно.'
+ ];
+ const marks=['','↔','↕','✣','✹'];
+ const rounds=R.rounds,original=Parcel.read('match');
+ let index=Number.isInteger(original.index)&&rounds[original.index]?original.index:0;
+ const stars=Array.from({length:rounds.length},(_,i)=>+original.stars?.[i]||0);
+ if(original.version!==2)for(let k=0;k<index;k++)stars[k]=1;
+ function restore(v,j){
+   const s=R.fresh(j);
+   if(!v?.cells||v.cells.length!==36||!v.cells.every(k=>Number.isInteger(k)&&k>=0&&k<5)||R.runs(v.cells).hit.length)return s;
+   if(original.version!==2)return R.move(v.cells)?{...s,cells:v.cells}:s;
+   if(v.powers?.length!==36||!v.ice||!v.got||j>=0&&!(v.left>0||v.charge===6))return s;
+   const obj={...s,...Object.fromEntries(Object.keys(s).map(k=>[k,v[k]]))};
+   return R.choices(obj).length?obj:s
+ }
+ let journey=restore(original,index),calm=restore(original.zen,-1),quiet=!!original.quiet;
+ function save(){Parcel.save('match',{...journey,quiet,index,stars,version:2,zen:calm})}
+ function start(idx,zen=false,fresh=false){
+   quiet=zen;
+   if(!zen&&(idx!==index||fresh)){index=idx;journey=R.fresh(index)}
+   let boardState=zen?calm:journey;
+   const round=rounds[index],values=round.target;
+   let busy=false,chosen=-1,drag=null,swiped=false,needle=!zen&&!boardState.left;
+   const goal=zen?'Без спешки. Каждые 60 игрушек зажигают новый огонёк.':
+     values.ice?'Соберите ряд на голубых клетках, чтобы растопить иней.':
+     values.bonus?'Создавайте ленты, банты и клубки из длинных рядов.':
+     'Меняйте соседние игрушки местами. Соберите три одинаковые в ряд.';
+   const target=box('target'),moves=box('moves');
+   const line=tag('p','instruction',goal);line.setAttribute('role','status');
+   const board=box('matchboard');
+   board.setAttribute('role','group');board.setAttribute('aria-label','Поле шесть на шесть');
+   const items=Array.from({length:R.size},(_,i)=>{
+     const b=button('cell','',e=>{if(!swiped||!e.detail)choose(i)}),img=tag('img','');
+     img.alt='';img.draggable=false;b.append(img,tag('i','badge'));board.append(b);
+     b.addEventListener('keydown',e=>{
+       const offset={ArrowLeft:-1,ArrowRight:1,ArrowDown:R.n,ArrowUp:-R.n}[e.key];
+       if(!offset)return;
+       e.preventDefault();const j=i+offset;
+       if(R.adjacent(i,j)){items[j].focus();if(e.shiftKey&&!needle)attempt(i,j)}
+     });return b
+   });
+   const hint=button('line','Подсказка',()=>{
+     if(busy)return;
+     select(-1);
+     if(needle){say('Коснитесь любой игрушки. Игла уберёт её без траты хода.');return}
+     R.hint(boardState,zen?-1:index).forEach(i=>items[i].classList.add('hint'));
+     say('Поменяйте местами две подсвеченные игрушки.')
+   });
+   const thread=button('line spool','Игла',()=>{
+     if(busy)return;
+     if(boardState.charge<6){say('Для зарядки иглы нужны ряды по три. Осталось собрать — '+(6-boardState.charge)+'.');return}
+     needle=(!zen&&!boardState.left)||!needle;select(-1);stats(boardState);
+     say(needle?'Коснитесь игрушки, чтобы убрать её бесплатно.':goal)
+   });
+   const mode=button('modeSwitch',zen?'К уровням':'∞ Тихий вечер',()=>{if(!busy)start(index,!zen)});
+   const levels=button('levelNav','Уровень '+(index+1)+' из 9 ▾',()=>{if(!busy)menu()});
+   const help=button('line','Бонусы',()=>rules());
+   const head=box('round',box('matchnav',zen?tag('strong','','∞ Тихий вечер'):levels,mode),tag('h2','',zen?'Гирлянда тепла':round.name));
+   const action=box('tools matchTools',thread,hint,help);
+   const below=box('tools tinyTools',link());
+   const lights=box('fairylights');
+   if(zen)head.append(lights);
+   mount(box('playbox paper puzzle',head,box('meter',target,moves),board,box('instruct',line,action,below)));
+   function dialog(title){
+     const d=tag('dialog','paper puzzle-dialog');d.setAttribute('aria-label',title);
+     d.append(tag('h2','',title));document.body.append(d);d.onclose=()=>d.remove();return d
+   }
+   function menu(){
+     const d=dialog('Коробочки'),grid=box('levelList');
+     rounds.forEach((v,j)=>{
+       const b=button('chip','',()=>{d.close();start(j)});
+       b.disabled=j>0&&!stars[j-1]&&!stars[j]&&j!==index;
+       b.setAttribute('aria-label',v.name+' · '+String(j+1)+(stars[j]?' · звёзд '+stars[j]:''));
+       b.setAttribute('aria-pressed',String(j===index));b.append(tag('b','',String(j+1)),tag('span','',b.disabled?'Закрыто':'★'.repeat(stars[j])||'Играть'));grid.append(b)
+     });
+     d.append(tag('p','','При смене уровня начатая партия начнётся заново. Звёзды останутся.'),grid,button('line','Вернуться',()=>d.close()));d.showModal()
+   }
+   function rules(){
+     const d=dialog('Бонусы');
+     for(const [icon,title,how] of [
+       ['3','Игла','Шесть троек заряжают иглу. Нажмите «Игла» и выберите игрушку. Ход не тратится.'],
+       ['↔','Четыре в ряд','Лента убирает целую строку или столбец. Соберите ряд с ней.'],
+       ['✹','Пять в ряд','Поменяйте клубок с соседней игрушкой. Все игрушки её цвета исчезнут.'],
+       ['✣','Бант','Соберите угол или пересечение. Бант уберёт квадрат 3 × 3, когда попадёт в ряд.'],
+       ['+','Два бонуса','Меняйте их друг с другом. Два клубка очищают всё поле.']
+     ])d.append(box('howBonus',tag('i','',icon),box('explain',tag('strong','',title),tag('p','',how))));
+     d.append(button('pine','Понятно',()=>d.close()));d.showModal()
+   }
+   function say(text){line.textContent=text}
+   function select(i){
+     chosen=i;items.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.classList.remove('hint')})
+   }
+   function choose(i){
+     if(busy)return;
+     if(needle){attempt(i,-1);return}
+     if(i===chosen){select(-1);say(goal);return}
+     if(R.adjacent(chosen,i))attempt(chosen,i);
+     else{select(i);say(boardState.powers[i]===4?'Выберите соседнюю игрушку. Клубок соберёт её цвет.':'Теперь нажмите на соседнюю игрушку сверху, снизу или сбоку.')}
+   }
+   board.onpointerdown=e=>{
+     if(!e.isPrimary||busy||e.button!==0)return;
+     swiped=false;
+     const i=items.indexOf(e.target.closest('.cell'));
+     if(i!==-1&&!needle){drag={i,x:e.clientX,y:e.clientY,p:e.pointerId};items[i].setPointerCapture(e.pointerId)}
+   };
+   board.onpointercancel=board.onpointerup=()=>drag=null;
+   board.onpointermove=e=>{
+     if(!drag||drag.p!==e.pointerId||busy)return;
+     const {x,y,i}=drag,dx=e.clientX-x,dy=e.clientY-y;
+     if(Math.max(Math.abs(dx),Math.abs(dy))<board.clientWidth/19)return;
+     drag=null;
+     const j=i+(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):Math.sign(dy)*R.n);
+     if(R.adjacent(i,j)){swiped=true;attempt(i,j)}
+   };
+   function stats({got,charge,left}){
+     thread.style.setProperty('--fill',100*charge/6+'%');
+     thread.textContent=needle?(!zen&&!boardState.left?'Игла ✓':'Отмена'):charge>=6?'Игла ✓':'Игла '+charge+'/6';
+     thread.classList.toggle('ready',charge>=6);
+     board.classList.toggle('aim',needle);
+     target.replaceChildren();
+     if(zen){
+       const n=got.all||0;
+       target.append(tag('b','','Огоньков · '+Math.floor(n/60)));
+       moves.replaceChildren(tag('small','','До огонька'),tag('b','',String(60-n%60)));
+       lights.replaceChildren(...Array.from({length:12},(_,i)=>tag('i',i<Math.floor(n%60/5)?'lit':'')));return
+     }
+     for(const [k,count] of Object.entries(values)){
+       const txt=tag('b','',(got[k]||0)>=count?'✓':(got[k]||0)+'/'+count);
+       if(['all','ice','bonus'].includes(k))target.append(tag('small','goalText',({all:'Всего',ice:'Иней',bonus:'Бонусы'})[k]));
+       else{const pic=Felt.img(+k);pic.alt=labels[k];target.append(pic)}
+       target.append(txt)
+     }
+     moves.replaceChildren(tag('small','','Ходы'),tag('b','',String(left)))
+   }
+   function draw(s,distance){
+     items.forEach((b,i)=>{
+       const img=b.firstChild,t=s.powers[i],icy=s.ice.includes(i);
+       b.setAttribute('aria-label',labels[s.cells[i]]+(t?', '+power[t]:'')+(icy?', иней':'')+', ряд '+(Math.floor(i/R.n)+1)+', место '+(i%R.n+1));
+       if(img.getAttribute('src')!==pictures[s.cells[i]])img.src=pictures[s.cells[i]];
+       b.dataset.power=t;b.lastChild.textContent=marks[t];b.classList.toggle('frost',icy);
+       b.classList.remove('disappear','pop');
+       if(distance?.[i]&&!reduced)for(const obj of [img,b.lastChild])obj.animate([{transform:'translateY(-'+distance[i]*b.clientHeight+'px)'},{transform:'translateY(0)'}],{duration:208,easing:'ease-out'})
+     });stats(s)
+   }
+   function flash(w){
+     if(reduced)return;
+     // Keep the effect tied to the actual origin of each chain.
+     for(const [k,type] of w.triggers.slice(0,6)){
+       const tile=items[k],spark=tag('i','threadFlash burst'+type);
+       spark.style.left=(tile.offsetLeft+tile.offsetWidth/2)+'px';
+       spark.style.top=(tile.offsetTop+tile.offsetHeight/2)+'px';
+       board.append(spark);setTimeout(()=>spark.remove(),380)
+     }
+     for(const k of w.ice)if(!w.remaining.includes(k)){
+       items[k].animate([{filter:'brightness(1.7)'},{filter:'none'}],{duration:280})
+     }
+   }
+   async function slide(a,b,back){
+     if(!reduced)for(const [i,j] of [[a,b],[b,a]]){
+       const x=items[j].offsetLeft-items[i].offsetLeft,y=items[j].offsetTop-items[i].offsetTop;
+       for(const el of items[i].children)el.animate([{transform:'none'},{transform:'translate('+x+'px,'+y+'px)'}],{duration:135,direction:back?'alternate':'normal',iterations:back?2:1,easing:'ease-in-out'})
+     }
+     await wait(back?270:135)
+   }
+   function finish(s){
+     const earned=s.left>=3?3:s.left>=1?2:1;
+     const k=index;
+     stars[k]=Math.max(earned,stars[k]);
+     const end=stars.every(Boolean);index=end?0:stars.findIndex(n=>!n);
+     journey=R.fresh(index);save();
+     win({title:'★'.repeat(earned)+' · '+round.name,description:'Собрано игрушек — '+s.got.all+'. '+(end?'Все девять коробочек готовы! Можно отдохнуть в «Тихом вечере».':'Готово коробочек — '+stars.filter(Boolean).length+' из 9.'),
+       more:button('pine',end?'∞ Тихий вечер':'Дальше · '+rounds[index].name,()=>start(index,end)),
+       again:()=>start(k,false,true)})
+   }
+   async function attempt(a,b){
+     if(busy||(!zen&&!boardState.left&&b!==-1))return;
+     busy=true;select(-1);
+     const result=R.resolve(boardState,a,b);
+     if(!result){Foley.fx('miss');await slide(a,b,true);say('Ряда нет. Попробуйте другую пару. Ход остался у вас.');busy=false;return}
+     needle=false;
+     const old=boardState, {s,frames,shuffle}=result;
+     boardState=s;if(zen)calm=s;else journey=s;
+     const closing=!zen&&(R.won(s,index)||(!s.left&&s.charge<6));
+     // Commit before animation so a reload can never replay a spent turn.
+     if(!closing)save();
+     else if(R.won(s,index)){
+       const after=stars.slice();after[index]=Math.max(after[index],s.left>=3?3:s.left>=1?2:1);
+       const k=Math.max(0,after.findIndex(n=>!n));
+       Parcel.save('match',{...R.fresh(k),quiet:false,index:k,stars:after,version:2,zen:calm});
+       Parcel.earn('match')
+     }else Parcel.save('match',{...R.fresh(index),quiet:false,index,stars,version:2,zen:calm});
+     Foley.fx(b===-1?'pin':'swap');
+     if(b!==-1)await slide(a,b,false);
+     let combo=0,news='';
+     for(const w of frames){
+       combo++;
+       draw({...w,left:s.left});flash(w);for(const i of w.hit)items[i].classList.add('disappear');
+       for(const i of Object.keys(w.made))items[i].classList.add('pop');
+       const t=Object.values(w.made)[0],p=w.triggers[0]?.[1];
+       if(t||p)news=t===4?'Клубок! Обменяйте его с игрушкой нужного цвета.':t===3?'Бант! Включите его в ряд, чтобы убрать квадрат.':t?'Лента! Соберите с ней ряд для очистки линии.':power[p]+' · собрано '+w.hit.length;
+       Foley.fx(p?'burst':t?'bonus':'pop',Math.min(combo,5));
+       say((combo>1?'Каскад × '+combo+'! ':'')+(news||'Собрано '+w.hit.length+' · игла '+w.charge+'/6'));
+       await wait(215);
+       draw({cells:w.next,powers:w.boost,ice:w.remaining,got:w.got,charge:w.charge,left:s.left},w.travel);
+       Foley.fx('drop');await wait(220)
+     }
+     if(shuffle){draw(s);news='Перемешали игрушки. Ходы и бонусы остались у вас.';say(news)}
+     if(!zen&&R.won(s,index)){finish(s);return}
+     if(!zen&&!s.left&&s.charge<6){
+       const missing=Object.entries(values).filter(([k,v])=>v>(s.got[k]||0)).map(([k,v])=>(({all:'Игрушки',bonus:'Бонусы',ice:'Иней'})[k]||labels[k])+' · '+(s.got[k]||0)+' из '+v).join(', ');
+       journey=R.fresh(index);save();Foley.fx('miss');
+       mount(box('paper retry',Felt.img('box'),tag('h2','','Ходы закончились'),tag('p','',missing+'. Бонусы можно соединять между собой.'),button('pine','Попробовать ещё',()=>start(index)),button('line','∞ Тихий вечер',()=>start(index,true)),button('link','К мини-играм',()=>Parcel.go())));return
+     }
+     if(zen&&Math.floor(s.got.all/60)>Math.floor((old.got.all||0)/60)){
+       Foley.fx('bonus');say('Новый огонёк! '+tips[(Math.floor(s.got.all/60)-1)%tips.length])
+     }else if(!zen&&!s.left){needle=true;stats(s);say('Осталась игла. Выберите игрушку, чтобы убрать её.')}
+     else if(s.charge===6&&old.charge<6)say('Игла готова! Нажмите «Игла» и выберите игрушку.');
+     else if(!news&&combo===1)say(zen?'Гирлянда растёт. Играйте в своём темпе.':goal);
+     busy=false
+   }
+   draw(boardState);if(needle)say('Выберите игрушку, чтобы использовать последнюю иглу.');save()
+ }
+ start(index,quiet)
 })();
 
 </script>

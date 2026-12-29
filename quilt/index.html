@@ -249,13 +249,67 @@ img.result{max-width:163px}
   .hub .desc span{font-size:13px}.hub .desc strong{font-size:17px}
 }
 
+/* Toy box, stitched ribbons, snow and lanterns */
+.puzzle .round{gap:4px}.matchnav,.fairylights{display:flex;justify-content:space-between;align-items:center}
+.matchnav>*{font-size:15px;min-height:36px;display:grid;align-items:center;color:var(--pine)}
+.matchnav .modeSwitch{border:1px solid #e6bf8c;background:#ffefce;border-radius:20px;padding:4px 11px;color:#8e2a36}
+.puzzle .meter{gap:4px}.puzzle .target{gap:6px}.puzzle .target small{display:inline}
+.puzzle .meter b{font-size:clamp(16px,4.7vw,21px)}
+.puzzle .instruction{display:grid;place-items:center;min-height:2.55em}
+#stage .puzzle{row-gap:7px}.puzzle .tools{gap:6px}.puzzle .instruct{gap:4px}
+.matchTools .line{flex:1;padding:6px 3px;font-size:15px}
+.tinyTools .link,.machine .link{min-height:34px;background:transparent;box-shadow:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:3px 6px}
+.spool{background:linear-gradient(to right,#ffe19a var(--fill),#fffbef var(--fill))}
+.spool.ready{background:#a53444;color:white;outline:1px dashed #fff3ca;outline-offset:-5px}
+.cell.frost{background:linear-gradient(130deg,#d9ffff,#80bcd9 50%,#cef5ff);box-shadow:inset 0 0 0 3px #68abc6,inset 0 0 0 5px #efffff}
+.cell.frost:after{content:'❄';position:absolute;top:-2px;left:1px;font-size:clamp(14px,4vw,20px);color:white;text-shadow:0 1px 3px #024c82;pointer-events:none}
+.cell .badge{position:absolute;bottom:0;right:0;font:700 clamp(16px,5vw,25px)/1 serif;border:1px solid #ffebaf;background:#185841;color:white;box-shadow:0 1px 3px #430f0d7d;border-radius:50%;width:44%;aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.cell[data-power="0"] .badge{display:none}.cell[data-power="3"] .badge{background:#8c2646}
+.cell[data-power="4"]{background:conic-gradient(#fff4d6,#89c7ae,#f5ab90,#ffe388,#c5b9fa,#fff4d6)}
+.cell[data-power="4"] .badge{width:72%;inset:14%;font-size:clamp(23px,7vw,36px);background:repeating-linear-gradient(45deg,#a13a52 0 3px,#d45d5e 3px 6px);color:#fff3b7;border:2px solid #ffeaab}
+.cell.pop .badge{animation:markBonus .3s ease-out}
+.cell.disappear .badge{animation:poof .21s ease-in forwards}
+.aim .cell{outline:2px dashed #a53444;outline-offset:-4px;cursor:crosshair}
+@keyframes markBonus{from{scale:1.75}to{scale:1}}
+dialog.puzzle-dialog{max-width:min(420px,95vw);max-height:92dvh;color:#533624}
+.puzzle-dialog::backdrop{background:#0d2923a8}
+.puzzle-dialog h2,.puzzle-dialog>p{margin-bottom:12px}
+.howBonus{display:flex;align-items:center;gap:14px;text-align:left;font-size:15px;line-height:1.22;margin:13px 0}
+.howBonus i{flex:none;width:36px;aspect-ratio:1;display:grid;place-items:center;color:#fff4ce;font:700 22px Lora,serif;background:#175947;border-radius:50%}
+.levelList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px auto}
+.levelList button{display:grid;gap:3px}.levelList button:disabled:after{content:none}
+.levelList b{font:700 22px Lora,serif}.levelList span{font-size:14px}
+.fairylights{border-top:1px solid #876132;padding-inline:5px;margin-top:3px}
+.fairylights i{display:block;width:12px;height:15px;border-radius:8px;background:#d7c6a9;border-top:3px solid #876132}
+.fairylights .lit{background:#ffbf35;box-shadow:0 2px 6px #ec9410}.fairylights .lit:nth-child(3n){background:#ba3649}.fairylights .lit:nth-child(3n+1){background:#399b77}
+@media(max-width:385px){.puzzle .meter{padding:7px 4px}.puzzle .meter small{font-size:13px}.puzzle .target,.puzzle .moves{gap:4px}.matchnav>*{font-size:14px}.matchTools .line{font-size:14px}.puzzle .target img{margin:0;width:19px;height:19px}.puzzle .meter b{font-size:15px}}
+@media(max-height:700px) and (orientation:portrait){#stage .puzzle{min-width:min(100%,260px);width:min(100%,calc(100svh - 303px));padding:10px;row-gap:5px}.puzzle .round{gap:0}.matchnav>*{min-height:32px}.puzzle .instruction{font-size:14px}.puzzle .meter{padding-block:3px}.matchTools .line{min-height:39px}}
+
+.machine .feed button{touch-action:none;user-select:none;min-height:44px}
+.machine .instruction{min-height:3.72em;display:grid;align-content:center}
+.seamline{accent-color:#ba3b52;height:15px}
+.seamline::-webkit-progress-bar{background:#e8cfa3;border-radius:20px;box-shadow:inset 0 1px 3px #4c2b2160}
+.seamline::-webkit-progress-value{background:linear-gradient(#c95963,#982d42);border-radius:20px}
+.seammeter strong{min-width:49px}
+.join-grid.needlework{display:block;padding:0;touch-action:none;user-select:none;isolation:isolate;border-radius:4px;width:min(100%,48svh)}
+.join-grid.needlework canvas{touch-action:none;pointer-events:auto;cursor:crosshair}
+.cut:not(:disabled){touch-action:none;cursor:ew-resize}
+.cut:not(:disabled):before{height:6px;border:none;background:linear-gradient(to right,#19463f 0 var(--along,0%),transparent var(--along,0%)),repeating-linear-gradient(90deg,#fffdcf 0 8px,transparent 8px 14px);background-size:100% 100%,100% 45%;background-repeat:no-repeat;background-position:center}
+@media(min-aspect-ratio:13/10) and (max-height:680px){.course .needlework.join-grid{width:100%}}
+.threadFlash{position:absolute;pointer-events:none;z-index:5;translate:-50% -50%;width:210%;height:8px;box-shadow:0 0 15px 3px #ffd55c;border-radius:20px;background:#fff9cb;animation:swish .34s ease-out both}
+.burst2{rotate:90deg}.burst3,.burst4{width:53%;height:auto;aspect-ratio:1;border:6px solid #fff9be;border-radius:50%;background:#ffde8055;animation-name:ripple}
+.burst4{width:180%;border-color:#fff1b7}
+@keyframes swish{0%{scale:0 1;opacity:1}55%{scale:1;opacity:.97}100%{opacity:0;scale:1 .1}}
+@keyframes ripple{from{scale:.1;opacity:1}to{scale:1;opacity:0}}
+@media(max-width:425px){.puzzle .instruction{min-height:3.72em}}
+
 </style>
 </head>
 <body data-game="quilt">
 <header>
   <button id="back">‹ Все игры</button>
   <h1>Звёздное одеяло</h1>
-  <button id="mute" aria-label="Музыка" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
+  <button id="mute" aria-label="Музыка и звуки" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 5v12a3.7 3.2 0 1 1-2-2.85V4L21 1v13a3.7 3.2 0 1 1-2-2.85V6L9 8.3Z"/><path id="off" d="m2 2 20 20" fill="none" stroke="#ab3925" stroke-width="2.5"/></svg></button>
 </header>
 <main id="stage"><noscript>Для игры включите JavaScript в браузере.</noscript></main>
 <audio id="song" preload="none" src="../demo/fir-waltz.mp3" loop></audio>
@@ -1316,7 +1370,7 @@ window.Parcel=(()=>{
   const S=Sewing;
   const games={
     winter:['Ёлочная поляна','Соберите шесть узоров и сделайте открытку.','Лоскутная ёлочка'],
-    match:['Три в ряд','Сложите в ряд три одинаковые игрушки.','Подарки под ёлку'],
+    match:['Три в ряд','Девять уровней и «Тихий вечер» без лимита ходов.','Подарки под ёлку'],
     stitch:['Золотая строчка','Проведите ткань под иглой по намётке.','Праздничный венок'],
     quilt:['Звёздное одеяло','От раскроя до стёжки за семь шагов.','Звёздное одеяло']
   };
@@ -1401,7 +1455,101 @@ function clubInvite(){
   invite.append(qr,info);
   return invite
 }
-  return {project:()=>inside?host.projectInfo():null,games,inside,go,earn,read,save,muted,sound,share,prize,invite};
+  return {levels:()=>inside?host.levels():{touch:1,music:1},project:()=>inside?host.projectInfo():null,games,inside,go,earn,read,save,muted,sound,share,prize,invite};
+})();
+
+</script>
+<script>
+/* One small, local bank of textile sounds. All gestures use the same volume bus. */
+window.Foley=(()=>{
+ 'use strict';
+ const gift=!!window.Parcel;
+ const path=gift?'../studio-08.mp3':'audio/studio-08.mp3';
+ const slices=[[0,.22],[.295,.244],[.615,.26],[.95,.18],[1.205,.28],[1.561,.315]];
+ let ctx,bus,buffer,noise,off=gift&&Parcel.muted(),cut=0;
+ const levels=()=>gift?Parcel.levels():{music:1,touch:1};
+ const last=new Map();
+ function unlock(){
+   if(document.hidden||off||!gift)return;
+   try{
+     if(!ctx){
+       ctx=new (window.AudioContext||window.webkitAudioContext)();
+       bus=ctx.createGain();bus.gain.value=levels().touch*.82;bus.connect(ctx.destination);
+       load(ctx)
+     }
+     if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+   }catch{}
+ }
+ function load(c){
+   if(!gift)ctx=c;
+   noise=c.createBuffer(1,Math.floor(c.sampleRate*.35),c.sampleRate);
+   const v=noise.getChannelData(0);for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;
+   fetch(path).then(r=>r.arrayBuffer()).then(a=>c.decodeAudioData(a)).then(b=>buffer=b).catch(()=>{})
+ }
+ function tone(hz,vol,len,drift,delay=0){
+   const t=ctx.currentTime+delay,v=ctx.createGain(),o=ctx.createOscillator();
+   o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*drift,t+len);
+   v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.005);
+   v.gain.exponentialRampToValueAtTime(.0001,t+len);
+   o.connect(v).connect(bus);o.start(t);o.stop(t+len)
+ }
+ function rustle(freq,vol,len){
+   if(!noise)return;
+   const t=ctx.currentTime,v=ctx.createGain(),src=ctx.createBufferSource(),f=ctx.createBiquadFilter();
+   src.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.85;
+   v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(vol,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+   src.connect(f).connect(v).connect(bus);src.start(t);src.stop(t+len)
+ }
+ function play(i,amp,pitch=1,output=bus){
+   if(!buffer){if(gift)rustle(i===5?1200:3200,.29,.12);return}
+   const [start,len]=slices[i],src=ctx.createBufferSource(),v=ctx.createGain();
+   src.buffer=buffer;src.playbackRate.value=pitch;v.gain.value=amp;
+   src.connect(v).connect(output);src.start(0,start,len)
+ }
+ function mute(value){
+   off=value;if(!off)unlock();
+   if(bus){bus.gain.cancelScheduledValues(ctx.currentTime);bus.gain.setTargetAtTime(off?0:levels().touch*.82,ctx.currentTime,.009)}
+   if(!off)fx('tap')
+ }
+ function fx(type,amount=1){
+   if(!gift||off||document.hidden)return;
+   unlock();if(!ctx||!bus)return;
+   const now=performance.now(),gap={cut:85,machine:85,pin:45,sew:62,tap:35,turn:40}[type]||0;
+   if(now-(last.get(type)??-1000)<gap)return;last.set(type,now);
+   const r=.93+Math.random()*.14;
+   switch(type){
+     case 'cut':play(cut++%2,.87,r*1.12);tone(3110,.029,.045,.66,.08);break;
+     case 'pin':play(2,.76,r);tone(1680*r,.049,.097,1.05);break;
+     case 'catch':play(3,.67,r);tone(2410*r,.054,.14,.95,.034);break;
+     case 'machine':case 'sew':
+       play(4,type==='sew'?.34:.27,r*1.72);
+       tone(210*r,.113,.065,.37);tone(930*r,.054,.058,.7,.033);rustle(2100,.15,.08);break;
+     case 'lay':case 'turn':case 'swap':
+       play(5,type==='lay'?.72:.51,r*(type==='lay'?1:1.55));
+       tone(370*r,.086,.102,.41,.068);break;
+     case 'miss':tone(198,.11,.14,.52);rustle(705,.19,.09);break;
+     case 'pop':tone(342+amount*70,.18,.18,2.1);tone(890+amount*55,.052,.11,.65,.028);break;
+     case 'drop':rustle(960,.13,.11);tone(304*r,.087,.07,.45);tone(412*r,.056,.07,.51,.035);break;
+     case 'bonus':case 'burst':case 'win':
+       if(type==='burst')rustle(520,.43,.27);
+       (type==='win'?[392,494,587,784]:type==='bonus'?[659,988]:[512,324]).forEach((h,j)=>{
+         tone(h,.109,.56,1,j*.082);tone(h*2,.031,.24,.99,j*.082)
+       });break;
+     case 'thread':tone(890,.049,.19,.52);rustle(2140,.2,.13);break;
+     default:tone(586*r,.092,.084,.45);tone(1120*r,.046,.054,.58);rustle(1800,.13,.069)
+   }
+ }
+ if(gift){
+   document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
+   document.addEventListener('click',e=>{
+     const node=e.target.closest('button,a,summary,select');
+     if(!node||node.matches('#mute,#sound,.stitchTile,.cut,.swatch'))return;
+     fx(node.matches('.pick,.startHere,#back')?'lay':'tap')
+   },true);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend().catch(()=>{});else if(ctx)unlock()});
+   window.addEventListener('pagehide',()=>ctx?.suspend().catch(()=>{}))
+ }
+ return {fx,mute,levels,load,play}
 })();
 
 </script>
@@ -1525,10 +1673,10 @@ window.Sleigh=(()=>{
   function play(){
     sound.setAttribute('aria-pressed',String(!off));
     if(off||document.hidden||!active)music.pause();
-    else if(music.paused){music.volume=.31;music.play().catch(()=>{})}
+    else if(music.paused){music.volume=.28*Foley.levels().music;music.play().catch(()=>{})}
   }
   function wake(){active=true;play()}
-  sound.onclick=()=>{off=!off;Parcel.sound(off);wake()};
+  sound.onclick=()=>{off=!off;Parcel.sound(off);Foley.mute(off);wake()};
   play();
   document.addEventListener('pointerdown',wake,{once:true});
   document.addEventListener('keydown',wake,{once:true});
@@ -1559,7 +1707,7 @@ window.Sleigh=(()=>{
       b.setAttribute('aria-label','Играть · '+name);
       const note=box('desc',tag('strong','',name),tag('span','',description));
       const info=Parcel.read(k);
-      const status=k==='winter'&&info.score?' · '+info.score+' / 6':k==='quilt'&&info.step?' · Шаг '+(info.step+1):k==='match'&&info.index?' · '+(info.index+1)+' / 3':'';
+      const status=k==='winter'&&info.score?' · '+info.score+' / 6':k==='quilt'&&info.step?' · Шаг '+(info.step+1):k==='match'&&info.quiet?' · ∞':k==='match'&&info.index?' · '+(info.index+1)+' / 9':'';
       b.append(mini(k),note,tag('i','','›'));
       const send=button('offer','Подарить',()=>Parcel.share(k));
       send.setAttribute('aria-label','Подарить · '+name);
@@ -1581,7 +1729,7 @@ window.Sleigh=(()=>{
     document.body.append(shower);setTimeout(()=>shower.remove(),3200)
   }
   function win({title,description,canvas,again,more,download}){
-    Parcel.earn(id);celebrate();
+    Foley.fx('win');Parcel.earn(id);celebrate();
     const card=box('win paper',tag('small','label','Лоскутное тепло с Вами!'),tag('h2','',title));
     const image=canvas||Felt.img(gameArt[id],440);image.classList.add('result');
     card.append(image,tag('p','',description));
@@ -1598,37 +1746,51 @@ window.Sleigh=(()=>{
 
 </script>
 <script>
+/* Quilting coordinates stay in cloth space, from needle plate to postcard. */
 window.Seam=(()=>{
   'use strict';
   const forms=[
-    {name:'Волна',x:[0,-92,-144,-95,0,95,144,95,0,-95,-144,-95,0]},
-    {name:'Зигзаг',x:[0,80,160,80,0,-80,-160,-80,0,80,160,80,0,-80,-160,-80,0]},
-    {name:'Еловые веточки',x:[0,-74,0,74,0,-112,-56,0,56,112,0,-143,-76,0,76,143,0]}
+    {name:'Морская волна',cycles:3,curve:a=>60*Math.sin(a)+8*Math.sin(2*a)},
+    {name:'Морозные узоры',cycles:3,curve:a=>50*Math.sin(a)+16*Math.sin(3*a)+5*Math.sin(7*a)},
+    {name:'Хвойная лапка',cycles:4,curve:a=>48*Math.sin(a)-19*Math.sin(2*a)+9*Math.sin(4*a)}
   ];
   function path(style){
-    const xs=forms[style].x;
-    return xs.map((x,i)=>[450+x,70+i*760/(xs.length-1)])
+    const s=forms[style],len=s.cycles*160;
+    const points=Array.from({length:len+1},(_,i)=>[450+s.curve(i*Math.PI/80),48+i*804/len]);
+    return points
   }
-  function seam(g,points,limit){
+  function seam(g,points,limit=points.length-1,depth=1){
+    const end=Math.min(points.length-1,Math.floor(limit));
+    if(end<1)return;
+    const line=new Path2D();line.moveTo(...points[0]);for(let i=1;i<=end;i++)line.lineTo(...points[i]);
     g.save();g.lineJoin=g.lineCap='round';
-    g.beginPath();points.forEach(([x,y],j)=>{if(j<=limit)g.lineTo(x,y)});
-    for(const [w,color] of [[11,'#4e1b0ccd'],[7,'#ffc347'],[2.2,'#fff6b8']]){
-      g.strokeStyle=color;g.lineWidth=w;g.setLineDash(w>8?[]:[14,6]);g.stroke()
+    function pass(w,col,a,offset=0,dash=[]){
+      g.save();g.globalAlpha*=depth*a;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.translate(offset*.7,offset);g.stroke(line);g.restore()
     }
+    // A broad soft hollow, a lit lower lip, then cotton with a gap at each puncture.
+    pass(31,'#361908',.026);pass(22,'#441e12',.045,-1);pass(13,'#260f08',.07,-1.7);
+    pass(11,'#fff8df',.13,4);pass(6,'#fffae5',.19,3);
+    pass(6.6,'#2c1409',.15,-.88);pass(3,'#29170e',.27);
+    pass(1.42,'#e4be85',.87,0,[4.1,2.4]);pass(.63,'#fffad9',.89,-.34,[3.5,3]);
+    g.restore()
+  }
+  function repeat(g,style){
+    const points=path(style);
+    g.save();g.beginPath();g.rect(27,27,846,846);g.clip();
+    for(let j=-2;j<=2;j++){
+      g.save();g.translate(450+j*160,0);g.scale(j%2?-1:1,1);g.translate(-450,0);
+      seam(g,points);g.restore()
+    }
+    const edge=[[48,48],[852,48],[852,852],[48,852],[48,48]];
+    seam(g,edge,4,.83);
     g.restore()
   }
   function finished(top,style){
     const out=Patchwork.canvas(1350),g=out.getContext('2d');g.scale(1.5,1.5);g.drawImage(top,0,0,900,900);
     repeat(g,style);return out
   }
-  function repeat(g,style){
-    const points=path(style);
-    for(const offset of [-280,0,280]){
-      g.save();g.translate(offset,0);seam(g,points,points.length);g.restore()
-    }
-  }
   function overlay(style){
-    const c=Patchwork.canvas(900);repeat(c.getContext('2d'),style);
+    const c=Patchwork.canvas(1350),g=c.getContext('2d');g.scale(1.5,1.5);repeat(g,style);
     c.className='stitchedLines';c.setAttribute('aria-hidden','true');return c
   }
   return {forms,path,seam,finished,overlay,repeat}
@@ -1636,22 +1798,23 @@ window.Seam=(()=>{
 
 </script>
 <script>
-/* The needle stays still. Fabric moves across the bed, feeds one seam
-   section at a time and waits at every bend. No timer or lost stitches. */
+/* A continuous, speed-limited feed. The foot stops at a bend instead of
+   drawing a stray seam. Only completed samples advance the saved thread. */
 window.NeedleRun=(()=>{
   'use strict';
   const {tag,button,box,mount,wait,win,link,id}=Sleigh;
   const {forms,path,seam,finished}=Seam;
   function run({style=0,at=0,top,onSave,onFinish,caption,undo}){
-    const points=path(style),last=points.length-1;
-    let i=Number.isInteger(at)&&at>=0&&at<last?at:0,dx=0,drag=null,done=false;
-    const frame=box('fabricboard');const c=Patchwork.canvas(810),g=c.getContext('2d');
-    c.setAttribute('aria-label','Перемещайте одеяло влево и вправо, чтобы совместить жёлтую метку с иглой.');
-    c.tabIndex=0;
+    const points=path(style),last=points.length-1,zoom=1.72;
+    const c=Patchwork.canvas(720),g=c.getContext('2d'),frame=box('fabricboard');
+    let i=Number.isInteger(at)&&at>=0&&at<last?at:0,dx=points[i][0],drag=null,dir=0,active=false;
+    let lastSave=i,ts=0,budget=0,handle=0,blocked=false,pulse=0,tap=0;
+    const media=Felt.cotton(7);
+    c.tabIndex=0;c.setAttribute('aria-label','Удерживайте ткань и ведите пунктир под иглу. Можно удерживать стрелки на клавиатуре.');
     const status=tag('p','instruction');status.setAttribute('role','status');
-    const meter=tag('progress','seamline');meter.max=last;
+    const meter=tag('progress','seamline');meter.max=last;meter.setAttribute('aria-label','Готовая строчка');
     const progress=tag('strong','');
-    const moveLeft=button('line','← Влево',()=>nudge(-1)),moveRight=button('line','Вправо →',()=>nudge(1));
+    const moveLeft=button('line','Влево'),moveRight=button('line','Вправо');
     const controls=box('tools feed',moveLeft,moveRight);
     const foot=box('tools',undo||button('link','Сменить узор',()=>choices()),link());
     const title=box('round',tag('small','label',caption||'Стёжка · '+forms[style].name),tag('h2','','Ведите ткань под иглой'));
@@ -1661,85 +1824,139 @@ window.NeedleRun=(()=>{
       g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
     }
     function disk(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    const plate=Patchwork.canvas(1350),ink=plate.getContext('2d');
+    ink.scale(1.5,1.5);ink.drawImage(top,0,0,900,900);
+    ink.fillStyle='#34180838';ink.fillRect(0,0,900,900);
+    // Remaining basting is kept separate from the actual fine cotton thread.
+    const sewn=Patchwork.canvas(1350),quilt=sewn.getContext('2d');
+    quilt.scale(1.5,1.5);quilt.drawImage(top,0,0,900,900);seam(quilt,points);
     function draw(){
-      const [x,y]=points[i], [tx,ty]=points[Math.min(last,i+1)],gap=tx-x+dx;
-      const p=270,q=211;
-      g.save();g.scale(1.5,1.5);
-      g.fillStyle=g.createPattern(Felt.cotton(7),'repeat');g.fillRect(0,0,540,540);
-      g.save();g.translate(p-x+dx,q-y);
-      g.drawImage(top,0,0,900,900);
-      g.fillStyle='#42211e30';g.fillRect(0,0,900,900);
-      g.lineJoin='round';g.beginPath();points.slice(i).forEach(([a,b])=>g.lineTo(a,b));
-      g.lineWidth=7;g.strokeStyle='#452c23ae';g.stroke();g.lineWidth=4;g.strokeStyle='#fff9dc';g.setLineDash([9,7]);g.stroke();g.setLineDash([]);
-      seam(g,points,i);
-      if(!done){
-        for(let k=i+2;k<points.length;k++){
-          const [a,b]=points[k];disk(a,b,9,'#694127');disk(a,b,6,'#fff9de')
-        }
-        disk(tx,ty,21,'#612716');disk(tx,ty,17,'#ffb622');disk(tx-2,ty-3,8,'#fff8c7')
+      const [x,y]=points[i],p=270,q=211;
+      g.save();g.scale(c.width/540,c.height/540);
+      g.fillStyle=g.createPattern(media,'repeat');g.fillRect(0,0,540,540);
+      g.save();g.translate(p,q);g.scale(zoom,zoom);g.translate(-dx,-y);
+      const left=dx-158,y1=Math.max(0,y-124),y2=Math.min(900,y+193);
+      function strip(image,a,b){
+        if(b>a)g.drawImage(image,left*1.5,a*1.5,474,(b-a)*1.5,left,a,316,b-a)
       }
+      strip(plate,y,y2);strip(sewn,y1,y);
+      g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(x,y);
+      for(let j=i+1;j<=last&&points[j][1]<y+210;j++)g.lineTo(...points[j]);
+      g.strokeStyle='#4b221ebe';g.lineWidth=7;g.stroke();
+      g.strokeStyle='#fff9da';g.lineWidth=4;g.setLineDash([9,7]);g.stroke();
       g.restore();
-      if(!done){
-        g.setLineDash([4,7]);line(p,q,p,q+ty-y,4,'#fff9ed');g.setLineDash([]);
-        const lx=p+gap,ly=q+ty-y,dir=Math.sign(gap);
-        if(Math.abs(gap)>39){
-          line(lx-22*dir,ly,p,ly,12,'#71391e');line(lx-22*dir,ly,p,ly,7,'#ffed8e');
-          for(const d of [1,-1]){line(p,ly,p+14*dir,ly+d*11,12,'#71391e')}
-          for(const d of [1,-1]){line(p,ly,p+14*dir,ly+d*11,7,'#ffed8e')}
-        }
+      const miss=(x-dx)*zoom;
+      if(i<last){
+        disk(p+miss,q,15,'#653020');disk(p+miss,q,11,blocked?'#ff8b67':'#ffce56');disk(p+miss,q,4,'#fff8df');
       }
-      // Presser foot and needle, in front of the quilt.
+            // Presser foot and needle, in front of the quilt.
       const steel=g.createLinearGradient(237,0,303,0);
       ['#57391f','#cac1ae','#fffaf0','#99958d','#524532'].forEach((v,j)=>steel.addColorStop(j*.25,v));
       g.save();g.shadowColor='#21090088';g.shadowBlur=10;g.shadowOffsetY=6;
       g.fillStyle=steel;g.fill(new Path2D('M247 0H292V144H305Q317 145 314 169L307 225Q302 235 286 232L284 196H256L254 232Q238 236 233 225L226 169Q223 145 235 144H247Z'));
       g.restore();
       line(p,0,p,154,22,'#615348');line(p,0,p,153,15,'#eee8d7');line(p-5,0,p-5,194,3,'#e3a331');
-      line(p,145,p,q,6,'#46362b');line(p-1,145,p-1,q,3,'white');
+      const up=active&&!blocked&&!Sleigh.reduced?Math.abs(Math.sin(pulse*.027))*14:0;line(p,145,p,q-up,6,'#46362b');line(p-1,145,p-1,q-up,3,'white');
       disk(p,170,11,'#4a433a');disk(p,170,7,'#b8b2a1');line(p-6,173,p+6,167,2,'#392c1f');
       disk(p,q,7,'#783417');disk(p,q,4,'#fff0c9');
+
+      if(blocked){
+        const d=-aim(),start=p+d*Math.max(44,Math.abs(miss));
+        g.lineCap='round';
+        for(const [w,color] of [[13,'#552310'],[7,'#ffec9c']]){
+          line(start,q+46,p,q+46,w,color);
+          line(p,q+46,p+d*12,q+35,w,color);line(p,q+46,p+d*12,q+57,w,color)
+        }
+      }
       g.restore()
     }
+    function aim(){
+      const ahead=points[Math.min(last,i+3)][0];
+      return (Math.abs(dx-points[i][0])>13?points[i][0]-dx:ahead-points[i][0])>0?-1:1
+    }
     function refresh(){
-      meter.value=i;progress.textContent=i+' / '+last;
-      const left=!done&&points[i+1][0]>points[i][0];
-      moveLeft.classList.toggle('prompt',left);moveRight.classList.toggle('prompt',!left&&!done);
-      status.textContent=done?'Строчка готова!':('Сдвиньте ткань '+(left?'влево':'вправо')+', чтобы метка оказалась под иглой.');
+      meter.value=i;const pct=Math.floor(i*100/last)+'%';if(progress.textContent!==pct)progress.textContent=pct;
+      const left=aim()===-1;
+      moveLeft.classList.toggle('prompt',left&&i<last);moveRight.classList.toggle('prompt',!left&&i<last);
+      const note=i===last?'Строчка готова!':blocked?'Плавно сдвиньте ткань '+(left?'влево':'вправо')+'. Игла ждёт на линии.':active?'Ведите пунктир к игле. Отпустите ткань для паузы.':'Удерживайте ткань и двигайте её влево и вправо. Можно удерживать кнопки.';
+      if(status.textContent!==note)status.textContent=note;
       draw()
     }
-    async function advance(){
-      dx=0;i++;done=i===last;refresh();
-      if(!Sleigh.reduced)c.animate([{transform:'translateY(3px)'},{transform:'none'}],{duration:120});
-      if(done){
-        window.onkeydown=null;
-        moveLeft.disabled=moveRight.disabled=true;
-        await wait(240);
-        if(c.isConnected)onFinish(finished(top,style))
-      }else onSave(i)
+    function checkpoint(force=false){
+      if(lastSave!==i&&i<last&&(force||i-lastSave>=16)){onSave(i);lastSave=i}
     }
-    function nudge(sign){
-      if(done)return;
-      if(Math.sign(points[i][0]-points[i+1][0])===sign)advance();
-      else{
-        status.textContent='Метка дальше от иглы. Попробуйте в другую сторону.';
-        if(!Sleigh.reduced)c.animate([{transform:'translateX('+sign*9+'px)'},{transform:'none'}],{duration:170})
+    function stop(){
+      active=false;dir=0;drag=null;tap=0;ts=0;budget=0;
+      cancelAnimationFrame(handle);handle=0;
+      if(i!==last){checkpoint(true);if(c.isConnected)refresh()}
+    }
+    function finish(){
+      stop();window.onkeydown=window.onkeyup=window.onblur=window.onpagehide=null;moveLeft.disabled=moveRight.disabled=true;
+      refresh();Foley.fx('thread');
+      wait(320).then(()=>{if(c.isConnected)onFinish(finished(top,style))})
+    }
+    function feed(now){
+      handle=0;
+      if(!active||!c.isConnected||document.hidden||document.querySelector('dialog[open]')){stop();return}
+      const dt=ts?Math.min(.09,(now-ts)/1000):.025;ts=now;
+      const was=i;
+      // Hand motion has a speed limit. The pedal follows one bend per hold.
+      if(dir&&aim()!==dir){
+        if(!blocked){blocked=true;refresh()}
+        if(tap&&now>=tap){stop();return}
+        handle=requestAnimationFrame(feed);return
       }
+      const target=dir?points[Math.min(last,i+2)][0]:drag?.goal??dx;
+      const speed=(dir?170:142)*dt;
+      dx+=Math.max(-speed,Math.min(speed,target-dx));
+      budget=Math.min(budget+dt*119,15);
+      while(i<last){
+        const [tx,ty]=points[i+1],[x,y]=points[i];
+        const distance=Math.hypot(tx-x,ty-y);
+        if(dir&&aim()!==dir){blocked=true;budget=0;break}
+        if(Math.abs(tx-dx)>15){blocked=true;budget=0;break}
+        blocked=false;
+        if(budget<distance)break;
+        budget-=distance;i++
+      }
+      if(i===last){finish();return}
+      if(was!==i){Foley.fx('machine');pulse=now;checkpoint()}
+      if(tap&&now>=tap){stop();return}
+      refresh();handle=requestAnimationFrame(feed)
+    }
+    function begin(sign){
+      if(i===last)return;
+      active=true;dir=sign;tap=0;
+      if(!handle)handle=requestAnimationFrame(feed)
+    }
+    for(const [b,sign] of [[moveLeft,-1],[moveRight,1]]){
+      let pressed=0;
+      b.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0)return;
+        b.setPointerCapture(e.pointerId);pressed=performance.now();begin(sign)
+      };
+      b.onpointerup=()=>{if(performance.now()-pressed<110)tap=pressed+136;else stop()};
+      b.onpointercancel=stop;
+      b.onclick=e=>{if(!e.detail){begin(sign);tap=performance.now()+136}}
     }
     window.onkeydown=e=>{
-      if(!c.isConnected||e.repeat||document.querySelector('dialog[open]'))return;
-      if(['ArrowLeft','ArrowRight'].includes(e.key)){nudge(e.key==='ArrowLeft'?-1:1);e.preventDefault()}
+      if(!c.isConnected||document.querySelector('dialog[open]'))return;
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        if(!e.repeat)begin(e.key==='ArrowLeft'?-1:1);e.preventDefault()
+      }
     };
+    window.onkeyup=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))stop()};
     c.onpointerdown=e=>{
-      if(e.isPrimary&&!done){drag={id:e.pointerId,x:e.clientX};c.setPointerCapture(e.pointerId)}
+      if(e.isPrimary&&i<last&&e.button===0){
+        drag={id:e.pointerId,x:e.clientX,goal:dx};c.setPointerCapture(e.pointerId);begin(0)
+      }
     };
     c.onpointermove=e=>{
-      if(!drag||drag.id!==e.pointerId||done)return;
-      dx=Math.max(-158,Math.min(158,(e.clientX-drag.x)*540/c.clientWidth));
-      const goal=points[i][0]-points[i+1][0];
-      if(dx*Math.sign(goal)>=Math.abs(goal)*.76){drag.x=e.clientX;advance()}
-      else draw()
+      if(!drag||drag.id!==e.pointerId||i===last)return;
+      drag.goal=Math.max(362,Math.min(538,drag.goal-(e.clientX-drag.x)*540/c.clientWidth/zoom));drag.x=e.clientX
     };
-    c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;dx=0;if(!done)draw()};
+    c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{if(drag)stop()};
+    window.onblur=stop;window.onpagehide=stop;
     refresh()
   }
   function fabric(style){
@@ -1769,11 +1986,11 @@ window.NeedleRun=(()=>{
     }})
   }
   function choices(){
-    window.onkeydown=null;
-    const options=box('paper retry',tag('h2','','Выберите строчку'),tag('p','','Ведите ткань за золотой меткой. Можно двигать её пальцем или нажимать на стрелки.'));
+    window.onkeydown=window.onkeyup=window.onblur=window.onpagehide=null;
+    const options=box('paper retry',tag('h2','','Выберите строчку'),tag('p','','Удерживайте ткань и подводите пунктир под иглу. На повороте машинка подождёт.'));
     forms.forEach(({name},j)=>{
       const b=button('line shape',name,()=>start(j)),c=Patchwork.canvas(300);c.height=90;
-      const g=c.getContext('2d');g.translate(0,45);g.scale(.36,.23);g.strokeStyle='#a3303a';g.lineWidth=11;g.lineJoin='round';g.beginPath();
+      const g=c.getContext('2d');g.translate(0,45);g.scale(.35,.52);g.strokeStyle='#a3303a';g.lineWidth=6;g.lineJoin='round';g.beginPath();
       path(j).forEach(([x,y])=>g.lineTo(y-35,x-450));g.stroke();b.prepend(c);options.append(b)
     });
     options.append(link());mount(options)
@@ -1820,6 +2037,32 @@ window.StarQuilt=(()=>{
 
 </script>
 <script>
+(function(root){
+  function block(motif){
+    if(!motif)return [[225,225,225,675],[675,225,675,675],[225,45,225,225],[675,45,675,225],[225,675,225,855],[675,675,675,855],[45,225,855,225],[45,675,855,675]];
+    return (motif===1?[450]:[300,600]).flatMap(k=>[[k,44,k,856],[44,k,856,k]])
+  }
+  function joins(){
+    const paths=[];
+    for(const y of [30,314,598])for(const x of [308,592])paths.push([x,y+18,x,y+254]);
+    return [...paths,[54,308,846,308],[54,592,846,592]]
+  }
+  function pins(){
+    const pins=[];
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+      const x=166+i*142,y=166+j*142,vertical=i%2===0&&j%2===1;
+      const dx=vertical?0:64,dy=vertical?64:i%2?-1:-27;
+      pins.push([x-dx,y-dy,x+dx,y+dy,i%2&&j%2?'Перекрёсток швов':i%2||j%2?'Стык блоков':'Середина блока'])
+    }
+    const distance=([x,y,x2,y2])=>Math.hypot(x+x2-900,y+y2-900);
+    return pins.sort((a,b)=>distance(a)-distance(b))
+  }
+  const api={pins,block,joins};
+  if(typeof module==='object')module.exports=api;else root.QuiltGuide=api
+})(globalThis);
+
+</script>
+<script>
 (()=>{
   'use strict';
   const {tag,button,box,mount,win,link}=Sleigh;
@@ -1827,8 +2070,8 @@ window.StarQuilt=(()=>{
   const saved=Parcel.read('quilt');
   const num=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n?v:0;
   let step=num(saved.step,6),palette=num(saved.palette,2),motif=num(saved.motif,2);
-  let progress=num(saved.progress,[0,3,0,9,3,9,15][step]),draft=saved.draft;
-  const remember=()=>Parcel.save('quilt',{step,palette,motif,progress,draft});
+  let progress=num(saved.version===2?saved.progress:step===3?Math.min(8,saved.progress||0):saved.progress,[0,3,1+QuiltGuide.block(motif).length,8,3,25,480][step]),draft=saved.draft;
+  const remember=()=>Parcel.save('quilt',{step,palette,motif,progress,draft,version:2});
   const go=n=>{step=n;progress=0;draft=null;remember();draw()};
   const card=(title,how,...parts)=>{
     const main=box('paper course',tag('small','label','Шаг '+(step+1)+' из 7'),tag('h2','',title),tag('p','instruction',how),...parts);
@@ -1841,7 +2084,7 @@ window.StarQuilt=(()=>{
     const paletteRow=box('row'),motifRow=box('row');
     function selector(row,list,value,change){
       list.forEach((v,i)=>{
-        const b=button('chip',v,()=>{change(i);remember();choose()});
+        const b=button('chip',v,()=>{change(i);Foley.fx("turn");remember();choose()});
         b.setAttribute('aria-pressed',String(i===value));row.append(b)
       })
     }
@@ -1864,53 +2107,154 @@ window.StarQuilt=(()=>{
       count.textContent='Разрезов · '+progress+' из 3';next.hidden=progress!==3;
       
       for(let j=0;j<3;j++){
-        const b=button('cut '+(j<progress?'cutdone':''),'',()=>{if(j===progress){progress++;remember();paint()}});
+        const b=button('cut '+(j<progress?'cutdone':''),'');
         b.style.top=(125+j*130)/510*100+'%';b.disabled=j!==progress;
-        b.setAttribute('aria-label','Разрез '+(j+1));
-        let origin=null;
-        b.onpointerdown=e=>{if(!b.disabled&&e.isPrimary){origin=e.clientX;b.setPointerCapture(e.pointerId)}};
-        b.onpointermove=e=>{
-          if(origin===null||b.disabled)return;
-          const amount=Math.min(100,Math.abs(e.clientX-origin)*100/b.clientWidth);
-          b.style.setProperty('--along',amount+'%');
-          if(amount>=65){origin=null;b.click()}
+        b.setAttribute('aria-label','Разрез '+(j+1)+'. Проведите ножницами вправо.');
+        let pointer=null,along=0,sounded=-1;
+        function follow(percent){
+          if(j!==progress||percent<along)return;
+          along=Math.min(100,percent);b.style.setProperty('--along',along+'%');
+          if(along-sounded>14){Foley.fx('cut');sounded=along}
+          if(along>=91){pointer=null;Foley.fx('cut');progress++;remember();paint();board.querySelector('.cut:not(:disabled)')?.focus({preventScroll:true})}
+        }
+        b.onpointerdown=e=>{
+          if(b.disabled||!e.isPrimary||e.button!==0)return;
+          const x=(e.clientX-b.getBoundingClientRect().left)/b.clientWidth*100;
+          if(Math.abs(x-along)>21){count.textContent='Возьмите ножницы за ручки слева.';Foley.fx('miss');return}
+          pointer=e.pointerId;b.setPointerCapture(pointer);Foley.fx('cut')
         };
-        b.onpointercancel=b.onpointerup=()=>{origin=null;b.style.removeProperty('--along')};board.append(b)
+        b.onpointermove=e=>{if(pointer===e.pointerId)follow((e.clientX-b.getBoundingClientRect().left)*100/b.clientWidth)};
+        b.onpointercancel=b.onpointerup=()=>{pointer=null};
+        b.onclick=e=>{if(!e.detail)follow(along+24)};
+        b.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();follow(along+24)}};
+        board.append(b)
       }
     }
-    card('Раскрой','Отделите полосы ткани по пунктиру. Проведите вдоль линии или нажмите на ножницы.',board,count,next);
+    card('Раскрой','Зажмите ножницы и ведите их вправо вдоль пунктира. Можно отпустить и продолжить с места разреза.',board,count,next);
     paint()
   }
   function piece(){
     const d=Patchwork.byId[motifs[motif]],root=box('courseblock');
-    root.append(tag('h2','stepTitle','3 из 7 · Сшейте первый блок'));
+    if(progress>0)return seams(true);
+    root.append(tag('h2','stepTitle','3 из 7 · Соберите первый блок'));
     const work=box('piece');root.append(work,button('line','‹ К раскрою',()=>go(1)));mount(root);
-    Sewing.mount(work,d,{initial:draft,pair:pair(),change:v=>{draft=v;remember()},finish:()=>go(3)})
+    Sewing.mount(work,d,{initial:draft,pair:pair(),fx:Foley.fx,change:v=>{draft=v;remember()},finish:()=>{progress=1;draft=null;remember();seams(true)}})
   }
-  function join(){
-    const grid=box('join-grid'),status=tag('strong',''),note=tag('p','smallnote','');
-    const next=button('pine','Сложить слои',()=>go(4));
-    let order=[4,1,7,3,5,0,8,2,6];
-    function paint(){
-      grid.replaceChildren();
-      for(let j=0;j<9;j++){
-        const complete=order.indexOf(j)<progress;
-        const b=button(complete?'bound':'loose','',()=>{
-          if(j!==order[progress]){note.textContent='Начните с выделенного места.';return}
-          progress++;remember();paint()
-        });
-        b.disabled=complete;
-        b.setAttribute('aria-label','Пришить блок '+(j+1));
-        if(order[progress]===j)b.classList.add('wanted');
-        const cv=Patchwork.canvas(270);cv.getContext('2d').drawImage(patch(j,palette,motif,270),0,0);
-        b.append(cv);grid.append(b)
-      }
-      status.textContent='Блоков · '+progress+' из 9';
-      note.textContent=progress===9?'Верх одеяла собран.':progress===0?'Начните с кольца в центре.':'Пришейте следующий блок на выделенное место.';
-      next.hidden=progress<9
+  /* Every guide has an entry, direction and exit. Taps cannot sew a seam.
+     A short transverse stroke can be made from outside the nearest marker. */
+  function guide({base,paths,offset=0,pin=false,next,title,how}){
+    const grid=box('join-grid needlework'),status=tag('strong',''),note=tag('p','smallnote','');
+    const c=Patchwork.canvas(810),g=c.getContext('2d');grid.append(c);c.tabIndex=0;
+    c.setAttribute('role','application');c.setAttribute('aria-label',how+' С клавиатуры нажимайте стрелку по направлению стежка.');
+    card(title,how,grid,status,note,next);
+    const length=paths.length;
+    let pointer=null,fraction=0,lastFX=0,origin=null;
+    const pos=(p,t)=>[p[0]+(p[2]-p[0])*t,p[1]+(p[3]-p[1])*t+(pin?22*Math.sin(t*Math.PI):0)];
+    function path(p,start,end,w,col,dash=[]){
+      g.beginPath();for(let i=0;i<=36;i++)g.lineTo(...pos(p,start+(end-start)*i/36));
+      g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.stroke();g.setLineDash([])
     }
-    card('Соедините блоки','По первому блоку выкроили ещё семь. В середине будет кольцо из треугольников.',grid,status,note,next);paint()
+    function circle(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+    function metal(p,amount){
+      const [x,y]=pos(p,0),[x2,y2]=pos(p,amount);
+      g.save();g.shadowBlur=6;g.shadowColor='#250e06b0';g.shadowOffsetY=4;
+      function wire(a,b){
+        const segment=(off,w,color)=>{
+          g.beginPath();g.moveTo(x+(x2-x)*a,y+(y2-y)*a+off);g.lineTo(x+(x2-x)*b,y+(y2-y)*b+off);
+          g.lineWidth=w;g.strokeStyle=color;g.stroke()
+        };
+        segment(0,8,'#51453a');segment(-1,4,'#fffdf4')
+      }
+      wire(0,amount>.6?.4:1);if(amount>.78)wire(.72,1);
+      const pearl=g.createRadialGradient(x-6,y-6,1,x,y,20);
+      pearl.addColorStop(0,'#fff6d8');pearl.addColorStop(.32,'#ec756d');pearl.addColorStop(1,'#8e1737');
+      circle(x,y,18,pearl);g.restore()
+    }
+    function draw(){
+      const count=progress-offset;
+      g.save();g.scale(c.width/900,c.height/900);
+      g.drawImage(base,0,0,900,900);g.lineCap='round';
+      for(let j=0;j<count;j++){
+        const p=paths[j];
+        if(pin)metal(p,1);else{path(p,0,1,7,'#210e0b65');path(p,0,1,3,'#fff8d6',[9,7])}
+      }
+      const p=paths[count];
+      if(p){
+        g.fillStyle='#160b172e';g.fillRect(0,0,900,900);
+        path(p,0,1,pin?32:25,'#4e231bd4');path(p,0,1,pin?12:9,'#ffecb3',[12,15]);
+        const [x,y]=pos(p,fraction);
+        circle(p[2],p[3],pin?26:29,'#253f36');circle(p[2],p[3],pin?18:22,'#fff6da');
+        circle(p[2],p[3],11,'#1c7756');
+        if(fraction>0){
+          if(pin)metal(p,fraction);
+          else{path(p,0,fraction,14,'#482b21');path(p,0,fraction,7,'#ffda78',[13,9])}
+        }
+        g.save();g.translate(x,y);g.rotate(Math.atan2(p[3]-p[1],p[2]-p[0]));
+        g.shadowBlur=8;g.shadowColor='#3c1b15';circle(0,0,46,'#533225');circle(0,0,40,'#ffcc6d');g.shadowBlur=0;
+        g.lineWidth=10;g.strokeStyle='#5e2916';g.beginPath();g.moveTo(-19,0);g.lineTo(19,0);g.moveTo(5,-16);g.lineTo(20,0);g.lineTo(5,16);g.stroke();g.restore()
+      }
+      g.restore();
+      status.textContent=(pin?'Булавок':'Швов')+' · '+count+' из '+length;
+      next.hidden=!!p;
+      if(!p)note.textContent=pin?'Все три слоя сколоты. Вынимаем булавки перед лапкой.':'Швы на месте. Можно продолжать.';
+      else if(pin)note.textContent=(p[4]||'Середина блока')+' · проколите ткань и выведите остриё у зелёной точки.';
+      else note.textContent='Проведите от стрелки до зелёной точки по пунктиру.'
+    }
+    function advance(t){
+      if(progress-offset>=length)return;
+      fraction=t;
+      if(t>=.92){
+        pointer=null;fraction=0;lastFX=0;progress++;
+        Foley.fx(pin?'catch':'thread');remember();draw();
+        if(!next.hidden)next.focus({preventScroll:true})
+      }else{
+        if(t-lastFX>.13){Foley.fx(pin?'thread':'sew');lastFX=t}
+        draw()
+      }
+    }
+    function xy(e){
+      const r=c.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*900/r.height]
+    }
+    c.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      const p=paths[progress-offset];if(!p)return;
+      const [x,y]=xy(e),[u,v]=pos(p,fraction);
+      if(Math.hypot(x-u,y-v)>(pin?57:78)){note.textContent='Начните с жёлтой стрелки и ведите палец по линии.';Foley.fx('miss');return}
+      origin=[x,y];pointer=e.pointerId;c.setPointerCapture(pointer);Foley.fx(pin?'pin':'thread')
+    };
+    c.onpointermove=e=>{
+      if(pointer!==e.pointerId)return;
+      const [x,y]=xy(e),p=paths[progress-offset],vx=p[2]-p[0],vy=p[3]-p[1];
+      if(pin&&Math.hypot(x-origin[0],y-origin[1])<42)return;
+      const t=Math.max(0,Math.min(1,((x-p[0])*vx+(y-p[1])*vy)/(vx*vx+vy*vy)));
+      const [u,v]=pos(p,t);
+      if(Math.hypot(u-x,v-y)>(pin?62:68)){note.textContent='Верните палец к пунктиру.';return}
+      if(t>fraction)advance(t)
+    };
+    c.onpointercancel=c.onlostpointercapture=c.onpointerup=e=>{
+      if(pointer!==e.pointerId)return;
+      pointer=null;
+      if(pin||fraction<.08){fraction=0;lastFX=0}
+      draw();note.textContent=pin?'Ведите булавку от стрелки до точки, не отпуская палец.':'Продолжите шов от жёлтой стрелки.'
+    };
+    c.onkeydown=e=>{
+      const p=paths[progress-offset];if(!p||!e.key.startsWith('Arrow'))return;
+      e.preventDefault();
+      const direction=Math.abs(p[2]-p[0])>Math.abs(p[3]-p[1])?(p[0]>p[2]?'ArrowLeft':'ArrowRight'):(p[1]>p[3]?'ArrowUp':'ArrowDown');
+      if(e.key!==direction){Foley.fx('miss');note.textContent='Нажимайте стрелку в направлении шва.';return}
+      if(!fraction)Foley.fx(pin?'pin':'thread');
+      advance(Math.min(1,fraction+.25))
+    };
+    draw()
   }
+  function seams(first){
+    const single=patch(0,palette,motif,900);
+    const paths=first?QuiltGuide.block(motif):QuiltGuide.joins();
+    const next=button('pine',first?'К сборке одеяла':'Сложить слои',()=>go(first?3:4));
+    guide({title:first?'Сшейте первый блок':'Соедините блоки',how:first?'Зажмите жёлтую стрелку. Ведите иглу вдоль края лоскутов.':'Сначала сшейте по три блока в ряд. Затем соедините ряды двумя длинными швами.',
+      base:first?single:top(palette,motif,900),paths,next,offset:first?1:0})
+  }
+  function join(){seams(false)}
   function layers(){
     const pieces=['Подкладка','Наполнитель','Лоскутный верх'];
     const stack=box('stack'),choose=box('row layer-row'),hint=tag('p','smallnote','');
@@ -1925,8 +2269,8 @@ window.StarQuilt=(()=>{
       }
       for(const k of [1,2,0]){
         const b=button('chip',pieces[k],()=>{
-          if(k!==progress){hint.textContent=['Сначала нужна подкладка.','Между двумя тканями лежит наполнитель.','Сверху разместите собранные блоки.'][progress];return}
-          progress++;remember();paint()
+          if(k!==progress){Foley.fx("miss");hint.textContent=['Сначала нужна подкладка.','Между двумя тканями лежит наполнитель.','Сверху разместите собранные блоки.'][progress];return}
+          Foley.fx("lay");progress++;remember();paint()
         });
         b.disabled=k<progress;choose.append(b)
       }
@@ -1936,31 +2280,18 @@ window.StarQuilt=(()=>{
     card('Сложите три слоя','Чтобы одеяло грело, между верхом и подкладкой кладут наполнитель.',stack,hint,choose,next);paint()
   }
   function pins(){
-    const grid=box('join-grid pin-grid'),next=button('pine','К швейной машинке',()=>go(6)),count=tag('b','');
-    const order=[4,1,7,3,5,0,8,2,6];
-    function paint(){
-      grid.replaceChildren(top(palette,motif,630));
-      for(let i=0;i<9;i++){
-        const b=button('pinpoint '+(i<progress?'fixed':''),'',()=>{
-          if(i===progress){progress++;remember();paint()}
-        });
-        b.disabled=i!==progress;b.setAttribute('aria-label','Булавка '+(i+1));
-        b.style.left=(order[i]%3+.5)*100/3+'%';b.style.top=(Math.floor(order[i]/3)+.5)*100/3+'%';
-        grid.append(b)
-      }
-      next.hidden=progress!==9;count.textContent='Булавок · '+progress+' из 9'
-    }
-    card('Сколите одеяло','Нажимайте на золотые метки от центра к краям. Так слои не сместятся при стёжке.',grid,count,next);paint()
+    guide({title:'Сколите одеяло',how:'Ведите булавку по короткой дуге от стрелки до точки. Начните в центре и двигайтесь к краям.',
+      pin:true,base:top(palette,motif,900),paths:QuiltGuide.pins(),next:button('pine','К швейной машинке',()=>go(6))})
   }
   function stitch(){
     NeedleRun.run({top:top(palette,motif,1350),style:1,at:progress,caption:'Шаг 7 из 7 · Стёжка',undo:button('link','‹ К булавкам',()=>go(5)),
       onSave:i=>{progress=i;remember()},
       onFinish:canvas=>{
         Parcel.save('quilt',{palette,motif,completed:true});
-        win({title:'Ваше одеяло готово!',description:'«'+names[motif]+'» в палитре «'+ranges[palette][0]+'». Лоскутинка повторила строчку по краям и пришила кайму.',canvas,download:canvas,again:()=>go(0)})
+        win({title:'Ваше одеяло готово!',description:'«'+names[motif]+'» в палитре «'+ranges[palette][0]+'». Лоскутинка повторила узор стёжки и пришила кайму.',canvas,download:canvas,again:()=>go(0)})
       }})
   }
-  function draw(){window.onkeydown=null;[choose,cut,piece,join,layers,pins,stitch][step]()}
+  function draw(){window.onkeydown=window.onkeyup=window.onblur=window.onpagehide=null;[choose,cut,piece,join,layers,pins,stitch][step]()}
   draw()
 })();
 
